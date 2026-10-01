@@ -92,11 +92,18 @@
 }
 
 /* Elder + sunlight modes for village reality: old eyes, sun glare, small phones */
+@layer components {
 .elder-mode {
   font-size: 112.5%;
 }
+/* A 44px tap-target FLOOR, not a ceiling. Unlayered, this rule beat every
+   Tailwind min-h-[Npx] utility (unlayered CSS outranks all @layer rules) and
+   silently clamped 13 buttons on the default home — the bottom nav at 48px,
+   the three giant steps at 72px. In `components` it sits before `utilities`,
+   so a deliberate min-h-[…] wins and buttons without one still get the floor. */
 .elder-mode button {
   min-height: 44px;
+}
 }
 .sunlight-mode {
   --color-canvas-bg: #ffffff;

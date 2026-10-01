@@ -332,6 +332,34 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </button>
         </section>
 
+        {/* The two things the 3 steps above do not cover: lending and welfare.
+            Simple mode is the default home, so a strip living only in the
+            full-officer branch would be near-unreachable. Duplicating meeting
+            and members here would just be noise — these are the genuine gaps. */}
+        <section
+          aria-label={str('During the meeting', 'Mu lukiiko')}
+          className="grid grid-cols-2 gap-2"
+        >
+          {[
+            { id: 'new_loan' as ScreenId, icon: 'real_estate_agent', label: t.home.newLoan, labelLu: 'Ebanja' },
+            { id: 'welfare_fund' as ScreenId, icon: 'emergency', label: t.home.welfareGrant, labelLu: 'Obuyambi' },
+          ].map((a) => (
+            <button
+              key={a.id}
+              type="button"
+              onClick={() => onNavigate(a.id)}
+              className="min-h-[64px] flex flex-col items-center justify-center gap-1 p-2 bg-surface-card border border-border-line rounded-lg hover:border-primary active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
+            >
+              <span className="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">
+                {a.icon}
+              </span>
+              <span className="text-[11px] text-on-surface text-center leading-tight line-clamp-2">
+                {str(a.label, a.labelLu)}
+              </span>
+            </button>
+          ))}
+        </section>
+
         {/* Quiet way out — one text link, nothing competing */}
         <button
           type="button"
@@ -542,6 +570,41 @@ export const HomeView: React.FC<HomeViewProps> = ({
              <p className="text-[11px] text-primary-fixed mt-0.5">{str(t.home.emergencyBuffer, 'Ssente z’obuzibu')}</p>
           </div>
         </div>
+      </section>
+
+      {/*
+        QUICK ACTIONS, ABOVE THE FOLD.
+        The four things a treasurer actually does during a meeting were a
+        2-column grid lower down the page, behind the balance card, the fund
+        split and the locations card. On a 5-inch phone that is a scroll and a
+        hunt, while a meeting is in progress and 30 people are waiting. One
+        row of four 64px tiles directly under the balance answers that.
+        Icons are already in the self-hosted subset, so this costs no bytes.
+      */}
+      <section
+        aria-label={str('During the meeting', 'Mu lukiiko')}
+        className="grid grid-cols-4 gap-2"
+      >
+        {[
+          { id: 'meeting_wizard' as ScreenId, icon: 'play_circle', label: t.home.startMeetingShort, labelLu: 'Lukiiko' },
+          { id: 'member_passbook' as ScreenId, icon: 'payments', label: t.home.recordRepayment, labelLu: 'Okusula' },
+          { id: 'new_loan' as ScreenId, icon: 'real_estate_agent', label: t.home.newLoan, labelLu: 'Ebanja' },
+          { id: 'welfare_fund' as ScreenId, icon: 'emergency', label: t.home.welfareGrant, labelLu: 'Obuyambi' },
+        ].map((a) => (
+          <button
+            key={a.id}
+            type="button"
+            onClick={() => onNavigate(a.id)}
+            className="min-h-[64px] flex flex-col items-center justify-center gap-1 p-2 bg-surface-card border border-border-line rounded-lg hover:border-primary active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
+          >
+            <span className="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">
+              {a.icon}
+            </span>
+            <span className="text-[11px] text-on-surface text-center leading-tight line-clamp-2">
+              {str(a.label, a.labelLu)}
+            </span>
+          </button>
+        ))}
       </section>
 
       {/* Where money sits: box cash vs MoMo float vs bank + audited moves */}
