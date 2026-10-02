@@ -435,6 +435,44 @@ export interface FundTransfer {
   note: string;
 }
 
+/**
+ * One sealed meeting, kept so a period filter can show a real number.
+ *
+ * The app used to hold only `recentMeetingsCount`, a bare integer. Anything
+ * asked of it — "how much came in last month" — had to be invented, and the
+ * audit log cannot answer it either: it is capped at 300 entries with
+ * free-text details, so older meetings are simply gone. This is the
+ * durable, queryable record, written once when the box is closed.
+ *
+ * Deliberately holds only figures that are actually known at seal time.
+ * Per-category income (shares, repayments, welfare, fines) is summed inside
+ * the six wizard step handlers into local variables that are then discarded,
+ * so it cannot be recorded honestly here yet. Cash counted, cash expected
+ * and attendance CAN be, so those are what we store rather than guessing.
+ */
+export interface MeetingRecord {
+  id: string;
+  /** ISO timestamp of the seal. The only real date we have. */
+  timestamp: string;
+  /** Calendar day, YYYY-MM-DD. Grouping key for a period filter. */
+  date: string;
+  /** 1-based, matching recentMeetingsCount at seal. */
+  meetingNo: number;
+  /** The cycle this meeting belonged to, stamped at seal. */
+  cycle: number;
+  /** Cash the treasurer counted in the metal box. */
+  countedCash: number;
+  /** Cash the app expected, i.e. boxCashBalance before the seal overwrote it. */
+  expectedCash: number;
+  /** countedCash - expectedCash. Non-zero means the box disagreed with the app. */
+  variance: number;
+  /** Members marked present or late. Null when attendance was not recorded. */
+  presentCount: number | null;
+  membersCounted: number;
+  /** Free text the treasurer typed, kept verbatim. */
+  minutes: string;
+}
+
 export interface AppNotification {
   id: string;
   createdAt: string;
@@ -482,6 +520,12 @@ export interface VSLAState {
   productSales?: ProductSale[];
   productExpenses?: ProductExpense[];
   recentMeetingsCount: number;
+  /**
+   * Every sealed meeting, oldest first. Optional because a group that has
+   * been saving since before this existed has no such array; readers must
+   * tolerate undefined rather than treat it as an empty history.
+   */
+  meetings?: MeetingRecord[];
   lastBackupDate: string;
   snapshots: BackupSnapshot[];
   auditLog?: AuditEntry[];

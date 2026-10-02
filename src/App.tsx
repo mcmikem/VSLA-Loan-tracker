@@ -54,6 +54,7 @@ import { OnboardingTour, ONBOARDING_KEY, SEEN_VERSION_KEY } from './components/O
 import { WhatsNewModal } from './components/WhatsNewModal';
 import { APP_VERSION } from './data/changelog';
 import { withAudit } from './utils/audit';
+import { recordMeeting } from './utils/meetings';
 import { appendNotifications, markNotificationsRead, notificationsFor, unreadNotificationCount } from './utils/notifications';
 import { getTranslations } from './i18n/translations';
 import { shareClassesFor } from './utils/sacco';
@@ -222,6 +223,12 @@ export function App() {
             : next.currentUser,
         };
       }
+    }
+    // A group that saved before sealed meetings were recorded has no array at
+    // all. Give it an empty one so a period filter can say "no meetings yet"
+    // instead of rendering as though the history were missing.
+    if (!Array.isArray(next?.meetings)) {
+      next = { ...next, meetings: [] };
     }
     return next;
   }, [currentGroupId]);
@@ -2494,7 +2501,19 @@ export function App() {
         }))
       : vslaState.members;
     const sealed: VSLAState = withAudit(
-      { ...vslaState, members: updatedMembers, recentMeetingsCount: meetingNo, boxCashBalance: countedCash },
+      recordMeeting(
+        { ...vslaState, members: updatedMembers, recentMeetingsCount: meetingNo, boxCashBalance: countedCash },
+        {
+          // expectedCash must be read BEFORE boxCashBalance is overwritten, so
+          // it is passed in from the caller's own state.
+          countedCash,
+          expectedCash: vslaState.boxCashBalance,
+          membersCounted: vslaState.members.length,
+          presentCount: attendance ? presentCount : null,
+          minutes,
+          cycle: vslaState.cycle,
+        }
+      ),
       currentUser.name,
       `Wizard: sealed Meeting #${meetingNo} at UGX ${countedCash.toLocaleString()}`,
        `${minutes || 'No minutes recorded'}${discrepancyNote ? ` · Variance noted: ${discrepancyNote}` : ''}`,
@@ -3020,6 +3039,7 @@ export function App() {
             loanFundBalance={vslaState.loanFundBalance}
             welfareFundBalance={vslaState.welfareFundBalance}
             recentMeetingsCount={vslaState.recentMeetingsCount}
+            meetings={vslaState.meetings}
             totalMembersCount={vslaState.members.length}
             currentUser={currentUser}
             onOpenAccountModal={() => setIsAccountModalOpen(true)}
@@ -3227,11 +3247,33 @@ export function App() {
              meetingNumber={vslaState.recentMeetingsCount}
              language={language}
             onCompleteMeeting={(countedCash) => {
-              persistState({
-                ...vslaState,
-                recentMeetingsCount: vslaState.recentMeetingsCount + 1,
-                boxCashBalance: countedCash,
-              });
+              // The close-the-box path seals a meeting exactly as the wizard
+              // does, so it has to write the record too — otherwise a group
+              // that closes its box without the wizard loses history
+              // silently. It also carries no audit entry of its own, which is
+              // why the entry below is added here.
+              persistState(
+                withAudit(
+                  recordMeeting(
+                    {
+                      ...vslaState,
+                      recentMeetingsCount: vslaState.recentMeetingsCount + 1,
+                      boxCashBalance: countedCash,
+                    },
+                    {
+                      countedCash,
+                      expectedCash: vslaState.boxCashBalance,
+                      membersCounted: vslaState.members.length,
+                      presentCount: null,
+                      cycle: vslaState.cycle,
+                    }
+                  ),
+                  currentUser.name,
+                  `Closed the box for Meeting #${vslaState.recentMeetingsCount + 1} at UGX ${countedCash.toLocaleString()}`,
+                  'Closed without the meeting wizard',
+                  countedCash
+                )
+              );
             }}
             members={vslaState.members}
             groupName={vslaState.groupName || vslaState.groupProfile?.name || 'Savings Group'}
