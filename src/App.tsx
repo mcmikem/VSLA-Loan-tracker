@@ -54,7 +54,7 @@ import { OnboardingTour, ONBOARDING_KEY, SEEN_VERSION_KEY } from './components/O
 import { WhatsNewModal } from './components/WhatsNewModal';
 import { APP_VERSION } from './data/changelog';
 import { withAudit } from './utils/audit';
-import { recordMeeting } from './utils/meetings';
+import { accrueMeeting, recordMeeting, takeMeetingIncome } from './utils/meetings';
 import { appendNotifications, markNotificationsRead, notificationsFor, unreadNotificationCount } from './utils/notifications';
 import { getTranslations } from './i18n/translations';
 import { shareClassesFor } from './utils/sacco';
@@ -2243,7 +2243,12 @@ export function App() {
    const wizardSharePrice = groupSharePrice(vslaState.groupProfile);
    const wizardShareClassId = vslaState.groupProfile?.shareClasses?.find((shareClass) => shareClass.active)?.id || 'default';
    const wizardShareClassName = vslaState.groupProfile?.shareClasses?.find((shareClass) => shareClass.active)?.name || 'Standard share';
-   const handleWizardShares = (items: { memberId: string; shares: number }[]) => {
+   // The meeting currently being recorded. Each wizard step accrues its own
+  // total against this number, and the seal folds them in — otherwise every
+  // step's total dies in a local variable the moment the handler returns.
+  const inProgressMeeting = vslaState.recentMeetingsCount + 1;
+
+  const handleWizardShares = (items: { memberId: string; shares: number }[]) => {
     const maxShares = vslaState.groupProfile?.maxSharesPerMeeting || 5;
     const map = new Map(items.map((i) => [i.memberId, Math.min(maxShares, Math.max(0, i.shares))]));
     let total = 0;
@@ -2283,7 +2288,7 @@ export function App() {
     });
     persistState(
       withAudit(
-        { ...vslaState, members: updatedMembers, boxCashBalance: vslaState.boxCashBalance + total, loanFundBalance: vslaState.loanFundBalance + total },
+        accrueMeeting({ ...vslaState, members: updatedMembers, boxCashBalance: vslaState.boxCashBalance + total, loanFundBalance: vslaState.loanFundBalance + total }, inProgressMeeting, { savings: total }),
         currentUser.name,
         `Wizard: recorded shares for ${items.length} member(s)`,
         `Meeting #${vslaState.recentMeetingsCount + 1}`,
@@ -2317,7 +2322,7 @@ export function App() {
     );
     persistState(
       withAudit(
-        { ...vslaState, members: updatedMembers, boxCashBalance: vslaState.boxCashBalance + total, welfareFundBalance: vslaState.welfareFundBalance + total },
+        accrueMeeting({ ...vslaState, members: updatedMembers, boxCashBalance: vslaState.boxCashBalance + total, welfareFundBalance: vslaState.welfareFundBalance + total }, inProgressMeeting, { welfare: total }),
         currentUser.name,
         `Wizard: welfare collected from ${memberIds.length} member(s)`,
         `Meeting #${vslaState.recentMeetingsCount + 1}`,
@@ -2360,7 +2365,7 @@ export function App() {
     });
     persistState(
       withAudit(
-        { ...vslaState, members: updatedMembers, boxCashBalance: vslaState.boxCashBalance + total, loanFundBalance: vslaState.loanFundBalance + total },
+        accrueMeeting({ ...vslaState, members: updatedMembers, boxCashBalance: vslaState.boxCashBalance + total, loanFundBalance: vslaState.loanFundBalance + total }, inProgressMeeting, { repayments: total }),
         currentUser.name,
         `Wizard: repayments from ${items.length} member(s)`,
         `Meeting #${vslaState.recentMeetingsCount + 1}${changeNotes.length > 0 ? ` · CHANGE DUE — ${changeNotes.join('; ')}` : ''}`,
@@ -2384,12 +2389,16 @@ export function App() {
     const paidTotal = items.filter((f) => f.paid).reduce((s, f) => s + f.amount, 0);
     persistState(
       withAudit(
-        {
-          ...vslaState,
-          fines: [...newFines, ...vslaState.fines],
-          boxCashBalance: vslaState.boxCashBalance + paidTotal,
-          welfareFundBalance: vslaState.welfareFundBalance + paidTotal,
-        },
+        accrueMeeting(
+          {
+            ...vslaState,
+            fines: [...newFines, ...vslaState.fines],
+            boxCashBalance: vslaState.boxCashBalance + paidTotal,
+            welfareFundBalance: vslaState.welfareFundBalance + paidTotal,
+          },
+          inProgressMeeting,
+          { fines: paidTotal }
+        ),
         currentUser.name,
         `Wizard: levied ${items.length} fine(s) (${items.filter((f) => f.paid).length} paid now)`,
         `Meeting #${vslaState.recentMeetingsCount + 1}`,
@@ -2428,13 +2437,17 @@ export function App() {
     if (sales.length === 0) return;
     persistState(
       withAudit(
-        {
-          ...vslaState,
-          products: updatedProducts,
-          productSales: [...sales, ...(vslaState.productSales || [])].slice(0, 200),
-          boxCashBalance: vslaState.boxCashBalance + revenue,
-          loanFundBalance: vslaState.loanFundBalance + profit,
-        },
+        accrueMeeting(
+          {
+            ...vslaState,
+            products: updatedProducts,
+            productSales: [...sales, ...(vslaState.productSales || [])].slice(0, 200),
+            boxCashBalance: vslaState.boxCashBalance + revenue,
+            loanFundBalance: vslaState.loanFundBalance + profit,
+          },
+          inProgressMeeting,
+          { sales: revenue }
+        ),
         currentUser.name,
         `Wizard: meeting sales (${sales.length} product(s))`,
         `Meeting #${vslaState.recentMeetingsCount + 1} · revenue UGX ${revenue.toLocaleString()}`,
@@ -2492,6 +2505,8 @@ export function App() {
 
   const handleCompleteWizardMeeting = (countedCash: number, minutes: string, attendance?: Record<string, string>, discrepancyNote?: string) => {
     const meetingNo = vslaState.recentMeetingsCount + 1;
+    // Taken BEFORE the seal runs, because sealing clears the draft.
+    const income = takeMeetingIncome(vslaState, meetingNo);
     const presentCount = Object.values(attendance || {}).filter((status) => status === 'present' || status === 'late').length;
     const totalMeetings = Math.max(1, vslaState.recentMeetingsCount + 1);
     const updatedMembers = attendance
@@ -2512,6 +2527,8 @@ export function App() {
           presentCount: attendance ? presentCount : null,
           minutes,
           cycle: vslaState.cycle,
+          meetingNo,
+          income,
         }
       ),
       currentUser.name,
@@ -3266,6 +3283,7 @@ export function App() {
                       membersCounted: vslaState.members.length,
                       presentCount: null,
                       cycle: vslaState.cycle,
+                      meetingNo: vslaState.recentMeetingsCount + 1,
                     }
                   ),
                   currentUser.name,

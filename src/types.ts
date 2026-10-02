@@ -450,6 +450,35 @@ export interface FundTransfer {
  * so it cannot be recorded honestly here yet. Cash counted, cash expected
  * and attendance CAN be, so those are what we store rather than guessing.
  */
+/**
+ * What came in, by kind, for one meeting.
+ *
+ * Each wizard step already computes its own total in a local variable and
+ * then throws it away, so none of it survives to the seal. These are
+ * accumulated as the steps commit and folded into the MeetingRecord.
+ */
+export interface MeetingIncome {
+  /** Share purchases — the group's own savings. */
+  savings: number;
+  /** Enkoba / welfare contributions. */
+  welfare: number;
+  /** Loan repayments collected in cash. */
+  repayments: number;
+  /** Fines actually collected (not merely levied). */
+  fines: number;
+  /** Meeting sales revenue. */
+  sales: number;
+}
+
+/**
+ * The meeting currently being recorded. Keyed by meeting number so a meeting
+ * that is abandoned half-finished cannot leak its figures into the next one:
+ * the numbers will not match, so the draft is dropped rather than folded in.
+ */
+export interface MeetingIncomeDraft extends MeetingIncome {
+  meetingNo: number;
+}
+
 export interface MeetingRecord {
   id: string;
   /** ISO timestamp of the seal. The only real date we have. */
@@ -471,6 +500,12 @@ export interface MeetingRecord {
   membersCounted: number;
   /** Free text the treasurer typed, kept verbatim. */
   minutes: string;
+  /**
+   * What came in, by kind. Absent on records written before this existed, and
+   * absent on a meeting where no income step ran — so consumers must treat
+   * missing as "not recorded", never as "nothing came in".
+   */
+  income?: MeetingIncome;
 }
 
 export interface AppNotification {
@@ -526,6 +561,8 @@ export interface VSLAState {
    * tolerate undefined rather than treat it as an empty history.
    */
   meetings?: MeetingRecord[];
+  /** Income accumulated by the meeting in progress; folded in at the seal. */
+  pendingMeeting?: MeetingIncomeDraft;
   lastBackupDate: string;
   snapshots: BackupSnapshot[];
   auditLog?: AuditEntry[];

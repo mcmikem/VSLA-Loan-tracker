@@ -2,15 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   MAX_MEETINGS,
+  accrueMeeting,
+  emptyIncome,
   emptyTotals,
   meetingDay,
   meetingTotals,
   meetingsInPeriod,
   readMeetings,
   recordMeeting,
+  takeMeetingIncome,
 } from '../src/utils/meetings';
-import type { MeetingRecord, VSLAState } from '../src/types';
+import type { MeetingIncome, MeetingRecord, VSLAState } from '../src/types';
 import { getTranslations } from '../src/i18n/translations';
+
+const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
 
 const base = (over: Partial<VSLAState> = {}): VSLAState =>
   ({
@@ -193,7 +198,7 @@ describe('every way of closing the box leaves a record', () => {
   it('the wizard and the close-the-box path both record', () => {
     // Two independent seals exist. Recording only one loses history silently,
     // and the second one wrote no audit entry at all before this.
-    expect(app).toContain("import { recordMeeting } from './utils/meetings'");
+    expect(app).toContain("from './utils/meetings'");
     expect(app.match(/recordMeeting\(/g) || []).toHaveLength(2); // both seal paths
     const seal = app.slice(app.indexOf('const handleCompleteWizardMeeting'));
     expect(seal).toContain('recordMeeting(');
@@ -292,5 +297,108 @@ describe('a discrepancy is derived, never taken on trust', () => {
 
   it('a genuinely matching box is not flagged even if the field is wrong', () => {
     expect(meetingTotals([rec(85_000, 85_000, 999)]).mismatched).toBe(0);
+  });
+});
+
+describe('the meeting number is the one the seal says it is', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+
+  it('the real seal passes the number in rather than leaving it to be derived', () => {
+    // Regression: the seal's state literal advances recentMeetingsCount to the
+    // new number BEFORE recordMeeting runs, so deriving "+1" inside
+    // recordMeeting numbered every meeting one too high. The first version of
+    // this shipped with that bug; its unit test missed it because the test
+    // helper incremented the counter after the call, which App.tsx does not do.
+    const seal = app.slice(app.indexOf('const handleCompleteWizardMeeting'), app.indexOf('persistState(sealed)'));
+    expect(seal).toMatch(/^\s*meetingNo,$/m);
+    const close = app.slice(app.indexOf("currentScreen === 'meeting_close'"));
+    expect(close).toContain('meetingNo: vslaState.recentMeetingsCount + 1');
+  });
+
+  it('records the number the caller states, even when the counter already moved', () => {
+    // Reproduces App.tsx's ordering exactly: the counter is advanced first.
+    let s = base({ recentMeetingsCount: 0 });
+    for (const n of [1, 2, 3]) {
+      const advanced: VSLAState = { ...s, recentMeetingsCount: n };
+      s = recordMeeting(advanced, {
+        countedCash: 1000, expectedCash: 1000, membersCounted: 1, presentCount: 1,
+        cycle: 1, meetingNo: n, when: new Date(2026, 2, n),
+      });
+      s = { ...s, recentMeetingsCount: n };
+    }
+    expect(readMeetings(s).map((m) => m.meetingNo)).toEqual([1, 2, 3]);
+  });
+});
+
+describe('what came in is recorded by kind', () => {
+  const draft = (n: number, over: Partial<MeetingIncome> = {}) => ({ meetingNo: n, ...emptyIncome(), ...over });
+
+  it('accumulates each step against the meeting in progress', () => {
+    let s = base();
+    s = accrueMeeting(s, 1, { savings: 50_000 });
+    s = accrueMeeting(s, 1, { welfare: 20_000 });
+    s = accrueMeeting(s, 1, { repayments: 30_000 });
+    s = accrueMeeting(s, 1, { fines: 5_000 });
+    s = accrueMeeting(s, 1, { sales: 15_000 });
+    expect(s.pendingMeeting).toEqual(draft(1, { savings: 50_000, welfare: 20_000, repayments: 30_000, fines: 5_000, sales: 15_000 }));
+  });
+
+  it('two share steps in one meeting add up', () => {
+    let s = accrueMeeting(base(), 1, { savings: 10_000 });
+    s = accrueMeeting(s, 1, { savings: 15_000 });
+    expect(s.pendingMeeting!.savings).toBe(25_000);
+  });
+
+  it('an abandoned meeting cannot leak into the next one', () => {
+    // Treasurer seals nothing, then the next meeting starts. The old draft
+    // must not be added to, or a group loses trust in the number.
+    let s = accrueMeeting(base(), 1, { savings: 999_000 });
+    s = accrueMeeting(s, 2, { savings: 1_000 });
+    expect(s.pendingMeeting!.savings).toBe(1_000);
+    expect(takeMeetingIncome(s, 2)).toEqual({ savings: 1_000, welfare: 0, repayments: 0, fines: 0, sales: 0 });
+  });
+
+  it('the seal folds the draft in and clears it', () => {
+    let s = accrueMeeting(base(), 1, { savings: 50_000, repayments: 25_000 });
+    const income = takeMeetingIncome(s, 1);
+    s = recordMeeting({ ...s, recentMeetingsCount: 1 }, {
+      countedCash: 100_000, expectedCash: 100_000, membersCounted: 5, presentCount: 4,
+      cycle: 1, meetingNo: 1, income, when: new Date(2026, 2, 1),
+    });
+    expect(readMeetings(s)[0].income).toEqual({ savings: 50_000, welfare: 0, repayments: 25_000, fines: 0, sales: 0 });
+    expect(s.pendingMeeting, 'the draft is spent').toBeUndefined();
+  });
+
+  it('a meeting with no income step has no income, not a row of zeros', () => {
+    // Zeros would read as "this group took nothing in", which is a lie.
+    expect(takeMeetingIncome(base(), 1)).toBeUndefined();
+    const s = recordMeeting(base(), {
+      countedCash: 100_000, expectedCash: 100_000, membersCounted: 5, presentCount: 4,
+      cycle: 1, meetingNo: 1, income: takeMeetingIncome(base(), 1), when: new Date(2026, 2, 1),
+    });
+    expect('income' in readMeetings(s)[0]).toBe(false);
+  });
+
+  it('a draft for a different meeting is not taken', () => {
+    const s = accrueMeeting(base(), 7, { savings: 5_000 });
+    expect(takeMeetingIncome(s, 8)).toBeUndefined();
+  });
+
+  it('totals add income across a period, treating older records as unrecorded', () => {
+    const withIncome = (n: number, income?: Partial<MeetingIncome>) =>
+      ({ id: 'i' + n, timestamp: '', date: '2026-03-01', meetingNo: n, cycle: 1, countedCash: 1,
+         expectedCash: 1, variance: 0, presentCount: 1, membersCounted: 1, minutes: '', ...(income ? { income } : {}) }) as MeetingRecord;
+    const t = meetingTotals([withIncome(1, { savings: 10_000 }), withIncome(2, undefined), withIncome(3, { savings: 5_000, sales: 2_000 })]);
+    expect(t.income.savings).toBe(15_000);
+    expect(t.income.sales).toBe(2_000);
+    expect(t.meetingsWithIncome).toBe(2);
+    expect(t.meetings).toBe(3);
+  });
+
+  it('every wizard step that takes money accrues it', () => {
+    for (const key of ['savings', 'welfare', 'repayments', 'fines', 'sales']) {
+      expect(app, `${key} is accrued`).toContain(`{ ${key}: `);
+    }
+    expect(app.match(/accrueMeeting\(/g) || []).toHaveLength(5); // one per step that takes money
   });
 });

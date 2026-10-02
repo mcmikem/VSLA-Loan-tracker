@@ -1,4 +1,4 @@
-import type { MeetingRecord, VSLAState } from '../types';
+import type { MeetingIncome, MeetingIncomeDraft, MeetingRecord, VSLAState } from '../types';
 
 /**
  * One sealed meeting, kept so a period filter can show a real number.
@@ -48,8 +48,16 @@ export interface SealMeetingInput {
   presentCount: number | null;
   minutes?: string;
   cycle: number;
+  /** Accumulated by the wizard steps; undefined when no income step ran. */
+  income?: MeetingIncome;
   /** Where the seal is recorded. Defaults to now; tests pass a fixed date. */
   when?: Date;
+  /**
+   * The number this meeting gets. Passed in rather than derived, because the
+   * caller has already advanced recentMeetingsCount by the time it seals, and
+   * deriving "+1" from that silently numbered every meeting one too high.
+   */
+  meetingNo?: number;
 }
 
 /**
@@ -67,9 +75,10 @@ export function recordMeeting(state: VSLAState, input: SealMeetingInput): VSLASt
     id: meetingId(when),
     timestamp: when.toISOString(),
     date: meetingDay(when),
-    // +1 because the seal is what makes it a meeting; the counter has not
-    // moved yet at the point this is called.
-    meetingNo: (state.recentMeetingsCount || 0) + 1,
+    // The seal is what makes it a meeting, so this is the number it lands on.
+    meetingNo: Number.isFinite(input.meetingNo)
+      ? (input.meetingNo as number)
+      : (state.recentMeetingsCount || 0) + 1,
     cycle: Number.isFinite(input.cycle) ? input.cycle : 1,
     countedCash: counted,
     expectedCash: expected,
@@ -77,11 +86,16 @@ export function recordMeeting(state: VSLAState, input: SealMeetingInput): VSLASt
     presentCount: Number.isFinite(input.presentCount as number) ? input.presentCount : null,
     membersCounted: Math.max(0, Math.floor(input.membersCounted) || 0),
     minutes: (input.minutes || '').trim(),
+    ...(input.income ? { income: input.income } : {}),
   };
 
   // Slice from the tail so the newest meetings survive the cap.
   const meetings = [...(state.meetings || []), record].slice(-MAX_MEETINGS);
-  return { ...state, meetings };
+  const next: VSLAState = { ...state, meetings };
+  // The meeting is sealed, so its draft is spent. Leaving it behind would let
+  // the next meeting inherit these figures.
+  delete next.pendingMeeting;
+  return next;
 }
 
 /** Oldest first. Tolerates a state saved before this existed. */
@@ -99,6 +113,65 @@ export interface MeetingTotals {
   /** Sum of presentCount, over meetings that recorded attendance. */
   present: number;
   meetingsWithAttendance: number;
+  /** What came in, by kind, over the period. Zero for records without income. */
+  income: MeetingIncome;
+  /** Meetings in the period that actually recorded a breakdown. */
+  meetingsWithIncome: number;
+}
+
+export const emptyIncome = (): MeetingIncome => ({
+  savings: 0,
+  welfare: 0,
+  repayments: 0,
+  fines: 0,
+  sales: 0,
+});
+
+export const incomeTotal = (income: MeetingIncome): number =>
+  income.savings + income.welfare + income.repayments + income.fines + income.sales;
+
+/**
+ * Add one wizard step's total to the meeting in progress.
+ *
+ * Keyed by meeting number on purpose. A treasurer who abandons a meeting
+ * half-finished leaves a draft behind; the next meeting has a different
+ * number, so this starts a fresh draft instead of adding to the abandoned
+ * one. That keeps an abandoned meeting's money out of the next record, which
+ * is the failure that would actually cost a group trust.
+ */
+export function accrueMeeting(state: VSLAState, meetingNo: number, patch: Partial<MeetingIncome>): VSLAState {
+  const base = state.pendingMeeting?.meetingNo === meetingNo ? state.pendingMeeting : { meetingNo, ...emptyIncome() };
+  return {
+    ...state,
+    pendingMeeting: {
+      meetingNo,
+      savings: base.savings + (patch.savings || 0),
+      welfare: base.welfare + (patch.welfare || 0),
+      repayments: base.repayments + (patch.repayments || 0),
+      fines: base.fines + (patch.fines || 0),
+      sales: base.sales + (patch.sales || 0),
+    },
+  };
+}
+
+/**
+ * Take the accumulated income for this meeting and clear it. Returns undefined
+ * when nothing was recorded, so the record simply has no `income` rather than
+ * a row of zeros implying the group took nothing in.
+ */
+export function takeMeetingIncome(state: VSLAState, meetingNo: number): MeetingIncome | undefined {
+  const draft = state.pendingMeeting;
+  const cleared: VSLAState = { ...state };
+  delete cleared.pendingMeeting;
+  if (!draft || draft.meetingNo !== meetingNo) return undefined;
+  const income: MeetingIncome = {
+    savings: draft.savings,
+    welfare: draft.welfare,
+    repayments: draft.repayments,
+    fines: draft.fines,
+    sales: draft.sales,
+  };
+  return incomeTotal(income) > 0 ? income : undefined;
 }
 
 export const emptyTotals = (): MeetingTotals => ({
@@ -109,6 +182,8 @@ export const emptyTotals = (): MeetingTotals => ({
   mismatched: 0,
   present: 0,
   meetingsWithAttendance: 0,
+  income: emptyIncome(),
+  meetingsWithIncome: 0,
 });
 
 /**
@@ -131,6 +206,16 @@ export function meetingTotals(records: MeetingRecord[]): MeetingTotals {
     if (m.presentCount !== null) {
       acc.present += m.presentCount;
       acc.meetingsWithAttendance += 1;
+    }
+    if (m.income) {
+      acc.meetingsWithIncome += 1;
+      acc.income = {
+        savings: acc.income.savings + (m.income.savings || 0),
+        welfare: acc.income.welfare + (m.income.welfare || 0),
+        repayments: acc.income.repayments + (m.income.repayments || 0),
+        fines: acc.income.fines + (m.income.fines || 0),
+        sales: acc.income.sales + (m.income.sales || 0),
+      };
     }
     return acc;
   }, emptyTotals());
