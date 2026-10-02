@@ -758,6 +758,31 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </span>
               </p>
             )}
+            {periodTotals.meetingsWithIncome > 0 && (
+              <div className="border-t border-border-line pt-2.5 space-y-1.5">
+                <p className="text-[11px] font-bold text-on-surface">{t.home.incomeTitle}</p>
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+                  {(
+                    [
+                      ['incomeSavings', periodTotals.income.savings],
+                      ['incomeWelfare', periodTotals.income.welfare],
+                      ['incomeRepayments', periodTotals.income.repayments],
+                      ['incomeFines', periodTotals.income.fines],
+                      ['incomeSales', periodTotals.income.sales],
+                    ] as const
+                  )
+                    .filter(([, amount]) => amount > 0)
+                    .map(([key, amount]) => (
+                      <div key={key} className="flex items-baseline justify-between gap-2 min-w-0">
+                        <span className="text-[11px] text-text-muted truncate">{t.home[key]}</span>
+                        <span className="font-mono text-[11px] font-bold text-on-surface shrink-0">
+                          {formatUGX(amount)}
+                        </span>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
             <p className="text-[11px] text-text-muted">
               {period === 'all'
                 ? str('Since the group started recording meetings.', 'Ekkalakala ng’ekibiina akaŋŋa okutoola olukuŋŋaana.')

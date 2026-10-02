@@ -116,3 +116,55 @@ describe('the period toggle renders real figures', () => {
     expect(html).toContain('No meetings recorded yet');
   });
 });
+describe('what came in, shown by kind', () => {
+  const withIncome = (over: Partial<MeetingRecord> = {}) => ({
+    ...meeting(),
+    countedCash: 200_000,
+    expectedCash: 200_000,
+    income: { savings: 50_000, welfare: 20_000, repayments: 30_000, fines: 5_000, sales: 15_000 },
+    ...over,
+  });
+
+  it('lists each kind that took money', () => {
+    const html = section(render({ meetings: [withIncome()] }));
+    for (const label of ['Shares', 'Welfare', 'Repayments', 'Fines', 'Sales']) {
+      expect(html, label).toContain(label);
+    }
+    expect(html).toContain('50,000');
+    expect(html).toContain('15,000');
+  });
+
+  it('omits a kind that took nothing rather than showing UGX 0', () => {
+    const html = section(
+      render({ meetings: [withIncome({ income: { savings: 50_000, welfare: 0, repayments: 0, fines: 0, sales: 0 } })] })
+    );
+    expect(html).toContain('Shares');
+    expect(html).not.toContain('Welfare');
+    expect(html).not.toContain('Repayments');
+  });
+
+  it('shows no breakdown for meetings recorded before it was captured', () => {
+    // Absent income must read as "not recorded", not as "nothing came in".
+    const html = section(render({ meetings: [meeting({ countedCash: 200_000, expectedCash: 200_000 })] }));
+    expect(html).not.toContain('What came in');
+  });
+
+  it('adds up across the meetings in the period', () => {
+    const html = section(
+      render({
+        meetings: [
+          withIncome({ id: 'a', income: { savings: 50_000, welfare: 0, repayments: 0, fines: 0, sales: 0 } }),
+          withIncome({ id: 'b', income: { savings: 25_000, welfare: 0, repayments: 0, fines: 0, sales: 0 } }),
+        ],
+      })
+    );
+    expect(html).toContain('75,000');
+  });
+
+  it('is translated, and uses the settled words', () => {
+    const html = section(render({ language: 'LU', meetings: [withIncome()] }));
+    expect(html).toContain('Ekyaliwo ekigajjo');
+    expect(html).toContain('Amagoba');
+    expect(html).toContain('Obuyambi');
+  });
+});
