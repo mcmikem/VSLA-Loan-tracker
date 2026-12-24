@@ -100,7 +100,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                 {t.meetingClose.meetingLabel(meetingNumber)}
               </h1>
               <p className="font-label-sm text-label-sm text-text-muted text-xs">
-                {str('Count and lock the box. For the weekly meeting, use Meetings.', 'Bala ssente era ggalawo akasanduuko. Olukuŋŋaana luli mu Meetings.')}
+                {str('Count and lock the box. For the weekly meeting, use Meetings.', 'Bala ssente era ggalawo Ebokisi. Olukuŋŋaana luli mu Meetings.')}
               </p>
             </div>
             <div className="flex items-center gap-1.5 px-2.5 py-1 bg-status-ok-bg text-status-ok-tx rounded-full border border-[#bbf7d0]">
@@ -161,7 +161,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
 
           {/* Discrepancy Alert */}
           {countedTotal === 0 && expectedTotal > 0 ? (
-            <p className="text-sm font-semibold text-text-muted">{language === 'LU' ? 'Bala ssente eziri mu kasanduuko.' : 'Count the cash in the box.'}</p>
+            <p className="text-sm font-semibold text-text-muted">{language === 'LU' ? 'Bala ssente eziri mu Ebokisi.' : 'Count the cash in the box.'}</p>
           ) : difference === 0 ? (
             <div className="bg-secondary/30 border border-secondary p-2.5 rounded-lg flex items-center justify-between text-xs">
               <span className="flex items-center gap-1.5 font-bold text-white">

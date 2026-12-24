@@ -1,10 +1,18 @@
 import React, { useState } from 'react';
-import { FundTransfer, Language, ScreenId, UserAccount } from '../types';
+import { FundTransfer, Language, MeetingRecord, ScreenId, UserAccount } from '../types';
 import { getTranslations } from '../i18n/translations';
 import { FundLocationsCard } from '../components/FundLocationsCard';
 import { SpeakButton } from '../components/SpeakButton';
 import { speakableAmount } from '../utils/speech';
 import { FundLocation } from '../utils/fundLocations';
+import { meetingTotals, meetingsInPeriod, type PeriodKey } from '../utils/meetings';
+
+const PERIODS: { key: PeriodKey; labelKey: 'periodThisCycle' | 'periodLast30' | 'periodLast90' | 'periodAll' }[] = [
+  { key: 'thisCycle', labelKey: 'periodThisCycle' },
+  { key: 'last30', labelKey: 'periodLast30' },
+  { key: 'last90', labelKey: 'periodLast90' },
+  { key: 'all', labelKey: 'periodAll' },
+];
 
 interface HomeViewProps {
   onNavigate: (screen: ScreenId) => void;
@@ -13,6 +21,12 @@ interface HomeViewProps {
   loanFundBalance: number;
   welfareFundBalance: number;
   recentMeetingsCount?: number;
+  /**
+   * Sealed-meeting history, for the period toggle. Optional: a group that
+   * saved before this existed has none, and the toggle must say so rather
+   * than show an empty total as though it were a real one.
+   */
+  meetings?: MeetingRecord[];
   totalMembersCount?: number;
   currentUser?: UserAccount;
   onOpenAccountModal?: () => void;
@@ -63,6 +77,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   loanFundBalance,
   welfareFundBalance,
   recentMeetingsCount = 0,
+  meetings = [],
   totalMembersCount = 0,
   currentUser,
   onOpenAccountModal,
@@ -123,6 +138,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   // ---- SIMPLE MODE: what a village member needs on Friday, nothing else ----
   const [checklistHidden, setChecklistHidden] = useState(false);
+  // Advanced mode only. Re-sums the sealed-meeting history on each change,
+  // so the figure under the toggle is always a real sum of real records.
+  const [period, setPeriod] = useState<PeriodKey>('thisCycle');
+  const periodTotals = meetingTotals(meetingsInPeriod({ meetings, cycle }, period));
   if (simpleMode) {
     const checklistDismissed = (() => {
       try {
@@ -235,6 +254,34 @@ export const HomeView: React.FC<HomeViewProps> = ({
             )}
             <span className="material-symbols-outlined ml-auto">arrow_forward</span>
           </button>
+        </section>
+
+        {/* The two things the 3 steps above do not cover: lending and welfare.
+            Simple mode is the default home, so a strip living only in the
+            full-officer branch would be near-unreachable. Duplicating meeting
+            and members here would just be noise — these are the genuine gaps. */}
+        <section
+          aria-label={str('During the meeting', 'Mu lukiiko')}
+          className="grid grid-cols-2 gap-2"
+        >
+          {[
+            { id: 'new_loan' as ScreenId, icon: 'real_estate_agent', label: t.home.newLoan, labelLu: 'Ebanja' },
+            { id: 'welfare_fund' as ScreenId, icon: 'emergency', label: t.home.welfareGrant, labelLu: 'Obuyambi' },
+          ].map((a) => (
+            <button
+              key={a.id}
+              type="button"
+              onClick={() => onNavigate(a.id)}
+              className="min-h-[64px] flex flex-col items-center justify-center gap-1 p-2 bg-surface-card border border-border-line rounded-lg hover:border-primary active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
+            >
+              <span className="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">
+                {a.icon}
+              </span>
+              <span className="text-[11px] text-on-surface text-center leading-tight line-clamp-2">
+                {str(a.label, a.labelLu)}
+              </span>
+            </button>
+          ))}
         </section>
 
         {/* One compact status card: approvals + backup + sync. Neutral — never red.
@@ -533,6 +580,41 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
+      {/*
+        QUICK ACTIONS, ABOVE THE FOLD.
+        The four things a treasurer actually does during a meeting were a
+        2-column grid lower down the page, behind the balance card, the fund
+        split and the locations card. On a 5-inch phone that is a scroll and a
+        hunt, while a meeting is in progress and 30 people are waiting. One
+        row of four 64px tiles directly under the balance answers that.
+        Icons are already in the self-hosted subset, so this costs no bytes.
+      */}
+      <section
+        aria-label={str('During the meeting', 'Mu lukiiko')}
+        className="grid grid-cols-4 gap-2"
+      >
+        {[
+          { id: 'meeting_wizard' as ScreenId, icon: 'play_circle', label: t.home.startMeetingShort, labelLu: 'Lukiiko' },
+          { id: 'member_passbook' as ScreenId, icon: 'payments', label: t.home.recordRepayment, labelLu: 'Okusula' },
+          { id: 'new_loan' as ScreenId, icon: 'real_estate_agent', label: t.home.newLoan, labelLu: 'Ebanja' },
+          { id: 'welfare_fund' as ScreenId, icon: 'emergency', label: t.home.welfareGrant, labelLu: 'Obuyambi' },
+        ].map((a) => (
+          <button
+            key={a.id}
+            type="button"
+            onClick={() => onNavigate(a.id)}
+            className="min-h-[64px] flex flex-col items-center justify-center gap-1 p-2 bg-surface-card border border-border-line rounded-lg hover:border-primary active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
+          >
+            <span className="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">
+              {a.icon}
+            </span>
+            <span className="text-[11px] text-on-surface text-center leading-tight line-clamp-2">
+              {str(a.label, a.labelLu)}
+            </span>
+          </button>
+        ))}
+      </section>
+
       {/* Where money sits: box cash vs MoMo float vs bank + audited moves */}
       <FundLocationsCard
         cash={boxCashBalance}
@@ -596,6 +678,107 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <span className="font-mono text-currency-sm font-bold text-on-surface">{formatUGX(totalMembersCount)}</span>
           </div>
         </div>
+      </section>
+
+      {/* What came in, over a period the treasurer chooses.
+          These figures come from the sealed-meeting history, so switching the
+          period re-sums real records. Before that history existed the app had
+          only a counter, and any period answer here would have been invented. */}
+      <section
+        aria-label={str('Savings over a chosen period', 'Amagoba mu mperiodi omuzeeyo')}
+        className="bg-surface-card rounded-[14px] border border-border-line p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-3"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-headline-sm font-headline-sm text-on-surface font-bold">
+            {str('Savings over time', 'Amagabo mu kitandikwa')}
+          </h2>
+        </div>
+
+        <div role="group" aria-label={str('Choose a period', 'Londa mperiodi')} className="grid grid-cols-4 gap-1.5">
+          {PERIODS.map((p) => (
+            <button
+              key={p.key}
+              type="button"
+              aria-pressed={period === p.key}
+              onClick={() => setPeriod(p.key)}
+              className={`min-h-[44px] px-1.5 rounded-lg text-[11px] font-bold leading-tight transition-colors ${
+                period === p.key
+                  ? 'bg-primary text-white'
+                  : 'bg-surface-container text-primary border border-border-line active:bg-surface-container-high'
+              }`}
+            >
+              {t.home[p.labelKey]}
+            </button>
+          ))}
+        </div>
+
+        {meetings.length === 0 ? (
+          <p className="text-xs text-text-muted">
+            {t.home.noMeetingsYet}{' '}
+            {str(
+              'Meetings are recorded from now on.',
+              'Olukuŋŋaana luziikidwa kusala kiikati.'
+            )}
+          </p>
+        ) : (
+          <>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="bg-canvas-bg rounded-lg p-2.5 border border-border-line">
+                <span className="text-[11px] text-text-muted block">{t.home.meetingsHeld}</span>
+                <span className="font-mono font-currency-sm font-bold text-on-surface text-lg">
+                  {periodTotals.meetings}
+                </span>
+              </div>
+              <div className="bg-canvas-bg rounded-lg p-2.5 border border-border-line">
+                <span className="text-[11px] text-text-muted block">{t.home.countedInBox}</span>
+                <span className="font-mono font-currency-sm font-bold text-on-surface text-lg">
+                  <span className="text-[11px] align-top mr-0.5">UGX</span>
+                  {formatUGX(periodTotals.countedCash)}
+                </span>
+              </div>
+            </div>
+            {periodTotals.mismatched > 0 && (
+              <p className="flex items-start gap-1.5 text-[11px] font-bold text-status-warn-tx bg-status-warn-bg border border-status-warn-tx/30 rounded-lg p-2">
+                <span className="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">
+                  warning
+                </span>
+                <span>
+                  {periodTotals.mismatched} {t.home.boxesMismatch}
+                </span>
+              </p>
+            )}
+            {periodTotals.meetingsWithIncome > 0 && (
+              <div className="border-t border-border-line pt-2.5 space-y-1.5">
+                <p className="text-[11px] font-bold text-on-surface">{t.home.incomeTitle}</p>
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+                  {(
+                    [
+                      ['incomeSavings', periodTotals.income.savings],
+                      ['incomeWelfare', periodTotals.income.welfare],
+                      ['incomeRepayments', periodTotals.income.repayments],
+                      ['incomeFines', periodTotals.income.fines],
+                      ['incomeSales', periodTotals.income.sales],
+                    ] as const
+                  )
+                    .filter(([, amount]) => amount > 0)
+                    .map(([key, amount]) => (
+                      <div key={key} className="flex items-baseline justify-between gap-2 min-w-0">
+                        <span className="text-[11px] text-text-muted truncate">{t.home[key]}</span>
+                        <span className="font-mono text-[11px] font-bold text-on-surface shrink-0">
+                          {formatUGX(amount)}
+                        </span>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
+            <p className="text-[11px] text-text-muted">
+              {period === 'all'
+                ? str('Since the group started recording meetings.', 'Ekkalakala ng’ekibiina akaŋŋa okutoola olukuŋŋaana.')
+                : str('Counted cash in the metal box over this period.', 'Ssente enkalu eziri mu Ebokisi mu mperiodi eno.')}
+            </p>
+          </>
+        )}
       </section>
 
       {/* Quick Actions Grid (Strict 2-Column Utilitarian Layout) */}

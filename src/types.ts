@@ -435,6 +435,79 @@ export interface FundTransfer {
   note: string;
 }
 
+/**
+ * One sealed meeting, kept so a period filter can show a real number.
+ *
+ * The app used to hold only `recentMeetingsCount`, a bare integer. Anything
+ * asked of it — "how much came in last month" — had to be invented, and the
+ * audit log cannot answer it either: it is capped at 300 entries with
+ * free-text details, so older meetings are simply gone. This is the
+ * durable, queryable record, written once when the box is closed.
+ *
+ * Deliberately holds only figures that are actually known at seal time.
+ * Per-category income (shares, repayments, welfare, fines) is summed inside
+ * the six wizard step handlers into local variables that are then discarded,
+ * so it cannot be recorded honestly here yet. Cash counted, cash expected
+ * and attendance CAN be, so those are what we store rather than guessing.
+ */
+/**
+ * What came in, by kind, for one meeting.
+ *
+ * Each wizard step already computes its own total in a local variable and
+ * then throws it away, so none of it survives to the seal. These are
+ * accumulated as the steps commit and folded into the MeetingRecord.
+ */
+export interface MeetingIncome {
+  /** Share purchases — the group's own savings. */
+  savings: number;
+  /** Enkoba / welfare contributions. */
+  welfare: number;
+  /** Loan repayments collected in cash. */
+  repayments: number;
+  /** Fines actually collected (not merely levied). */
+  fines: number;
+  /** Meeting sales revenue. */
+  sales: number;
+}
+
+/**
+ * The meeting currently being recorded. Keyed by meeting number so a meeting
+ * that is abandoned half-finished cannot leak its figures into the next one:
+ * the numbers will not match, so the draft is dropped rather than folded in.
+ */
+export interface MeetingIncomeDraft extends MeetingIncome {
+  meetingNo: number;
+}
+
+export interface MeetingRecord {
+  id: string;
+  /** ISO timestamp of the seal. The only real date we have. */
+  timestamp: string;
+  /** Calendar day, YYYY-MM-DD. Grouping key for a period filter. */
+  date: string;
+  /** 1-based, matching recentMeetingsCount at seal. */
+  meetingNo: number;
+  /** The cycle this meeting belonged to, stamped at seal. */
+  cycle: number;
+  /** Cash the treasurer counted in the metal box. */
+  countedCash: number;
+  /** Cash the app expected, i.e. boxCashBalance before the seal overwrote it. */
+  expectedCash: number;
+  /** countedCash - expectedCash. Non-zero means the box disagreed with the app. */
+  variance: number;
+  /** Members marked present or late. Null when attendance was not recorded. */
+  presentCount: number | null;
+  membersCounted: number;
+  /** Free text the treasurer typed, kept verbatim. */
+  minutes: string;
+  /**
+   * What came in, by kind. Absent on records written before this existed, and
+   * absent on a meeting where no income step ran — so consumers must treat
+   * missing as "not recorded", never as "nothing came in".
+   */
+  income?: MeetingIncome;
+}
+
 export interface AppNotification {
   id: string;
   createdAt: string;
@@ -482,6 +555,14 @@ export interface VSLAState {
   productSales?: ProductSale[];
   productExpenses?: ProductExpense[];
   recentMeetingsCount: number;
+  /**
+   * Every sealed meeting, oldest first. Optional because a group that has
+   * been saving since before this existed has no such array; readers must
+   * tolerate undefined rather than treat it as an empty history.
+   */
+  meetings?: MeetingRecord[];
+  /** Income accumulated by the meeting in progress; folded in at the seal. */
+  pendingMeeting?: MeetingIncomeDraft;
   lastBackupDate: string;
   snapshots: BackupSnapshot[];
   auditLog?: AuditEntry[];

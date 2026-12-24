@@ -136,7 +136,7 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
         </div>
 
         <div>
-          <span className="text-xs text-[#c0c8c3] block mb-0.5">{str('Welfare cash in the box', 'Ssente z’obuyambi mu kasanduuko')}</span>
+          <span className="text-xs text-[#c0c8c3] block mb-0.5">{str('Welfare cash in the box', 'Ssente z’obuyambi mu Ebokisi')}</span>
           <div className="flex items-baseline gap-1.5">
             <span className="text-tertiary-fixed text-lg font-bold font-mono">UGX</span>
             <span className="font-mono text-[28px] font-bold text-white tracking-tight">
