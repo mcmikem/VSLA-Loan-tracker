@@ -33,8 +33,8 @@ export const MemberFaceGrid: React.FC<MemberFaceGridProps> = ({
               aria-pressed={active}
               className={`flex flex-col items-center gap-1 p-2 rounded-xl border-2 transition min-h-[76px] active:scale-95 ${
                 active
-                  ? 'border-[#006d30] bg-[#DCFCE7]'
-                  : 'border-[#E5E7EB] bg-white'
+                  ? 'border-secondary bg-[#DCFCE7]'
+                  : 'border-border-line bg-white'
               }`}
             >
               <MemberAvatar
@@ -43,7 +43,7 @@ export const MemberFaceGrid: React.FC<MemberFaceGridProps> = ({
                 photoUrl={m.photoUrl}
                 sizeClass="w-11 h-11 text-sm"
               />
-              <span className="font-mono text-[11px] font-bold text-[#00261b]">#{m.no}</span>
+              <span className="font-mono text-[11px] font-bold text-primary">#{m.no}</span>
             </button>
           );
         })}
@@ -61,7 +61,7 @@ export const MemberFaceGrid: React.FC<MemberFaceGridProps> = ({
             onClick={() => onChange(m.id)}
             aria-pressed={active}
             className={`flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full border-2 transition shrink-0 min-h-[44px] active:scale-95 ${
-              active ? 'border-[#006d30] bg-[#DCFCE7]' : 'border-[#E5E7EB] bg-white'
+              active ? 'border-secondary bg-[#DCFCE7]' : 'border-border-line bg-white'
             }`}
           >
             <MemberAvatar
@@ -70,7 +70,7 @@ export const MemberFaceGrid: React.FC<MemberFaceGridProps> = ({
               photoUrl={m.photoUrl}
               sizeClass="w-8 h-8 text-[11px]"
             />
-            <span className="font-mono text-xs font-bold text-[#00261b]">#{m.no}</span>
+            <span className="text-xs font-bold text-primary whitespace-nowrap">{m.name} <span className="font-mono font-normal text-text-muted">#{m.no}</span></span>
           </button>
         );
       })}

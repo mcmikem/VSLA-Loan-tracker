@@ -7,12 +7,17 @@ interface MoMoPushViewProps {
   onNavigate: (screen: ScreenId) => void;
   onSuccessTransaction?: (amount: number, desc: string) => void;
   language?: Language;
+  groupName?: string;
+  /** Practice group: simulated payments may be recorded, it is all play money. */
+  isPractice?: boolean;
 }
 
 export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
   onNavigate,
   onSuccessTransaction,
   language = 'EN',
+  groupName = 'your group',
+  isPractice = false,
 }) => {
   const [network, setNetwork] = useState<'MTN' | 'Airtel'>('MTN');
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -58,7 +63,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
       if (cancelled || settledRef.current) return;
       settledRef.current = true;
       setStatus('confirmed');
-      onSuccessTransaction?.(numericAmt, language === 'LU' ? `${purpose} ku ${memberName}` : `${purpose} for ${memberName}`);
+      if (momoMode === 'live' || isPractice) onSuccessTransaction?.(numericAmt, language === 'LU' ? `${purpose} ku ${memberName}` : `${purpose} for ${memberName}`);
     };
 
     if (momoMode === 'sandbox') {
@@ -114,7 +119,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
       cancelled = true;
       if (interval) clearInterval(interval);
     };
-  }, [status, momoMode, providerTransactionId, network, amount, purpose, memberName, onSuccessTransaction, language]);
+  }, [status, momoMode, providerTransactionId, network, amount, purpose, memberName, onSuccessTransaction, isPractice, language]);
 
   const handleSendPush = () => {
     const numericAmount = parseInt(amount.replace(/,/g, ''), 10) || 0;
@@ -197,7 +202,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
           </button>
           <div>
             <h1 className="text-headline-md font-headline-md text-primary font-bold">
-              {language === 'LU' ? 'Sindika MoMo' : 'Sindiika MoMo Push'}
+              {language === 'LU' ? 'Sindika MoMo' : 'Send MoMo'}
             </h1>
             <p className="text-xs text-text-muted">
               {str('Send Mobile Money Collection Prompt', 'Sindika obujjukiza bwo kufuna ensimbi n’umulimu')}
@@ -211,8 +216,8 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
       {momoMode === 'sandbox' && (
         <p className="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
           {language === 'EN'
-            ? momoHint || 'Sandbox simulation — no real money moves. Add both provider credentials and MOMO_LIVE=1 to go live.'
-            : 'Mu SANDBOX ttoisobola — tegwanga nsimbi ddala. Yangeramo credentials zonna za provider n’MOMO_LIVE=1 okutandika LIVE.'}
+            ? 'Practice only — no real money moves.'
+            : 'Kugezaako bugezi — tewali nsimbi zitambula.'}
         </p>
       )}
 
@@ -268,6 +273,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
             <input
               type="text"
               value={memberName}
+              placeholder={str('Member name', 'Erinnya')}
               onChange={(e) => setMemberName(e.target.value)}
               aria-label={str('Member name', 'Erinnya ly’omukiise')}
               className="col-span-2 py-2 px-3 bg-canvas-bg border border-border-strong rounded-lg text-sm text-primary font-semibold"
@@ -275,6 +281,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
             <input
               type="text"
               value={phoneNumber}
+              placeholder="07XX XXX XXX"
               onChange={(e) => setPhoneNumber(e.target.value)}
               aria-label={str('Member phone number', 'Namba ya simu y’omukiise')}
               className="py-2 px-3 bg-canvas-bg border border-border-strong rounded-lg text-xs font-mono text-primary font-bold text-center"
@@ -343,6 +350,8 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
               className="w-full py-2.5 px-3 text-headline-md font-mono font-bold text-primary border-0 focus:ring-0"
             />
           </div>
+          {amount && (
+
           <p className="text-[11px] text-text-muted bg-canvas-bg border border-border-line rounded-lg p-2 mt-2">
             {language === 'LU' ? (
               <>
@@ -354,6 +363,8 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
               </>
             )}
           </p>
+
+          )}
         </div>
       </section>
 
@@ -413,7 +424,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
           ) : (
             <div className="bg-[#1E293B] text-white rounded-lg p-3 font-mono text-xs space-y-1 shadow-inner">
               <p className="text-yellow-400 font-bold">{str(`${network} MoMo Payment Request:`, `Olunaku lwa MoMo lwa ${network}:`)}</p>
-              <p>{str(`Pay UGX ${amount} to Bakwata Savings Group?`, `Ssa UGX ${amount} eri Ekibiina ky’Okutereka eby’aloba Bakwata?`)}</p>
+              <p>{str(`Pay UGX ${amount} to ${groupName}?`, `Ssa UGX ${amount} eri ${groupName}?`)}</p>
               <p className="text-slate-400">Ref: {purpose.split(' ')[0]}</p>
               <div className="flex items-center justify-between pt-1 border-t border-slate-700 text-[11px]">
                 <span className="text-emerald-400">{str('1. Enter PIN to Authorize', '1. Yingiza PIN okukyazza')}</span>
@@ -423,7 +434,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
                     settledRef.current = true;
                     setStatus('confirmed');
                     const numericAmt = parseInt(amount.replace(/,/g, ''), 10) || 0;
-                    onSuccessTransaction?.(numericAmt, language === 'LU' ? `${purpose} ku ${memberName}` : `${purpose} for ${memberName}`);
+                    if (isPractice) onSuccessTransaction?.(numericAmt, language === 'LU' ? `${purpose} ku ${memberName}` : `${purpose} for ${memberName}`);
                   }}
                   className="bg-emerald-600 hover:bg-emerald-500 text-white px-2 py-0.5 rounded font-bold"
                 >
@@ -460,8 +471,8 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
               <h3 className="font-bold text-status-ok-tx text-base">{str('MoMo Transaction Confirmed!', 'Ebuzibaa bwa MoMo bwakwataganyiddwa!')}</h3>
               <p className="text-xs text-emerald-800">
                 {str(
-                  `UGX ${amount} credited directly to Bakwata Group strongbox ledger.`,
-                  `UGX ${amount} zigatiddwa muntu mu kitabo ky’ekasanduuko kya Bakwata.`
+                  momoMode === 'live' || isPractice ? `UGX ${amount} added to the ${groupName} MoMo balance.` : 'Simulation only. Nothing was added to your records.',
+                  momoMode === 'live' || isPractice ? `UGX ${amount} zigatiddwa ku MoMo ya ${groupName}.` : 'Kugezaako bugezi. Tewali kiwandiikiddwa.'
                 )}
               </p>
             </div>
@@ -492,7 +503,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
         <button
           onClick={handleSendPush}
            disabled={status === 'pushing' || !canSend}
-          className="w-full min-h-[52px] bg-primary-container hover:bg-[#06241a] text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-2 text-sm active:scale-[0.99] transition disabled:opacity-60"
+          className="w-full min-h-[52px] bg-primary-container hover:bg-forest text-white font-bold rounded-xl shadow-md flex items-center justify-center gap-2 text-sm active:scale-[0.99] transition disabled:opacity-60"
           type="button"
         >
           <span className="material-symbols-outlined text-xl" aria-hidden="true">send_to_mobile</span>
@@ -507,41 +518,6 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
         </button>
       )}
 
-      {/* Recent MoMo Activity Ledger */}
-      <section className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-2.5">
-        <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
-          {str('Recent MoMo Collections Today', 'Ensimbi ezakiriwaggwa mu MoMo leero')}
-        </h3>
-        <div className="space-y-2 text-xs">
-          <div className="flex items-center justify-between p-2 bg-canvas-bg rounded-lg border border-border-line">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-momo-mtn" />
-              <div>
-                <span className="font-bold text-primary block">Joseph Mukasa</span>
-                 <span className="text-[11px] text-text-muted">{str('3 Shares purchase · 09:28 AM', 'Okugula emigabo 3 · 09:28')}</span>
-              </div>
-            </div>
-            <div className="text-right font-mono">
-              <span className="font-bold text-secondary block">+UGX 30,000</span>
-              <span className="text-[10px] text-text-muted">MTN-88410</span>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between p-2 bg-canvas-bg rounded-lg border border-border-line">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-momo-airtel" />
-              <div>
-                <span className="font-bold text-primary block">Peter Ssemwogerere</span>
-                 <span className="text-[11px] text-text-muted">{str('Welfare Contrib. · 08:45 AM', 'Enkoba y’obuyambi · 08:45')}</span>
-              </div>
-            </div>
-            <div className="text-right font-mono">
-              <span className="font-bold text-secondary block">+UGX 5,000</span>
-              <span className="text-[10px] text-text-muted">AIR-77192</span>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
   );
 };

@@ -54,3 +54,18 @@ describe('the app is wired to never store a PIN or lose a commit', () => {
     expect(dual).not.toContain("pin !== String(account.pin)");
   });
 });
+
+describe('a save is never swapped for an older journal copy', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const persist = app.slice(app.indexOf('const persistState'), app.indexOf('const handleSelectGroup'));
+
+  it('saving writes the state it was given', () => {
+    expect(persist).not.toContain('adoptState(rawState)');
+    expect(persist).not.toContain('recoverUnfinishedCommit');
+    expect(persist).toContain('upgradePins(rawState)');
+  });
+
+  it('crash recovery happens at startup instead', () => {
+    expect(app).toContain('recoverUnfinishedCommit(currentGroupId, JSON.parse(cached) as VSLAState)');
+  });
+});

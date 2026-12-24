@@ -145,117 +145,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
     };
     return (
       <main className="flex-1 px-4 pt-3 pb-8 space-y-4 max-w-lg mx-auto w-full">
-        {/* First-run checklist: three things, then it disappears forever */}
-        {showChecklist && !checklistHidden && (
-          <section className="rounded-xl bg-[#00261b] text-white p-4 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <p className="font-bold text-sm">
-                {str('Start here — 3 steps', 'Tandika hano — emitendera 3')}
-              </p>
-              <button
-                type="button"
-                onClick={dismissChecklist}
-                className="text-white/60 hover:text-white text-xs font-bold px-1"
-                aria-label={str('Dismiss', 'Ggalawo')}
-              >
-                ✕
-              </button>
-            </div>
-            {checklist.map((c) => (
-              <button
-                key={c.label}
-                type="button"
-                onClick={() => onNavigate(c.screen)}
-                className="w-full flex items-center gap-2.5 text-left active:scale-[0.99]"
-              >
-                <span
-                  className={`w-7 h-7 rounded-full text-sm font-bold flex items-center justify-center shrink-0 ${
-                    c.done ? 'bg-[#EAB308] text-[#00261b]' : 'bg-white/15 text-white border border-white/30'
-                  }`}
-                >
-                  {c.done ? '✓' : '○'}
-                </span>
-                <span className={`text-sm font-bold ${c.done ? 'line-through opacity-60' : ''}`}>{c.label}</span>
-              </button>
-            ))}
-          </section>
-        )}
-        {/* Who + which group, one line */}
-        <section className="rounded-xl bg-surface-card border border-border-strong p-3 shadow-sm flex items-center gap-2.5">
-          <div
-            className={`w-11 h-11 rounded-full ${
-              currentUser?.avatarBg || 'bg-emerald-700'
-            } text-white flex items-center justify-center font-bold text-base shrink-0`}
-          >
-             {currentUser?.avatarInitials || '?'}
-          </div>
-          <div className="min-w-0 flex-1">
-             <p className="font-bold text-sm text-primary truncate">
-               {currentUser?.name || str('Group secretary', 'Omuwandiisi w’ekibiina')}
-             </p>
-             <p className="text-xs text-text-muted truncate">{displayGroupName}</p>
-          </div>
-          <button
-            type="button"
-            onClick={onOpenAccountModal}
-            className="px-3 py-2 bg-surface-container text-primary border border-border-strong rounded-lg text-xs font-bold shrink-0 min-h-[44px]"
-          >
-             {str(t.home.switchAccount, 'Kyusa akawunti')}
-          </button>
-        </section>
-
-        {/* One compact status card: approvals + backup + sync. Neutral — never red.
-            Red is reserved for money-at-risk (cash gaps, default PIN). */}
-        {(pendingApprovalsCount > 0 || !hasBackup || !isOnline || showLocalOnly) && (
-          <section className="rounded-xl bg-surface-card border border-border-strong p-3 shadow-sm space-y-1">
-            {pendingApprovalsCount > 0 && (
-              <button
-                type="button"
-                onClick={() => onNavigate('approvals')}
-                className="w-full flex items-center gap-2.5 text-left active:scale-[0.99] min-h-[48px]"
-              >
-                <span className="w-9 h-9 rounded-full bg-[#00261b] text-[#EAB308] flex items-center justify-center font-bold text-sm shrink-0">
-                  {pendingApprovalsCount}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-bold text-sm text-primary">
-                     {pendingApprovalsCount} {str(t.home.pendingApprovals, 'ebisanyizo ebirindirira')}
-                   </span>
-                   <span className="block text-xs text-secondary font-bold underline">{str(t.home.reviewQueue, 'Kebera ebisanyizo →')}</span>
-                </span>
-                <span className="material-symbols-outlined text-primary">arrow_forward</span>
-              </button>
-            )}
-            {!hasBackup && (
-              <button
-                type="button"
-                onClick={() => onNavigate('backup')}
-                className="w-full flex items-center gap-2.5 text-left active:scale-[0.99] min-h-[48px] border-t border-border-line pt-2"
-              >
-                <span className="w-9 h-9 rounded-full bg-[#DCFCE7] text-[#006d30] flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[20px]">cloud_sync</span>
-                </span>
-                <span className="min-w-0 flex-1">
-                   <span className="block font-bold text-sm text-primary">{str(t.home.simpleSaveBackup, 'Tereka kkopi y’ebitabo')}</span>
-                   <span className="block text-xs text-text-muted">{str(t.home.simpleSaveBackupSub, 'Eziguma kkopi y’ebitabo oluvayo mu lukuŋŋaana')}</span>
-                </span>
-                <span className="material-symbols-outlined text-primary">arrow_forward</span>
-              </button>
-            )}
-            {(!isOnline || showLocalOnly) && (
-              <p className="flex items-center gap-1.5 text-xs text-text-muted border-t border-border-line pt-2">
-                <span className={`w-2 h-2 rounded-full shrink-0 ${isOnline ? 'bg-secondary' : 'bg-status-warn-tx'}`} />
-                 {!isOnline
-                   ? str('Offline — saved on this phone', 'Tewali mutimbagano — ebikuumibwa ku ssimu eno')
-                   : str('Saved on this phone only', 'Ebikuumibwa ku ssimu eno yokka')}
-              </p>
-            )}
-          </section>
-        )}
-
         {/* Box cash, huge — plain words: counted cash in the metal box */}
-        <section className="bg-primary-container text-white rounded-xl p-5 shadow-md">
-          <p className="text-xs text-primary-fixed uppercase tracking-wider font-semibold">
+        <section className="relative overflow-hidden isolate bg-primary-container text-white rounded-[28px] p-5 shadow-lg">
+          {/* brand watermark, like the balance card on the landing page */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute -right-4 -bottom-6 -z-10 font-extrabold text-[88px] leading-none tracking-tighter text-white/[0.05]"
+          >
+            VSLA
+          </span>
+          <span
+            aria-hidden="true"
+            className="absolute right-4 top-4 w-10 h-10 rounded-full bg-lime text-forest flex items-center justify-center"
+          >
+            <span className="material-symbols-outlined">account_balance_wallet</span>
+          </span>
+          <p className="text-xs text-primary-fixed uppercase tracking-wider font-semibold pr-12">
              {str(t.home.boxCashBalance, 'Ssente enkalu eziri mu sanduuko')}
           </p>
           <p className="font-mono font-bold tracking-tight mt-1">
@@ -301,27 +206,27 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('meeting_wizard')}
-            className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-[#15803D] text-white rounded-xl font-bold text-lg shadow active:scale-[0.99]"
+            className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-lime text-forest rounded-2xl font-bold text-lg shadow active:scale-[0.99]"
           >
-            <span className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold text-xl shrink-0">1</span>
+            <span className="w-10 h-10 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-xl shrink-0">1</span>
              {dual(str(t.home.startMeeting, 'Tandika olukuŋŋaana lwa kukya'))}
             <span className="material-symbols-outlined ml-auto">arrow_forward</span>
           </button>
           <button
             type="button"
             onClick={() => onNavigate('member_passbook')}
-            className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-surface-card border-2 border-border-strong rounded-xl font-bold text-lg text-primary shadow-sm active:scale-[0.99]"
+            className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-surface-card border-2 border-border-strong rounded-2xl font-bold text-lg text-primary shadow-sm active:scale-[0.99]"
           >
-            <span className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xl shrink-0">2</span>
+            <span className="w-10 h-10 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-xl shrink-0">2</span>
             {dual(str(t.nav.members, 'Abakiise'))}
             <span className="material-symbols-outlined ml-auto">arrow_forward</span>
           </button>
           <button
             type="button"
             onClick={() => onNavigate('approvals')}
-            className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-surface-card border-2 border-border-strong rounded-xl font-bold text-lg text-primary shadow-sm active:scale-[0.99]"
+            className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-surface-card border-2 border-border-strong rounded-2xl font-bold text-lg text-primary shadow-sm active:scale-[0.99]"
           >
-            <span className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xl shrink-0">3</span>
+            <span className="w-10 h-10 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-xl shrink-0">3</span>
             {dual(str(t.nav.approvals, 'Okukkiriza'))}
             {pendingApprovalsCount > 0 && (
               <span className="ml-1 px-2 py-0.5 rounded-full bg-status-warn-bg text-status-warn-tx text-xs font-bold border border-[#FDE68A]">
@@ -332,6 +237,90 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </button>
         </section>
 
+        {/* One compact status card: approvals + backup + sync. Neutral — never red.
+            Red is reserved for money-at-risk (cash gaps, default PIN). */}
+        {(pendingApprovalsCount > 0 || !hasBackup || !isOnline || showLocalOnly) && (
+          <section className="rounded-xl bg-surface-card border border-border-strong p-3 shadow-sm space-y-1">
+            {pendingApprovalsCount > 0 && (
+              <button
+                type="button"
+                onClick={() => onNavigate('approvals')}
+                className="w-full flex items-center gap-2.5 text-left active:scale-[0.99] min-h-[48px]"
+              >
+                <span className="w-9 h-9 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-sm shrink-0">
+                  {pendingApprovalsCount}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-bold text-sm text-primary">
+                     {pendingApprovalsCount} {str(t.home.pendingApprovals, 'ebisanyizo ebirindirira')}
+                   </span>
+                   <span className="block text-xs text-secondary font-bold underline">{str(t.home.reviewQueue, 'Kebera ebisanyizo →')}</span>
+                </span>
+                <span className="material-symbols-outlined text-primary">arrow_forward</span>
+              </button>
+            )}
+            {!hasBackup && (
+              <button
+                type="button"
+                onClick={() => onNavigate('backup')}
+                className="w-full flex items-center gap-2.5 text-left active:scale-[0.99] min-h-[48px] border-t border-border-line pt-2 first:border-t-0 first:pt-0"
+              >
+                <span className="w-9 h-9 rounded-full bg-[#DCFCE7] text-secondary flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-[20px]">cloud_sync</span>
+                </span>
+                <span className="min-w-0 flex-1">
+                   <span className="block font-bold text-sm text-primary">{str(t.home.simpleSaveBackup, 'Tereka kkopi y’ebitabo')}</span>
+                   <span className="block text-xs text-text-muted">{str(t.home.simpleSaveBackupSub, 'Eziguma kkopi y’ebitabo oluvayo mu lukuŋŋaana')}</span>
+                </span>
+                <span className="material-symbols-outlined text-primary">arrow_forward</span>
+              </button>
+            )}
+            {(!isOnline || showLocalOnly) && (
+              <p className="flex items-center gap-1.5 text-xs text-text-muted border-t border-border-line pt-2">
+                <span className={`w-2 h-2 rounded-full shrink-0 ${isOnline ? 'bg-secondary' : 'bg-status-warn-tx'}`} />
+                 {!isOnline
+                   ? str('Offline — saved on this phone', 'Tewali mutimbagano — ebikuumibwa ku ssimu eno')
+                   : str('Saved on this phone only', 'Ebikuumibwa ku ssimu eno yokka')}
+              </p>
+            )}
+          </section>
+        )}
+
+        {/* First-run checklist: three things, then it disappears forever */}
+        {showChecklist && !checklistHidden && (
+          <section className="rounded-2xl bg-primary text-white p-4 space-y-2.5">
+            <div className="flex items-center justify-between">
+              <p className="font-bold text-sm">
+                {str('Start here — 3 steps', 'Tandika hano — emitendera 3')}
+              </p>
+              <button
+                type="button"
+                onClick={dismissChecklist}
+                className="text-white/60 hover:text-white text-xs font-bold px-1"
+                aria-label={str('Dismiss', 'Ggalawo')}
+              >
+                ✕
+              </button>
+            </div>
+            {checklist.map((c) => (
+              <button
+                key={c.label}
+                type="button"
+                onClick={() => onNavigate(c.screen)}
+                className="w-full flex items-center gap-2.5 text-left active:scale-[0.99]"
+              >
+                <span
+                  className={`w-7 h-7 rounded-full text-sm font-bold flex items-center justify-center shrink-0 ${
+                    c.done ? 'bg-lime text-forest' : 'bg-white/15 text-white border border-white/30'
+                  }`}
+                >
+                  {c.done ? '✓' : '○'}
+                </span>
+                <span className={`text-sm font-bold ${c.done ? 'line-through opacity-60' : ''}`}>{c.label}</span>
+              </button>
+            ))}
+          </section>
+        )}
         {/* Quiet way out — one text link, nothing competing */}
         <button
           type="button"
@@ -618,7 +607,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {/* Start Meeting: Primary Accent Action */}
           <button
             onClick={() => onNavigate('meeting_wizard')}
-            className="col-span-2 min-h-[56px] w-full flex items-center justify-between px-4 py-3 bg-[#15803D] hover:bg-primary text-white rounded-lg font-body-sm-bold text-body-sm-bold shadow-[0px_1px_3px_rgba(0,0,0,0.08)] active:scale-[0.99] transition-all"
+            className="col-span-2 min-h-[56px] w-full flex items-center justify-between px-4 py-3 bg-secondary hover:bg-primary text-white rounded-lg font-body-sm-bold text-body-sm-bold shadow-[0px_1px_3px_rgba(0,0,0,0.08)] active:scale-[0.99] transition-all"
             type="button"
           >
             <div className="flex items-center gap-3">
@@ -757,7 +746,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('meeting_wizard')}
-                className="px-5 min-h-[48px] bg-[#15803D] text-white rounded-lg font-bold text-sm active:scale-[0.99]"
+                className="px-5 min-h-[48px] bg-secondary text-white rounded-lg font-bold text-sm active:scale-[0.99]"
               >
                  {str(t.home.startMeeting, 'Tandika olukuŋŋaana lwa kukya')}
               </button>

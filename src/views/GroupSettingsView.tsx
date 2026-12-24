@@ -240,18 +240,18 @@ export const GroupSettingsView: React.FC<GroupSettingsViewProps> = ({
           <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
             {str('Plan', 'Ennanga y’ekibiina')}
           </h3>
-          <span className={`px-2 py-0.5 rounded text-xs font-bold font-mono ${plan === 'free' ? 'bg-surface-container text-text-muted border border-border-strong' : 'bg-[#EAB308] text-[#00261b]'}`}>
+          <span className={`px-2 py-0.5 rounded text-xs font-bold font-mono ${plan === 'free' ? 'bg-surface-container text-text-muted border border-border-strong' : 'bg-lime text-forest'}`}>
             {plan === 'free' ? str('FREE', 'BWERU') : plan.toUpperCase()} · {membersCount}/{memberCapForPlan(plan)}
           </span>
         </div>
         {plan === 'free' ? (
           <a
-            href={`https://wa.me/256772445566?text=${encodeURIComponent(str(`Hello VSLA UG! I want Pro for ${groupName} (${membersCount} members).`, `Mukwege VSLA UG! Nwantula Pro ku kibiina kya ${form.groupName} (${membersCount} abakiise).`))}`}
+            href={`https://wa.me/256727790003?text=${encodeURIComponent(str(`Hello VSLA UG! Please add to the Pro waitlist: ${groupName} (${membersCount} members).`, `Mukwege VSLA UG! Nwantula Pro ku kibiina kya ${form.groupName} (${membersCount} abakiise).`))}`}
             target="_blank"
             rel="noreferrer"
-            className="block text-center w-full min-h-[48px] leading-[48px] bg-[#006d30] text-white rounded-lg font-bold text-sm active:scale-[0.99]"
+            className="block text-center w-full min-h-[48px] leading-[48px] bg-secondary text-white rounded-lg font-bold text-sm active:scale-[0.99]"
           >
-            {str('Upgrade to Pro — WhatsApp', 'Yongera ku Pro — WhatsApp')}
+            {str('Pro is coming soon — join the waitlist', 'Pro ajja — weewandiise')}
           </a>
         ) : (
           <p className="text-[11px] text-text-muted">
@@ -296,6 +296,7 @@ export const GroupSettingsView: React.FC<GroupSettingsViewProps> = ({
           {logoError && <p className="text-[11px] font-bold text-status-bad-tx">{logoError}</p>}
           <p className="text-[11px] text-text-muted mt-1">{str('Your logo replaces the VSLA mark everywhere in this app — top bar, sign-in, receipts.', 'Alogo yo kajja kulamba alogo ya VSLA buli kifo mu poroguramu kino — ku n’olugala, k’ekyirizibwa n’ebisindika.')}</p>
         </div>
+          <h3 className="text-sm font-bold text-primary pt-3 border-t border-border-line">{str('Group details', 'Ebikwata ku kibiina')}</h3>
         <div>
           <label className="text-[11px] font-bold text-text-muted uppercase block mb-1">{str('Group name', 'Erinina ly’ekibiina')}</label>
           <input value={form.groupName} onChange={(e) => set('groupName', e.target.value)} className={inputCls} />
@@ -324,7 +325,7 @@ export const GroupSettingsView: React.FC<GroupSettingsViewProps> = ({
              <input type="number" min={1000} step={500} value={form.sharePrice} onChange={(e) => set('sharePrice', Number(e.target.value))} className={`${inputCls} font-mono`} />
            </div>
            <div>
-             <label className="text-[11px] font-bold text-text-muted uppercase block mb-1">{str('Welfare / month (UGX)', 'Obuyambi / mwezi (UGX)')}</label>
+             <label className="text-[11px] font-bold text-text-muted uppercase block mb-1">{str('Welfare / meeting (UGX)', 'Obuyambi / lukuŋŋaana (UGX)')}</label>
              <input type="number" min={0} step={500} value={form.welfareMonthly} onChange={(e) => set('welfareMonthly', Number(e.target.value))} className={`${inputCls} font-mono`} />
            </div>
          </div>
@@ -346,7 +347,7 @@ export const GroupSettingsView: React.FC<GroupSettingsViewProps> = ({
            </div>
          </div>
          <div className="border-t border-border-line pt-3 space-y-2">
-           <h3 className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">{str('Group rules', 'Amateeka g’ekibiina')} <InfoTip label={str('About group rules', 'Kikwata amateeka g’ekibiina')} language={language}>{str('These rules control how many shares, confirmers, borrowing and loan fees the group uses.', 'Amateeka gano gata ku nyingi y’emigabo, abakakikiza, okuwewola n’amagoba g’ebyewolo agatambula mu kibiina.')}</InfoTip></h3>
+           <h3 className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">{str('Loan and share rules', 'Amateeka g’ebbanja n’emigabo')} <InfoTip label={str('About group rules', 'Kikwata amateeka g’ekibiina')} language={language}>{str('These rules control how many shares, confirmers, borrowing and loan fees the group uses.', 'Amateeka gano gata ku nyingi y’emigabo, abakakikiza, okuwewola n’amagoba g’ebyewolo agatambula mu kibiina.')}</InfoTip></h3>
            <div className="grid grid-cols-2 gap-2">
              <div>
                <label className="text-[11px] font-bold text-text-muted uppercase block mb-1">{str('Max shares / meeting', 'Emigabo ekikomo / lukuŋŋaana')}</label>

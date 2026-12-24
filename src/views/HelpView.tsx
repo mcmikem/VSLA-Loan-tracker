@@ -14,7 +14,7 @@ interface HelpViewProps {
   reporterName?: string;
 }
 
-const SUPPORT_WHATSAPP = '256772445566';
+const SUPPORT_WHATSAPP = '256727790003';
 
 /**
  * Upgrade #18 — in-app Help & Support center.
@@ -105,22 +105,22 @@ export const HelpView: React.FC<HelpViewProps> = ({
         href={`https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent(supportMessage)}`}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center gap-3 bg-[#006d30] text-white rounded-xl p-4 shadow-sm active:scale-[0.99]"
+        className="flex items-center gap-3 bg-secondary text-white rounded-xl p-4 shadow-sm active:scale-[0.99]"
       >
         <span className="material-symbols-outlined text-[28px]">support_agent</span>
         <span>
            <span className="block font-bold text-sm">{str('Chat with support on WhatsApp', 'Yogera n’buyambi ku WhatsApp')}</span>
-           <span className="block text-xs opacity-80">+256 772 445566 · {str('Mon–Sat, 8am–6pm', 'Muw–Muk, 8:00–18:00')}</span>
+           <span className="block text-xs opacity-80">0727 790 003 · {str('Mon–Sat, 8am–6pm', 'Muw–Muk, 8:00–18:00')}</span>
         </span>
       </a>
 
       {/* Practice mode: safe play-money group for first-time smartphone users */}
       <section className="bg-[#FFF8E1] border-2 border-[#EAB308] rounded-xl p-4 space-y-2">
-        <h2 className="font-bold text-sm text-[#00261b] flex items-center gap-1.5">
+        <h2 className="font-bold text-sm text-primary flex items-center gap-1.5">
           <span className="material-symbols-outlined text-[20px]">sports_esports</span>
            {str('Try first with play money', 'Zooka ogezeeko n:ssente za kuzannya')}
         </h2>
-        <p className="text-xs text-[#4B5563] leading-relaxed">
+        <p className="text-xs text-text-muted leading-relaxed">
           {str(
             'New to apps? Open a fake 5-member group. Record shares, repay a loan, seal a meeting — nothing real moves. Your real group is saved and restored.',
              'Omanyi poroguramu? Ggulawo ekibiina eky’ekigezo ekirimu abakiise 5. Weeyigire okutereka emigabo n’okuzimba olukuŋŋaana — tewali ssente ddala ezikwatibwako. Ekibiina kyo ekiddu kikuumibwa bulungi.'
@@ -130,7 +130,7 @@ export const HelpView: React.FC<HelpViewProps> = ({
           <button
             type="button"
             onClick={onExitPractice}
-            className="w-full min-h-[52px] bg-[#00261b] text-white rounded-lg font-bold text-sm active:scale-[0.99]"
+            className="w-full min-h-[52px] bg-primary text-white rounded-lg font-bold text-sm active:scale-[0.99]"
           >
              {str('Exit practice → back to my real group', 'Fuluma mu kuzannya → ddayo ekibiina kyange ekiddu')}
           </button>
@@ -138,7 +138,7 @@ export const HelpView: React.FC<HelpViewProps> = ({
           <button
             type="button"
             onClick={onEnterPractice}
-            className="w-full min-h-[52px] bg-[#EAB308] text-[#00261b] rounded-lg font-bold text-sm active:scale-[0.99]"
+            className="w-full min-h-[52px] bg-[#EAB308] text-primary rounded-lg font-bold text-sm active:scale-[0.99]"
           >
              {str('Open practice group (free, safe)', 'Ggulawo ekibiina eky’ekigezo (bweru, kirungi)')}
           </button>

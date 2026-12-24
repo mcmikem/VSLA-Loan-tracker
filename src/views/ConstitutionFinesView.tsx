@@ -14,6 +14,10 @@ interface ConstitutionFinesViewProps {
   meetingNumber?: number;
   /** Member directory for face photos (low-literacy verification). */
   members?: Member[];
+  sharePrice?: number;
+  maxShares?: number;
+  welfareAmount?: number;
+  multiplier?: number;
 }
 
 const INFRACTIONS = [
@@ -32,6 +36,10 @@ export const ConstitutionFinesView: React.FC<ConstitutionFinesViewProps> = ({
   language = 'EN',
   meetingNumber = 0,
   members = [],
+  sharePrice = 10000,
+  maxShares = 5,
+  welfareAmount = 5000,
+  multiplier = 3,
 }) => {
   const [selectedMember, setSelectedMember] = useState('');
   const [selectedMemberNo, setSelectedMemberNo] = useState('');
@@ -76,7 +84,7 @@ export const ConstitutionFinesView: React.FC<ConstitutionFinesViewProps> = ({
           </button>
           <div>
             <h1 className="text-headline-md font-headline-md text-primary font-bold">
-              {language === 'LU' ? 'Amateeka n’Amisango' : 'Ssemateeka n\'Emisoso'}
+              {language === 'LU' ? 'Amateeka n’Amisango' : 'Rules & fines'}
             </h1>
             <p className="text-xs text-text-muted">
               {str('VSLA Constitution Rules & Fines Ledger', 'Amateeka aga-VSLA n’ekitabo ky’amisango')}
@@ -159,7 +167,7 @@ export const ConstitutionFinesView: React.FC<ConstitutionFinesViewProps> = ({
         className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-3"
       >
         <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
-          {str('Levy Instant Meeting Fine', 'Sazaamu engassi mu lukuŋŋaana')}
+          {str('Add a fine', 'Yongerako engassi')}
         </h3>
 
         <div>
@@ -218,25 +226,25 @@ export const ConstitutionFinesView: React.FC<ConstitutionFinesViewProps> = ({
       {/* Constitution Rules Reference Table */}
       <section className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-2">
         <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
-          {str('Bakwata Adopted Constitution Bylaws', 'Amateeka aga Bakwata gaakamatakulatwa')}
+          {str('Group rules', 'Amateeka g’ekibiina')}
         </h3>
         <ul className="text-xs space-y-1.5 text-text-muted list-disc pl-4 leading-relaxed">
           <li>
             {str(
-              'Every member must purchase minimum 1 share (UGX 10,000) and maximum 5 shares weekly.',
-              'Buli mukiise alina okugula omugabo 1 (UGX 10,000) n’akakali ku 5 buli wiiki.'
+              `Each share is UGX ${sharePrice.toLocaleString('en-US')}. A member may buy up to ${maxShares} shares per meeting.`,
+              `Omugabo gumu gwa UGX ${sharePrice.toLocaleString('en-US')}. Mmemba asobola okugula emigabo egitassukka ${maxShares} mu lukuŋŋaana.`
             )}
           </li>
           <li>
             {str(
-              'Welfare contribution of UGX 2,000 is mandatory at each sitting for emergency coverage.',
-              'Okuyingiza UGX 2,000 mu buyambi kwa kikomo buli lukuŋŋaana kwa kuyamba mu kemergesi.'
+              `Welfare contribution: UGX ${welfareAmount.toLocaleString('en-US')}.`,
+              `Ssente z’obuyambi: UGX ${welfareAmount.toLocaleString('en-US')}.`
             )}
           </li>
           <li>
             {str(
-              'Loans are appraised strictly up to 3x cumulative shares savings of the borrower.',
-              'Ebbanja biguliriza nga 3× nterekanya y’emigabo gy’omukwatta gy’omuyoola.'
+              `A loan can be up to ${multiplier}× the borrower’s share savings.`,
+              `Ebbanja lisobola okutuuka ku mirundi ${multiplier} egy’emigabo gy’omuwozi.`
             )}
           </li>
           <li>

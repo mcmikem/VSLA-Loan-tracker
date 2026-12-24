@@ -65,8 +65,8 @@ export const AmountConfirmDialog: React.FC<AmountConfirmDialogProps> = ({
             <span className="material-symbols-outlined text-[16px]">fact_check</span>
             {lu ? 'Kakasa amount' : 'Check the amount'}
           </span>
-          <p className="text-sm font-bold text-[#00261b]">{headline}</p>
-          <p className="text-[11px] text-[#4B5563]">
+          <p className="text-sm font-bold text-primary">{headline}</p>
+          <p className="text-[11px] text-text-muted">
             {lu
               ? 'Andiika enda kikono awe, olunaku olwo. Oliiba bw\'alaba n\'alaba.'
               : 'Type the amount again with your own hands, so nobody pays the wrong number.'}
@@ -74,15 +74,15 @@ export const AmountConfirmDialog: React.FC<AmountConfirmDialogProps> = ({
         </div>
 
         <div className="text-center py-2 rounded-xl bg-[#EAF7EE] border border-[#bceed7]">
-          <span className="block text-[11px] font-bold text-[#006d30] uppercase">{lu ? 'Amount' : 'Amount'}</span>
-          <span className="block font-mono text-3xl font-bold text-[#00261b]">
+          <span className="block text-[11px] font-bold text-secondary uppercase">{lu ? 'Amount' : 'Amount'}</span>
+          <span className="block font-mono text-3xl font-bold text-primary">
             <span className="text-base align-top mr-1">UGX</span>
             {expected.toLocaleString('en-US')}
           </span>
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-[#00261b] mb-1" htmlFor="amount-recheck">
+          <label className="block text-xs font-bold text-primary mb-1" htmlFor="amount-recheck">
             {lu ? 'Andiika amount n\'era kikono' : 'Type the amount again'}
           </label>
           <input
@@ -96,7 +96,7 @@ export const AmountConfirmDialog: React.FC<AmountConfirmDialogProps> = ({
             autoComplete="off"
             placeholder={String(expected)}
             className={`w-full min-h-[56px] rounded-lg px-3 font-mono text-xl text-center border-2 bg-white ${
-              error ? 'border-status-bad-tx' : 'border-[#00261b]'
+              error ? 'border-status-bad-tx' : 'border-primary'
             }`}
           />
           {error && (
@@ -110,7 +110,7 @@ export const AmountConfirmDialog: React.FC<AmountConfirmDialogProps> = ({
         <div className="space-y-2">
           <button
             type="submit"
-            className="w-full min-h-[56px] rounded-xl bg-[#00261b] text-white font-bold text-sm active:scale-[0.99]"
+            className="w-full min-h-[56px] rounded-xl bg-primary text-white font-bold text-sm active:scale-[0.99]"
           >
             {confirmLabel || (lu ? 'Kikasa, siikate' : 'Yes, that is the amount')}
           </button>

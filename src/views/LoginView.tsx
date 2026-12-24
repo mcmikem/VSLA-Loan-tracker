@@ -120,7 +120,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
         <button
           type="submit"
           disabled={busy || !selected}
-          className="w-full min-h-[52px] bg-[#0b3d2e] text-white rounded-xl font-bold text-sm active:scale-[0.99] disabled:opacity-60"
+          className="w-full min-h-[52px] bg-primary-container text-white rounded-xl font-bold text-sm active:scale-[0.99] disabled:opacity-60"
         >
            {busy ? str('Checking PIN…', 'Kukebera PIN…') : str('Sign in', 'Yingira')}
         </button>

@@ -439,6 +439,104 @@
     #faq .faq-btn{background:transparent;border:0;color:inherit;border-radius:var(--r)}
     #menu-open,#menu-close,[data-close-modal]:not(.absolute.inset-0):not(.btn){background:transparent;border:0}
 
+    /* partner-strip position from the reference, as plain text: names, not logos */
+    .works{padding-block:8px 16px;text-align:center}
+    .works-label{font-size:13px;font-weight:700;color:var(--canopy);margin-bottom:14px}
+    .works-list{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 44px;list-style:none;margin:0;padding:0;font-size:clamp(17px,2.2vw,24px);font-weight:800;letter-spacing:-.02em;color:#6B7266}
+    b.hl{color:var(--leaf);font-weight:inherit}
+    b.hl2{color:var(--teal);font-weight:inherit;white-space:nowrap}
+    /* oversized wordmark behind the lime band and its balance card */
+    .band-lime,.demo-tile{position:relative;isolation:isolate}
+    .band-lime{overflow:clip}
+    .band-lime::after{content:"VSLA";position:absolute;right:-.04em;bottom:-.2em;z-index:-1;font-weight:800;font-size:clamp(140px,28vw,400px);line-height:1;letter-spacing:-.06em;color:rgba(31,122,31,.12);pointer-events:none}
+    .demo-tile{border-radius:28px}
+
+    /* airy hero: headline, one line, two buttons */
+    .hero-copy .sec-lede{max-width:40ch}
+    @media(min-width:1024px){.hero-grid{padding-block:96px 104px;row-gap:56px}}
+
+    /* features: one large statement, then four tall cards */
+    .feat-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .feat-head .eyebrow{margin:0}
+    .feat-note{font-size:14px;font-weight:600}
+    .statement{max-width:820px;margin-bottom:40px}
+    .feat-sub span{font-size:14px!important;line-height:1.35}
+    .demo-total{font-size:clamp(30px,8.6vw,44px)!important;white-space:nowrap}
+    .statement span{display:block;font-weight:800}
+    .bento .feat{min-height:340px}
+    .feat-sub{font-size:14px;font-weight:700;color:var(--deep);margin:8px 0 0}
+    .bento .feat p:not(.feat-sub){margin-top:auto}
+    .feat-art{background:#D6F37F}
+    .feat-art .art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+    .feat-art h3{margin-top:auto;background:rgba(255,255,255,.92);margin-inline:12px;margin-bottom:12px;border-radius:12px;padding:10px 12px}
+    /* steps band */
+    .steps h2{margin-bottom:28px}
+    .who-for{font-size:12px;font-weight:800;letter-spacing:.1em;margin-bottom:16px}
+    .band-lime .who-num{width:44px;height:44px}
+    .tile-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+    .tile-btn{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);font-size:14px;font-weight:700;color:#fff;text-decoration:none}
+    .tile-plus{margin-left:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--deep)}
+
+    /* lower sections: the same tinted and charcoal cards as the top of the page */
+    .proof article.lcard,.privacy .grid12>*{border:0!important;border-radius:var(--r-lg);background:#D6F37F!important}
+    .proof article.lcard:nth-child(2),.privacy .grid12>:nth-child(2){background:#B7F227!important}
+    .proof article.lcard:nth-child(3),.privacy .grid12>:nth-child(3){background:#C9F75B!important}
+    .flow-panel.lcard,.officers .who-col.lcard,.account .canva-header{background:var(--card);color:#fff;border:0}
+    .flow-panel.lcard{border-radius:28px}
+    .flow-panel .rounded-lg{color:var(--forest)}
+    .officers .max-w-2xl{max-width:none!important}
+    .officers .who-col.lcard{border-radius:28px;padding:32px}
+    .officers .eyebrow{background:var(--lime);color:var(--forest)}
+    @media(min-width:1024px){.officers .who-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+    .officers .who-num{background:var(--lime);color:var(--forest)}
+    .passbook{border-radius:28px}
+    .compare-paper.paper{background:#E9EDE0;border:0}
+    .compare-paper::before{display:none}
+    .market-row{border:0;background:#fff;border-radius:var(--r-lg)}
+    .market-ico{background:var(--lime);border-radius:50%}
+    .faq-item{border-color:transparent;border-radius:var(--r-lg)}
+
+    /* polish pass against the reference */
+    .hero-copy h1 em{display:inline}
+    .hero-copy .fz-54 span{text-wrap:balance}
+    .hero-audience{margin-top:18px;letter-spacing:.04em}
+    .hero-chips-wrap{align-self:start}
+    @media(min-width:1024px){.hero-chips-wrap{grid-column:1}}
+    .bank-card{overflow:hidden;isolation:isolate}
+    .bank-card::after{content:"";position:absolute;right:-18%;top:-45%;width:75%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.16);z-index:-1}
+    .bank-card strong{display:block}
+    .bank-card small{display:block;margin:0}
+    .chip{width:2.6em;height:2em}
+    .nfc{width:1.6em;height:1.6em}
+    .float-tag{position:absolute;right:0;top:66%;z-index:3;display:inline-flex;align-items:center;gap:.5em;padding:.7em 1.2em;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:var(--sh-3);font-weight:700}
+    .float-tag .ms{width:1.4em;height:1.4em;color:var(--canopy)}
+    .hero-art .bubble{display:none}
+    .bento .feat p:not(.feat-sub){font-size:14px}
+    .bento .feat p span{font-size:14px!important}
+    .feat .watermark{width:240px!important;height:240px!important;opacity:.2;right:-22%;bottom:14%}
+    .tile-head{display:flex;justify-content:space-between;align-items:center}
+    .tile-pill{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
+    .tile-eye{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center}
+    .tile-eye .ms{width:20px;height:20px}
+    .band-lime::after{color:rgba(31,122,31,.18)}
+    /* header must not wrap between the desktop breakpoint and wide screens */
+    header .btn-ring,header .login-link{white-space:nowrap}
+    @media(min-width:1024px) and (max-width:1279px){header nav a[href="#top"] .truncate{display:none}header .gap-7{gap:18px}}
+    header a[href="#top"] .canva-text:first-child{font-size:21px!important;letter-spacing:-.03em;color:var(--canopy)}
+
+    .hero-price{align-self:start;font-size:14px;font-weight:700;color:var(--canopy)}
+    @media(min-width:1024px){.hero-price{grid-column:1}}
+
+    .cash-box{position:absolute;right:2%;top:17%;width:66%;aspect-ratio:1.45;display:flex;flex-direction:column;border-radius:.8em;color:var(--forest);box-shadow:var(--sh-3);border:2px solid #7D8781;background:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 4px),linear-gradient(160deg,#EEF2EF,#B9C2BC 45%,#DDE3DF 70%,#A5AFA8)}
+    .box-handle{position:absolute;left:34%;width:32%;bottom:100%;height:1.9em;border:.55em solid #7D8781;border-bottom:0;border-radius:1em 1em 0 0}
+    .box-lid{display:flex;justify-content:space-between;align-items:center;gap:1em;padding:.8em 1.2em;border-bottom:3px solid #7D8781;box-shadow:0 2px 0 rgba(255,255,255,.8)}
+    .box-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:.9em 1.2em 1em}
+    .box-body small{display:block;font-size:.8em}
+    .box-body strong{display:block;font-size:1.7em;line-height:1.15}
+    .box-locks{display:flex;justify-content:space-around;padding-inline:8%}
+    .box-locks i{width:2.5em;height:2.5em;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#F6E7A6,#C9A33A);border:2px solid #8A6F1F;color:#2A2308}
+    .box-locks svg{width:1.6em;height:1.6em}
+
     }
 </style>
 </head>
@@ -481,7 +579,7 @@
 <!--/ICON-SPRITE-->
   <header class="canva-header sticky top-0 z-40 w-full">
    <nav class="shell h-16 flex items-center justify-between gap-4" aria-label="Main"><a href="#top" class="flex items-center gap-3 min-w-0"> <span class="w-9 h-9 rounded-lg overflow-hidden shrink-0" aria-hidden="true"><img src="/icon.svg" alt="" width="36" height="36" class="w-9 h-9 block"></span> <span class="flex flex-col min-w-0 leading-tight"> <span class="canva-text" style="font-weight: 800; font-size: 17px;">VSLA UG</span> <span class="canva-text hidden sm:block truncate" style="font-weight: 400; font-size: 12px; letter-spacing: 0.02rem;">Village Savings and Loan App Uganda</span> </span> </a>
-    <div class="hidden lg:flex items-center gap-7"><a href="#members" class="nav-link"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebirimu</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Features</span></a> <a href="#meeting" class="nav-link"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Enkola</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">How it works</span></a> <a href="#marketplace" class="nav-link"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Akatale</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Marketplace</span></a> <a href="#pricing" class="nav-link"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebbeeeyi</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Pricing</span></a> <a href="#faq" class="nav-link"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebibuuzo</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">FAQ</span></a>
+    <div class="hidden lg:flex items-center gap-7"><a href="#members" class="nav-link"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebirimu</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Features</span></a> <a href="#meeting" class="nav-link"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Enkola</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">How it works</span></a> <a href="#pricing" class="nav-link"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebbeeeyi</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Pricing</span></a> <a href="#faq" class="nav-link"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebibuuzo</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">FAQ</span></a>
     </div>
     <div class="flex items-center gap-3">
      <div class="hidden sm:flex rounded-full p-1 text-xs font-bold jak" role="group" aria-label="Language">
@@ -492,222 +590,120 @@
   </header>
   <div id="drawer" class="fixed inset-0 z-50 hidden" aria-hidden="true">
    <div class="absolute inset-0" data-close-drawer></div>
-   <aside class="canva-sidebar drawer-panel absolute right-0 top-0 h-full w-80 max-w-[85%] p-6 flex flex-col gap-2" aria-label="Mobile menu"><button type="button" id="menu-close" class="self-end min-w-[44px] min-h-[44px] grid place-items-center rounded-lg mb-4" aria-label="Close menu"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-close" xlink:href="#i-close"/></svg></button> <a href="#members" class="py-3"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebirimu</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Features</span></a> <a href="#meeting" class="py-3"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Enkola</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">How it works</span></a> <a href="#marketplace" class="py-3"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Akatale</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Marketplace</span></a> <a href="#pricing" class="py-3"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebbeeeyi</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Pricing</span></a> <a href="#faq" class="py-3"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebibuuzo</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">FAQ</span></a>
+   <aside class="canva-sidebar drawer-panel absolute right-0 top-0 h-full w-80 max-w-[85%] p-6 flex flex-col gap-2" aria-label="Mobile menu"><button type="button" id="menu-close" class="self-end min-w-[44px] min-h-[44px] grid place-items-center rounded-lg mb-4" aria-label="Close menu"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-close" xlink:href="#i-close"/></svg></button> <a href="#members" class="py-3"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebirimu</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Features</span></a> <a href="#meeting" class="py-3"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Enkola</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">How it works</span></a> <a href="#pricing" class="py-3"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebbeeeyi</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Pricing</span></a> <a href="#faq" class="py-3"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebibuuzo</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">FAQ</span></a>
     <div class="flex rounded-full p-1 text-xs font-bold jak w-max mt-4" role="group" aria-label="Language">
      <button type="button" class="lang-btn px-4 min-h-[44px] rounded-full" data-lang="lu" aria-pressed="true">LG</button><button type="button" class="lang-btn px-4 min-h-[44px] rounded-full" data-lang="en" aria-pressed="false">EN</button>
     </div><a href="/app" data-open-app class="canva-button btn mt-4"><span class="lu" style="font-weight: 700; font-size: 14px;">Tandika pilot ya bwereere</span><span class="en" style="font-weight: 700; font-size: 14px;">Start free pilot</span></a>
+    <a class="js-call flex items-center justify-center min-h-[44px] text-sm" href="tel:+256752338171"><span class="lu">Kubira: 0752 338 171</span><span class="en">Call us: 0752 338 171</span></a>
+    <a class="js-whatsapp flex items-center justify-center min-h-[44px] text-sm" href="https://wa.me/256727790003">WhatsApp 0727 790 003</a>
    </aside>
   </div>
   <main id="top" class="w-full">
    <section class="hero w-full relative overflow-hidden">
     <div class="shell hero-grid">
     <div class="hero-copy">
-     <p class="canva-tag pill px-3 py-1.5 mb-6"><span class="w-1.5 h-1.5 rounded-full" aria-hidden="true"></span><span class="canva-text" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">VSLA · SACCO · Investment clubs · Bibinja by’obuyambi</span></p>
-     <h1 class="fz-54 head-h1"><span class="canva-text lu" style="font-weight: 800; font-size: 54px; letter-spacing: -0.02rem; line-height: 1.08;">Eby’okutereka byo. Ebbanja lyo. <em>Ebiwandiiko byo.</em></span><span class="canva-text en" style="font-weight: 800; font-size: 54px; letter-spacing: -0.02rem; line-height: 1.08;">Your savings. Your loan. <em>Your record.</em></span></h1>
-     <p class="sec-lede mt-6"><span class="canva-text lu" style="font-weight: 400; font-size: 18px; line-height: 1.55;">VSLA UG kiteeka ebiwandiiko by’ekibiina kyo ku ssimu yo. Laba eby’okutereka ne shares zo, saba ebbanja era ogoberere okukkirizibwa, fuuna okujjukizibwa kukusasula, tunda ebintu byo eri bammemba, era goberera ebisaliddwa mu lukiiko — ne bwe wabaawo yintaneti.</span><span class="canva-text en" style="font-weight: 400; font-size: 18px; line-height: 1.55;">VSLA UG puts your group’s records on your phone. See your savings and shares, request a loan and track approval, get repayment reminders, sell to members, and follow meeting decisions — even without internet.</span></p>
-     <p class="hero-rule mt-6 pl-4"><span class="canva-text lu" style="font-weight: 700; font-size: 18px; line-height: 1.4;">Ekibiina kyo kikuuma ssente. VSLA UG ekuuma ebiwandiiko.</span><span class="canva-text en" style="font-weight: 700; font-size: 18px; line-height: 1.4;">Your group keeps the money. VSLA UG keeps the records.</span></p>
+     <h1 class="fz-54 head-h1"><span class="canva-text lu" style="font-weight: 800; font-size: 54px; letter-spacing: -0.02rem; line-height: 1.08;">Ekitabo ky’ebiwandiiko <em>ky’ekibiina kyo.</em></span><span class="canva-text en" style="font-weight: 800; font-size: 54px; letter-spacing: -0.02rem; line-height: 1.08;">The record book for <em>your savings group.</em></span></h1>
+     <p class="sec-lede mt-6"><span class="canva-text lu" style="font-weight: 400; font-size: 18px; line-height: 1.55;">Buli mmemba alaba eby’okutereka bye n’amabanja ku ssimu ye. Ekibiina kyo kikuuma ssente. Kikola nga tewali yintaneti.</span><span class="canva-text en" style="font-weight: 400; font-size: 18px; line-height: 1.55;">Every member sees their savings and loans on their phone. Your group keeps the money. Works without internet.</span></p>
      <div class="mt-9 flex flex-wrap items-center gap-3">
       <button type="button" class="canva-button btn js-pilot"><span class="lu" style="font-weight: 700; font-size: 16px;">Tandika pilot ya bwereere</span><span class="en" style="font-weight: 700; font-size: 16px;">Start free pilot</span></button>
       <a href="/app?intent=demo" class="canva-button btn btn-play"><span class="lu" style="font-weight: 700; font-size: 16px;">Gezaako demo</span><span class="en" style="font-weight: 700; font-size: 16px;">Try the demo</span></a>
      </div>
-     <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-1">
-      <a class="js-call canva-link flex items-center gap-2 min-h-[44px] text-sm font-bold" href="tel:+256752338171"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-call" xlink:href="#i-call"/></svg><span class="lu">Kubira: 0752 338 171</span><span class="en">Call us: 0752 338 171</span></a>
-      <a class="js-call canva-link flex items-center gap-2 min-h-[44px] text-sm font-bold" href="tel:+256752338171"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-chat" xlink:href="#i-chat"/></svg><span class="lu">WhatsApp 0727 790 003</span><span class="en">WhatsApp 0727 790 003</span></a>
-     </div>
-     <p class="mt-3"><span class="canva-text lu" style="font-weight: 600; font-size: 15px;">Pilot: UGX 0 ku bibiina ebituuka ku bammemba 30.</span><span class="canva-text en" style="font-weight: 400; font-size: 13px;">Pilot: UGX 0 for groups of up to 30 members.</span></p>
     </div>
     <div class="hero-art" aria-hidden="true">
      <div class="orb orb-1"></div><div class="orb orb-2"></div>
      <div class="stat-card float"><b><span class="lu">OKUTEREKA</span><span class="en">SAVINGS</span></b><div class="bars"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:74%"></i></div></div>
-     <div class="bank-card card-lime">
-      <div class="row"><b>VSLA UG</b><span>DEMO</span></div>
-      <small><span class="lu">Eby’okutereka byonna</span><span class="en">Total savings</span></small><strong class="mono">UGX 450,000</strong>
-      <div class="row"><span>Nakato Sarah</span><span>No. 07</span></div>
+     <div class="cash-box">
+      <span class="box-handle"></span>
+      <div class="box-lid"><b>VSLA UG</b><span>No. 07 · DEMO</span></div>
+      <div class="box-body">
+       <div><small><span class="lu">Eby’okutereka byonna</span><span class="en">Total savings</span></small><strong class="mono">UGX 450,000</strong><small>Nakato Sarah</small></div>
+       <div class="box-locks"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.5" fill="currentColor"/><path d="M10 11h4l1.8 9H8.2z" fill="currentColor"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.5" fill="currentColor"/><path d="M10 11h4l1.8 9H8.2z" fill="currentColor"/></svg></i><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.5" fill="currentColor"/><path d="M10 11h4l1.8 9H8.2z" fill="currentColor"/></svg></i></div>
+      </div>
      </div>
      <div class="bank-card card-teal">
-      <div class="row"><b><span class="lu">Ebbanja</span><span class="en">Loan</span></b><svg class="ms w-5 h-5" aria-hidden="true" focusable="false"><use href="#i-payments"></use></svg></div>
-      <small><span class="lu">Ebbanja lakkiriziddwa</span><span class="en">Loan approved</span></small><strong class="mono">UGX 150,000</strong>
+      <div class="row"><b><span class="lu">Ebbanja</span><span class="en">Loan</span></b><svg class="nfc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8q3 4 0 8M10 5q5 7 0 14M14 2q8 10 0 20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+      <svg class="chip" viewBox="0 0 40 30" aria-hidden="true"><rect width="40" height="30" rx="6" fill="#E9D67A"/><path d="M0 10H13V20H0M40 10H27V20H40M13 0V30M27 0V30" stroke="#8A7A22" stroke-width="1.5" fill="none"/></svg>
+      <div><small><span class="lu">Ebbanja lakkiriziddwa</span><span class="en">Loan approved</span></small><strong class="mono">UGX 150,000</strong></div>
       <div class="row"><span>Kisaakye Women VSLA</span></div>
      </div>
      <span class="bubble float"><svg class="ms w-6 h-6" aria-hidden="true" focusable="false"><use href="#i-check_circle"></use></svg></span>
     </div>
-    <ul class="hero-chips"><li><span class="lu">Eby’okutereka</span><span class="en">Savings</span></li><li><span class="lu">Shares</span><span class="en">Shares</span></li><li><span class="lu">Amabanja</span><span class="en">Loans</span></li><li><span class="lu">Obuyambi</span><span class="en">Welfare</span></li><li><span class="lu">Akatale</span><span class="en">Marketplace</span></li><li><span class="lu">BBanki</span><span class="en">Bank</span></li></ul>
+    <div class="hero-chips-wrap"><p class="hero-price"><span class="lu">Bwereere ku bibiina ebituuka ku bammemba 30.</span><span class="en">Free for groups of up to 30 members.</span></p><p class="canva-tag pill px-3 py-1.5 hero-audience"><span class="w-1.5 h-1.5 rounded-full" aria-hidden="true"></span><span class="canva-text" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">VSLA · SACCO · Investment clubs · Bibinja by’obuyambi</span></p></div>
    </div>
    </section>
-   <section class="rv canva-banner w-full py-10" aria-label="Highlights">
-    <ul class="shell grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 trust-grid">
-     <li class="trust-item flex items-center gap-3"><span class="trust-ico"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-wifi_off" xlink:href="#i-wifi_off"/></svg></span><span class="canva-text lu" style="font-weight: 600; font-size: 15px;">Kikola nga tewali yintaneti</span><span class="canva-text en" style="font-weight: 600; font-size: 15px;">Works without internet</span></li>
-     <li class="trust-item flex items-center gap-3"><span class="trust-ico"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-visibility" xlink:href="#i-visibility"/></svg></span><span class="canva-text lu" style="font-weight: 600; font-size: 15px;">Buli mmemba alaba akaawunti ye</span><span class="canva-text en" style="font-weight: 600; font-size: 15px;">Every member sees their account</span></li>
-     <li class="trust-item flex items-center gap-3"><span class="trust-ico"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-vpn_key" xlink:href="#i-vpn_key"/></svg></span><span class="canva-text lu" style="font-weight: 600; font-size: 15px;">Abakungu babiri bakkiriza amabanja</span><span class="canva-text en" style="font-weight: 600; font-size: 15px;">Two officers approve loans</span></li>
-     <li class="trust-item flex items-center gap-3"><span class="trust-ico"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-print" xlink:href="#i-print"/></svg></span><span class="canva-text lu" style="font-weight: 600; font-size: 15px;">Ebiwandiiko bisobola okupulintibwa</span><span class="canva-text en" style="font-weight: 600; font-size: 15px;">Records can be printed</span></li>
-    </ul>
-   </section>
-   <section class="rv canva-section w-full account">
-    <div class="shell sec grid12 items-center">
-     <div class="col-span-4 md:col-span-8 lg:col-span-5">
-      <p class="pill eyebrow mb-4"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">AKAWWUNTI Y’OMUWAMMEMBA</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">A MEMBER’S ACCOUNT</span></p>
-      <h2 class="fz-40 head-h2"><span class="canva-text lu" style="font-weight: 800; font-size: 40px;">Omutwala w’ebigendererwa n’amaguzi gwo</span><span class="canva-text en" style="font-weight: 800; font-size: 40px;">Your records, on your own phone</span></h2>
-      <p class="sec-lede mt-5"><span class="canva-text lu" style="font-weight: 400; font-size: 17px; line-height: 1.55;">Tolina kulinda secretary okuggula ekitabo. Ennamba z’olweemu, ku ssimu yo, buli lunaku.</span><span class="canva-text en" style="font-weight: 400; font-size: 17px; line-height: 1.55;">No waiting for the secretary to open the book. The same figures, on your own phone, every day.</span></p>
-      <div class="mt-8 flex flex-col gap-3">
-       <p class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full grid place-items-center shrink-0"><svg class="ms w-3 h-3" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check" xlink:href="#i-check"/></svg></span><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Buli mmemba alaba eby’okutereka bye — awatali kulinda secretary.</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Every member sees their own savings, without waiting for the secretary.</span></p>
-       <p class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full grid place-items-center shrink-0"><svg class="ms w-3 h-3" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check" xlink:href="#i-check"/></svg></span><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Tekisobola kumyuka okubika ebokisi y’ekibiina kyo.</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.5;">No carrying the group’s cash box to a meeting.</span></p>
-       <p class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full grid place-items-center shrink-0"><svg class="ms w-3 h-3" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check" xlink:href="#i-check"/></svg></span><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Kikola nga tewali yintaneti ku ssimu.</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Works with no internet on the phone.</span></p>
-      </div>
-     </div>
-     <div class="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7 mt-10 lg:mt-0">
-      <div class="hero-stage">
-       <div class="canva-card passbook">
-        <div class="canva-header px-6 pt-6 pb-8">
-         <div class="flex items-center justify-between gap-3">
-          <p class="canva-text" style="font-weight: 700; font-size: 15px;">Kisaakye Women VSLA · Demo</p><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-wifi_off" xlink:href="#i-wifi_off"/></svg>
-         </div>
-         <p class="mt-1"><span class="canva-text lu" style="font-weight: 600; font-size: 12px; letter-spacing: 0.06rem;">AKAWWUNTI Y’OMUWAMMEMBA</span><span class="canva-text en" style="font-weight: 600; font-size: 12px; letter-spacing: 0.06rem;">MEMBER ACCOUNT</span></p>
-         <p class="canva-text mt-5" style="font-weight: 500; font-size: 14px;">Nakato Sarah · No. 07</p>
-        </div>
-        <div class="px-6 -mt-5">
-         <div class="lcard p-5">
-          <div class="flex justify-between items-start gap-3">
-           <p><span class="canva-text lu" style="font-weight: 400; font-size: 13px;">Eby’okutereka byonna</span><span class="canva-text en" style="font-weight: 400; font-size: 13px;">Total savings</span></p><span class="canva-tag pill px-2.5 py-1"><span class="w-1.5 h-1.5 rounded-full" aria-hidden="true"></span><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">Elabika</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">Account visible</span></span>
-          </div>
-          <p class="canva-text mono mt-2" style="font-weight: 700; font-size: 32px;">UGX 450,000</p>
-          <p class="canva-tag pill mt-3 px-2.5 py-1"><span class="pulse-dot" aria-hidden="true"></span><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-verified_user" xlink:href="#i-verified_user"/></svg><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">Ebikakasiddwa</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">Verified record</span></p>
-         </div>
-        </div>
-        <div class="px-6 pt-5 pb-6">
-         <p class="mb-2"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">EBIKOLESEDDWA GYE KASEERA KANO</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">RECENT ACTIVITY</span></p>
-         <ul>
-          <li class="row-line flex items-center gap-3 py-2.5"><span class="canva-text mono w-14 shrink-0" style="font-weight: 400; font-size: 12px;">19 SEP</span><span class="flex-1 min-w-0"><span class="canva-text lu" style="font-weight: 400; font-size: 14px;">Shares × 5</span><span class="canva-text en" style="font-weight: 400; font-size: 14px;">Shares × 5</span></span><span class="canva-text mono" style="font-weight: 700; font-size: 13px;">+25,000</span></li>
-          <li class="row-line flex items-center gap-3 py-2.5"><span class="canva-text mono w-14 shrink-0" style="font-weight: 400; font-size: 12px;">19 SEP</span><span class="flex-1 min-w-0"><span class="canva-text lu" style="font-weight: 400; font-size: 14px;">Obuyambi</span><span class="canva-text en" style="font-weight: 400; font-size: 14px;">Welfare</span></span><span class="canva-text mono" style="font-weight: 700; font-size: 13px;">+2,000</span></li>
-          <li class="row-line flex items-center gap-3 py-2.5"><span class="canva-text mono w-14 shrink-0" style="font-weight: 400; font-size: 12px;">12 SEP</span><span class="flex-1 min-w-0"><span class="canva-text lu" style="font-weight: 400; font-size: 14px;">Ebbanja lakkiriziddwa</span><span class="canva-text en" style="font-weight: 400; font-size: 14px;">Loan approved</span></span><span class="canva-text mono" style="font-weight: 700; font-size: 13px;">150,000</span></li>
-          <li class="flex items-center gap-3 py-2.5"><span class="canva-text mono w-14 shrink-0" style="font-weight: 400; font-size: 12px;">12 SEP</span><span class="flex-1 min-w-0"><span class="canva-text lu" style="font-weight: 400; font-size: 14px;">Shares × 4</span><span class="canva-text en" style="font-weight: 400; font-size: 14px;">Shares × 4</span></span><span class="canva-text mono" style="font-weight: 700; font-size: 13px;">+20,000</span></li>
-         </ul>
-         <div class="passbook-sum mt-4 grid grid-cols-4 gap-2 pt-4">
-          <p><span class="canva-text block lu" style="font-weight: 400; font-size: 12px;">OKUTEREKA</span><span class="canva-text block en" style="font-weight: 400; font-size: 12px;">SAVINGS</span><span class="canva-text mono block" style="font-weight: 700; font-size: 13px;">450,000</span></p>
-          <p><span class="canva-text block lu" style="font-weight: 400; font-size: 12px;">SHARES</span><span class="canva-text block en" style="font-weight: 400; font-size: 12px;">SHARES</span><span class="canva-text mono block" style="font-weight: 700; font-size: 13px;">90</span></p>
-          <p><span class="canva-text block lu" style="font-weight: 400; font-size: 12px;">OBUYAMBI</span><span class="canva-text block en" style="font-weight: 400; font-size: 12px;">WELFARE</span><span class="canva-text mono block" style="font-weight: 700; font-size: 13px;">24,000</span></p>
-          <p><span class="canva-text block lu" style="font-weight: 400; font-size: 12px;">AMABANJA</span><span class="canva-text block en" style="font-weight: 400; font-size: 12px;">LOANS</span><span class="canva-text mono block" style="font-weight: 700; font-size: 13px;">150,000</span></p>
-         </div>
-        </div>
-       </div>
-       <div class="member-tags mt-5">
-        <span class="canva-tag pill px-3 py-1.5"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-groups" xlink:href="#i-groups"/></svg><span class="canva-text lu" style="font-weight: 600; font-size: 13px;">Abakungu 2 bakkirizza</span><span class="canva-text en" style="font-weight: 600; font-size: 13px;">2 officers approved</span></span>
-        <span class="canva-tag pill px-3 py-1.5"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-wifi_off" xlink:href="#i-wifi_off"/></svg><span class="canva-text lu" style="font-weight: 600; font-size: 13px;">Kikola nga tewali yintaneti</span><span class="canva-text en" style="font-weight: 600; font-size: 13px;">Works without internet</span></span>
-        <span class="canva-tag pill px-3 py-1.5"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-visibility" xlink:href="#i-visibility"/></svg><span class="canva-text lu" style="font-weight: 600; font-size: 13px;">Buli mmemba alaba akaawunti</span><span class="canva-text en" style="font-weight: 600; font-size: 13px;">Every member sees it</span></span>
-       </div>
-      </div>
-     </div>
+   <section class="rv w-full works" aria-labelledby="works-label">
+    <div class="shell">
+     <p id="works-label" class="works-label"><span class="lu">Ewandiika</span><span class="en">Keeps records for</span></p>
+     <ul class="works-list"><li>MTN MoMo</li><li>Airtel Money</li><li>SMS</li><li>WhatsApp</li><li><span class="lu">Ebipapula ebikubiddwa</span><span class="en">Printed reports</span></li></ul>
     </div>
    </section>
    <section id="members" class="rv canva-section w-full features">
     <div class="shell sec">
-     <div class="grid12 mb-10 lg:mb-14 items-end">
-      <div class="col-span-4 md:col-span-8 lg:col-span-6">
-       <p class="pill eyebrow mb-4"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">KYE OMUWAMMEMBA AFUNA</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">WHAT MEMBERS GET</span></p>
-       <h2 class="fz-40 head-h2"><span class="canva-text lu" style="font-weight: 800; font-size: 40px;">Byonna by’oyetaaga ng’ommemba</span><span class="canva-text en" style="font-weight: 800; font-size: 40px;">Everything you need as a member</span></h2>
-      </div>
-      <p class="col-span-4 md:col-span-8 lg:col-span-5 lg:col-start-8 sec-lede"><span class="canva-text lu" style="font-weight: 400; font-size: 17px; line-height: 1.55;">Tolina kulinda secretary okuggula ekitabo. Eby’okutereka byo, amabanja, okujjukizibwa, akatale n’amawulire g’ekibiina — ku ssimu yo.</span><span class="canva-text en" style="font-weight: 400; font-size: 17px; line-height: 1.55;">No waiting for the secretary to open the book. Your savings, loans, reminders, marketplace and group news — on your phone.</span></p>
+     <div class="feat-head">
+      <p class="pill eyebrow"><span class="lu">KYE OMUWAMMEMBA AFUNA</span><span class="en">WHAT MEMBERS GET</span></p>
+      <p class="feat-note"><span class="lu">Byonna by’oyetaaga ng’ommemba</span><span class="en">Everything you need as a member</span></p>
      </div>
+     <h2 class="fz-32 head-h2 statement"><span class="lu">Laba <b class="hl">eby’okutereka byo n’amabanja</b>, fuuna okujjukizibwa era goberera <b class="hl2">ebisaliddwa mu kibiina</b> — byonna ku ssimu yo.</span><span class="en">See your <b class="hl">savings and loans</b> clearly, get reminders and follow your group’s <b class="hl2">decisions</b> — all on your own phone.</span></h2>
      <div class="grid12 bento">
-      <article class="canva-card feat tone-1 col-span-4 p-7">
-       <div class="flex items-center justify-between mb-4"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-visibility" xlink:href="#i-visibility"/></svg></div>
-       <h3 class="fz-21 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Laba eby’okutereka ne shares zo</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">See your savings and shares</span></h3>
-       <p class="mt-3"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Buli mmemba alaba eby’okutereka bye, shares, obuyambi n’ebibonerezo. Manya w’oli ng’olukiiko terunnatandika.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Each member sees their own savings, shares, welfare and fines. Know where you stand before the meeting starts.</span></p>
-       <svg class="ms watermark" aria-hidden="true" focusable="false"><use href="#i-visibility"></use></svg>
+      <article class="canva-card feat feat-art col-span-4 md:col-span-4 lg:col-span-3">
+       <svg class="art" viewBox="0 0 240 300" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+        <circle cx="190" cy="70" r="90" fill="#C9F75B"/><circle cx="30" cy="270" r="80" fill="#B7F227"/>
+        <rect x="34" y="70" width="104" height="186" rx="18" fill="#0B1F12" transform="rotate(-10 86 163)"/>
+        <rect x="43" y="88" width="86" height="148" rx="8" fill="#F1F3EC" transform="rotate(-10 86 163)"/>
+        <g transform="rotate(-10 86 163)" fill="#6FBF12"><rect x="54" y="180" width="12" height="36" rx="4"/><rect x="72" y="160" width="12" height="56" rx="4"/><rect x="90" y="138" width="12" height="78" rx="4" fill="#0E5F63"/><rect x="108" y="118" width="12" height="98" rx="4"/></g>
+        <rect x="104" y="172" width="120" height="88" rx="14" fill="#1F7A1F"/><rect x="104" y="190" width="120" height="10" fill="#0F4D14"/><rect x="150" y="194" width="28" height="30" rx="6" fill="#B7F227"/><circle cx="164" cy="207" r="4" fill="#0F4D14"/>
+        <g fill="#FFD84D" stroke="#C99700" stroke-width="3"><circle cx="160" cy="104" r="22"/><circle cx="200" cy="140" r="16"/><circle cx="126" cy="46" r="13"/></g>
+       </svg>
+       <h3 class="fz-17 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Laba eby’okutereka ne shares zo</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">See your savings and shares</span></h3>
       </article>
-      <article class="canva-card feat tone-2 col-span-4 p-7">
-       <div class="flex items-center justify-between mb-4"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-balance" xlink:href="#i-balance"/></svg></div>
-       <h3 class="fz-21 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Manya embeera y’ebbanja lyo</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">Know your loan position</span></h3>
-       <p class="mt-3"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Laba eby’okutereka byo ne kye oyinza okwewola mu mateeka g’ekibiina kyo. Tewali kukuba akantu mu nsiimu, tewali bukyali.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">See what you have saved and what you may be eligible to borrow under your group’s rules. No guessing, no rumours.</span></p>
-       <svg class="ms watermark" aria-hidden="true" focusable="false"><use href="#i-balance"></use></svg>
-      </article>
-      <article class="canva-card feat tone-3 col-span-4 p-7">
-       <div class="flex items-center justify-between mb-4"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-vpn_key" xlink:href="#i-vpn_key"/></svg></div>
-       <h3 class="fz-21 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Saba ebbanja era ogoberere</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">Request and track loans</span></h3>
-       <p class="mt-3"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Saba ebbanja ku ssimu yo era laba obanga kya linda, kikkiriziddwa oba kigaanye. Abakungu bakkiriza mu mateeka g’ekibiina — naye togendera muntu kuddamu.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Request a loan from your phone and see whether it is pending, approved or declined. Officers still approve by group rules — but you are not chasing anyone for an answer.</span></p>
+      <article class="canva-card feat tone-2 col-span-4 md:col-span-4 lg:col-span-3 p-6">
+       <h3 class="fz-19 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Saba ebbanja era ogoberere</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">Request and track loans</span></h3>
+       <p><span class="lu">Saba ku ssimu era ogoberere okukkirizibwa.</span><span class="en">Ask on your phone and follow the approval.</span></p>
        <svg class="ms watermark" aria-hidden="true" focusable="false"><use href="#i-vpn_key"></use></svg>
       </article>
-      <article class="canva-card feat tone-4 col-span-4 p-7">
-       <div class="flex items-center justify-between mb-4"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-sms" xlink:href="#i-sms"/></svg></div>
-       <h3 class="fz-21 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Fuuna okujjukizibwa kukusasula</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">Get repayment reminders</span></h3>
-       <p class="mt-3"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Laba amagoba, ennaku z’okusasula ne balansi. Fuuna SMS mu Luganda okujjukiza nga tusasula terunnatuuka.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">See your interest, due dates and balance. Get SMS reminders in Luganda before your repayment is due.</span></p>
+      <article class="canva-card feat tone-3 col-span-4 md:col-span-4 lg:col-span-3 p-6">
+       <h3 class="fz-19 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Fuuna okujjukizibwa kukusasula</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">Get repayment reminders</span></h3>
+       <p><span class="lu">Obubaka obw’okujjukiza, obwetegefu okusindika.</span><span class="en">A reminder message, ready to send by SMS or WhatsApp.</span></p>
        <svg class="ms watermark" aria-hidden="true" focusable="false"><use href="#i-sms"></use></svg>
       </article>
-      <article class="canva-card feat tone-5 col-span-4 p-7">
-       <div class="flex items-center justify-between mb-4"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-add_business" xlink:href="#i-add_business"/></svg></div>
-       <h3 class="fz-21 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Tunda eri bammemba</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">Sell to members</span></h3>
-       <p class="mt-3"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Teeka ebintu byo: ebirime, emmere, okutunga, bodaboda oba salon. Abagula bakukwatira ku SMS oba WhatsApp. Ssente ziva mu kutunda zigenda butereevu eri omutunzi — teziyingira mu ebokisi y’ekibiina.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">List produce, food, tailoring, bodaboda or salon services. Buyers contact you by SMS or WhatsApp. Money goes directly to you — not the group cash box.</span></p>
-       <svg class="ms watermark" aria-hidden="true" focusable="false"><use href="#i-add_business"></use></svg>
-      </article>
-      <article class="canva-card feat tone-6 col-span-4 p-7">
-       <div class="flex items-center justify-between mb-4"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-chat" xlink:href="#i-chat"/></svg></div>
-       <h3 class="fz-21 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Goberera ebirangiriro by’ekibiina</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">Follow group announcements</span></h3>
-       <p class="mt-3"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Fuuna ennaku z’olukiiko, ebisaliddwa, ebiwandiiko by’olukiiko n’ebirangiriro ku ssimu yo.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Get meeting dates, decisions, minutes and group notices on your phone.</span></p>
+      <article class="canva-card feat tone-4 col-span-4 md:col-span-4 lg:col-span-3 p-6">
+       <h3 class="fz-19 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Goberera ebirangiriro by’ekibiina</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">Follow group announcements</span></h3>
+       <p><span class="lu">Ennaku z’olukiiko n’ebisaliddwa.</span><span class="en">Meeting dates and decisions.</span></p>
        <svg class="ms watermark" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg>
       </article>
      </div>
     </div>
    </section>
-   <section id="loans" class="rv canva-section w-full loans">
-    <div class="shell sec">
-     <div class="grid12 items-center">
-      <div class="col-span-4 md:col-span-8 lg:col-span-5">
-       <p class="pill eyebrow mb-4"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">AMABANJA</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">LOANS</span></p>
-       <h2 class="fz-40 head-h2"><span class="canva-text lu" style="font-weight: 800; font-size: 40px;">Saba ebbanja. Ligoberere. Libazze ku budde.</span><span class="canva-text en" style="font-weight: 800; font-size: 40px;">Request a loan. Track it. Repay on time.</span></h2>
-       <p class="sec-lede mt-5"><span class="canva-text lu" style="font-weight: 400; font-size: 17px; line-height: 1.55;">Ommemba asaba ebbanja. Abakungu babiri balikkiriza, buli omu n’akozesa PIN ye ey’okweyawula. App ebalira amagoba n’ennaku z’okusasula, buli omu amanye kye kyetaagisa.</span><span class="canva-text en" style="font-weight: 400; font-size: 17px; line-height: 1.55;">A member requests a loan. Two officers approve it, each using their own separate PIN. The app calculates interest and repayment dates, so everyone knows what is expected.</span></p>
-      </div>
-      <div class="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7 mt-10 lg:mt-0">
-       <div class="canva-panel lcard flow-panel p-6 md:p-8">
-        <div class="rounded-lg p-5">
-         <div class="row-line flex justify-between py-2.5"><span class="canva-text lu" style="font-weight: 700; font-size: 14px;">Ssali P. · Ebbanja</span><span class="canva-text en" style="font-weight: 700; font-size: 14px;">Ssali P. · Loan</span><span class="canva-text mono" style="font-weight: 400; font-size: 14px;" data-count="300000">300,000</span></div>
-         <div class="row-line flex justify-between items-center py-2.5"><span class="canva-text lu" style="font-weight: 400; font-size: 14px;">Ssentebe</span><span class="canva-text en" style="font-weight: 400; font-size: 14px;">Chairperson</span><span class="flex items-center gap-1"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check_circle" xlink:href="#i-check_circle"/></svg><span class="canva-text mono" style="font-weight: 700; font-size: 13px;">PIN</span></span></div>
-         <div class="row-line flex justify-between items-center py-2.5"><span class="canva-text lu" style="font-weight: 400; font-size: 14px;">Treasurer</span><span class="canva-text en" style="font-weight: 400; font-size: 14px;">Treasurer</span><span class="flex items-center gap-1"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check_circle" xlink:href="#i-check_circle"/></svg><span class="canva-text mono" style="font-weight: 700; font-size: 13px;">PIN</span></span></div>
-         <div class="flex justify-between items-center pt-3">
-          <span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">OMUWENDO GWONNA</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">TOTAL</span><span class="canva-text mono" style="font-weight: 700; font-size: 15px;">UGX 300,000</span>
-         </div>
-        </div>
-        <p class="mt-5 flex gap-2.5 items-start rounded-lg p-4"><svg class="ms w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-groups" xlink:href="#i-groups"/></svg><span class="canva-text lu" style="font-weight: 400; font-size: 14px; line-height: 1.5;">Ekibiina kye kisala mu lukiiko. VSLA UG ekiwandiika ekisaliddwa era ekuuma ennamba nga zeyoleka bulungi.</span><span class="canva-text en" style="font-weight: 400; font-size: 14px; line-height: 1.5;">The group decides in the meeting. VSLA UG records the decision and keeps the numbers clear.</span></p>
+   <section id="meeting" class="rv canva-section w-full band-lime">
+    <div class="shell sec grid12 items-center">
+     <div class="col-span-4 md:col-span-8 lg:col-span-6">
+      <div class="canva-card dcard demo-tile p-6 md:p-8">
+       <div class="tile-head"><span class="tile-pill"><span class="lu" style="font-weight: 800; font-size: 12px; letter-spacing: 0.06rem;">AKAWWUNTI YA DEMO</span><span class="en" style="font-weight: 800; font-size: 12px; letter-spacing: 0.06rem;">DEMO ACCOUNT</span></span><span class="tile-eye"><svg class="ms" aria-hidden="true" focusable="false"><use href="#i-visibility"></use></svg></span></div>
+       <p class="sec-lede mt-8"><span class="canva-text lu" style="font-weight: 400; font-size: 14px;">Omuwendo gwonna gw’ekibiina</span><span class="canva-text en" style="font-weight: 400; font-size: 14px;">Total group balance</span></p>
+       <p class="canva-text mono demo-total mt-2" style="font-weight: 700; font-size: 44px;" data-count="1420000">UGX 1,420,000</p>
+       <div class="tile-actions">
+        <a href="/app?intent=demo" class="tile-btn"><span class="lu">Gezaako demo</span><span class="en">Try the demo</span></a>
+        <a href="/app" data-open-app class="tile-plus" aria-label="Open the app"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false"><use href="#i-arrow_forward"></use></svg></a>
        </div>
+      </div>
+     </div>
+     <div class="col-span-4 md:col-span-8 lg:col-span-6 steps">
+      <h2 class="fz-40 head-h2"><span class="canva-text lu" style="font-weight: 800; font-size: 40px;">Buli lukiiko lubeera lwangu okutegeera</span><span class="canva-text en" style="font-weight: 800; font-size: 40px;">Every meeting stays clear</span></h2>
+      <div class="who-col col-span-4 md:col-span-8 lg:col-span-6">
+       <p class="who-for"><span class="lu">KU BAMMEMBA</span><span class="en">FOR MEMBERS</span></p>
+       <ol class="who-steps">
+        <li class="who-step"><span class="who-num" aria-hidden="true"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false"><use href="#i-visibility"></use></svg></span><div><h3 class="who-title"><span class="canva-text lu" style="font-weight: 700; font-size: 17px;">Laba akaawunti yo n’eby’okutereka</span><span class="canva-text en" style="font-weight: 700; font-size: 17px;">See your account and savings</span></h3><p class="who-text"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Eby’okutereka byo, shares, obuyambi n’ebibonerezo bilebwa ggwe.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Your savings, shares, welfare and fines are visible to you.</span></p></div></li>
+        <li class="who-step"><span class="who-num" aria-hidden="true"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false"><use href="#i-payments"></use></svg></span><div><h3 class="who-title"><span class="canva-text lu" style="font-weight: 700; font-size: 17px;">Saba ebbanja era ogoberere okukkirizibwa</span><span class="canva-text en" style="font-weight: 700; font-size: 17px;">Request a loan and follow approval</span></h3><p class="who-text"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Laba embeera n’omuwendo ogukkiriziddwa.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">See the status and the approved amount.</span></p></div></li>
+        <li class="who-step"><span class="who-num" aria-hidden="true"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false"><use href="#i-sms"></use></svg></span><div><h3 class="who-title"><span class="canva-text lu" style="font-weight: 700; font-size: 17px;">Fuuna okujjukizibwa n’amawulire g’ekibiina</span><span class="canva-text en" style="font-weight: 700; font-size: 17px;">Get reminders and group updates</span></h3><p class="who-text"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">SMS y’okusasula, ennaku z’olukiiko n’ebirangiriro.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Repayment reminders, meeting dates and announcements.</span></p></div></li>
+       </ol>
       </div>
      </div>
     </div>
    </section>
-   <section id="meeting" class="rv canva-section w-full band-lime">
+   <section class="rv canva-section w-full officers">
     <div class="shell sec">
-     <div class="max-w-2xl mb-10 lg:mb-14">
-      <p class="pill eyebrow mb-4"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">ENKOLA</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">HOW IT WORKS</span></p>
-      <h2 class="fz-40 head-h2"><span class="canva-text lu" style="font-weight: 800; font-size: 40px;">Buli lukiiko lubeera lwangu okutegeera</span><span class="canva-text en" style="font-weight: 800; font-size: 40px;">Every meeting stays clear</span></h2>
-      <p class="sec-lede mt-4"><span class="canva-text lu" style="font-weight: 400; font-size: 17px; line-height: 1.5;">Olukiiko lumu, okuva ku nga zi. Wano ye:kiro mmemba alaba, n’ekiro abakungu bakiwandiika.</span><span class="canva-text en" style="font-weight: 400; font-size: 17px; line-height: 1.5;">The same meeting, from both sides. Here is what a member sees, and what an officer records.</span></p>
-     </div>
-     <div class="grid12 items-start">
-     <div class="col-span-4 md:col-span-8 lg:col-span-6 sticky-lg">
-      <div class="canva-card dcard demo-tile p-6 md:p-8">
-       <div class="flex flex-wrap items-center justify-between gap-3"><span class="canva-tag pill px-3 py-1" style="font-weight: 800; font-size: 12px; letter-spacing: 0.06rem;"><span class="lu" style="font-weight: 800; font-size: 12px; letter-spacing: 0.06rem;">AKAWWUNTI YA DEMO</span><span class="en" style="font-weight: 800; font-size: 12px; letter-spacing: 0.06rem;">DEMO ACCOUNT</span></span> <span><span class="canva-text lu" style="font-weight: 400; font-size: 13px;">Endaba y’olukiiko</span><span class="canva-text en" style="font-weight: 400; font-size: 13px;">Example meeting view</span></span></div>
-       <p class="sec-lede mt-8"><span class="canva-text lu" style="font-weight: 400; font-size: 14px;">Omuwendo gwonna gw’ekibiina</span><span class="canva-text en" style="font-weight: 400; font-size: 14px;">Total group balance</span></p>
-       <p class="canva-text mono demo-total mt-2" style="font-weight: 700; font-size: 44px;" data-count="1420000">UGX 1,420,000</p>
-       <div class="mt-7 h-2.5 w-full flex gap-1" aria-hidden="true"><span style="width:55%"></span><span style="width:30%"></span><span style="width:15%"></span></div>
-       <div class="mt-3 grid grid-cols-3 gap-2">
-        <p><span class="canva-text block lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">CASH</span><span class="canva-text block en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">CASH</span><span class="canva-text mono" style="font-weight: 400; font-size: 13px;" data-count="780000">780,000</span></p>
-        <p><span class="canva-text block" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">MOMO</span><span class="canva-text mono" style="font-weight: 400; font-size: 13px;" data-count="425000">425,000</span></p>
-        <p><span class="canva-text block lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">BBANKI</span><span class="canva-text block en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">BANK</span><span class="canva-text mono" style="font-weight: 400; font-size: 13px;" data-count="215000">215,000</span></p>
-       </div>
-       <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="stat-tile p-4"><p><span class="canva-text block lu" style="font-weight: 400; font-size: 13px;">UGX · Amabanja ebweru</span><span class="canva-text block en" style="font-weight: 400; font-size: 13px;">UGX · Loans out</span></p><p class="canva-text mono mt-1 text-nowrap" style="font-weight: 700; font-size: 15px;">600,000</p></div>
-        <div class="stat-tile p-4"><p><span class="canva-text block lu" style="font-weight: 400; font-size: 13px;">UGX · Obuyambi</span><span class="canva-text block en" style="font-weight: 400; font-size: 13px;">UGX · Welfare</span></p><p class="canva-text mono mt-1 text-nowrap" style="font-weight: 700; font-size: 15px;">58,000</p></div>
-        <div class="stat-tile p-4"><p><span class="canva-text block lu" style="font-weight: 400; font-size: 13px;">Baaliwo</span><span class="canva-text block en" style="font-weight: 400; font-size: 13px;">Attended</span></p><p class="canva-text mono mt-1 text-nowrap" style="font-weight: 700; font-size: 15px;">26 / 30</p></div>
-       </div>
-      </div>
-     </div>
-     <div class="col-span-4 md:col-span-8 lg:col-span-6">
-     <div class="steps">
-      <div class="who-col col-span-4 md:col-span-8 lg:col-span-6">
-       <p class="pill eyebrow mb-5"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">KU BAMMEMBA</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">FOR MEMBERS</span></p>
-       <ol class="who-steps">
-        <li class="who-step"><span class="mono who-num" aria-hidden="true">01</span><div><h3 class="who-title"><span class="canva-text lu" style="font-weight: 700; font-size: 17px;">Laba akaawunti yo n’eby’okutereka</span><span class="canva-text en" style="font-weight: 700; font-size: 17px;">See your account and savings</span></h3><p class="who-text"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Eby’okutereka byo, shares, obuyambi n’ebibonerezo bilebwa ggwe.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Your savings, shares, welfare and fines are visible to you.</span></p></div></li>
-        <li class="who-step"><span class="mono who-num" aria-hidden="true">02</span><div><h3 class="who-title"><span class="canva-text lu" style="font-weight: 700; font-size: 17px;">Saba ebbanja era ogoberere okukkirizibwa</span><span class="canva-text en" style="font-weight: 700; font-size: 17px;">Request a loan and follow approval</span></h3><p class="who-text"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Laba embeera n’omuwendo ogukkiriziddwa.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">See the status and the approved amount.</span></p></div></li>
-        <li class="who-step"><span class="mono who-num" aria-hidden="true">03</span><div><h3 class="who-title"><span class="canva-text lu" style="font-weight: 700; font-size: 17px;">Fuuna okujjukizibwa n’amawulire g’ekibiina</span><span class="canva-text en" style="font-weight: 700; font-size: 17px;">Get reminders and group updates</span></h3><p class="who-text"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">SMS y’okusasula, ennaku z’olukiiko n’ebirangiriro.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Repayment SMS, meeting dates and announcements.</span></p></div></li>
-       </ol>
-      </div>
-      <div class="who-col col-span-4 md:col-span-8 lg:col-span-6">
+     <div class="max-w-2xl">
+      <div class="who-col lcard col-span-4 md:col-span-8 lg:col-span-6">
        <p class="pill eyebrow mb-5"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">KU ABAKUNGU</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">FOR OFFICERS</span></p>
        <ol class="who-steps">
         <li class="who-step"><span class="mono who-num" aria-hidden="true">01</span><div><h3 class="who-title"><span class="canva-text lu" style="font-weight: 700; font-size: 17px;">Wandiika eby’okutereka ne shares</span><span class="canva-text en" style="font-weight: 700; font-size: 17px;">Record savings and shares</span></h3><p class="who-text"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Yingiza eby’okutereka bya buli mmemba, shares, obuyambi n’ebibonerezo.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Enter each member’s savings, shares, welfare and fines.</span></p></div></li>
@@ -716,125 +712,6 @@
        </ol>
       </div>
      </div>
-     </div>
-     </div>
-    </div>
-   </section>
-   <section class="rv canva-section w-full control">
-    <div class="shell sec">
-     <div class="max-w-2xl mb-10 lg:mb-12">
-      <p class="pill eyebrow mb-4"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">OBUKWAKIRI N’OBUKULEMBEZI</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">TRUST AND CONTROL</span></p>
-      <h2 class="fz-40 head-h2"><span class="canva-text lu" style="font-weight: 800; font-size: 40px;">Ekibiina kyo kye kikulembera</span><span class="canva-text en" style="font-weight: 800; font-size: 40px;">Your group stays in control</span></h2>
-      <p class="sec-lede mt-4"><span class="canva-text lu" style="font-weight: 400; font-size: 17px; line-height: 1.55;">Balansi ziyinza okukwatagana ne cash, MoMo oba bbanki. Ekibiina kye kikulira ssente — VSLA UG ekuuma ebiwandiiko byokka.</span><span class="canva-text en" style="font-weight: 400; font-size: 17px; line-height: 1.55;">Balances can represent cash, MoMo or bank records. The group stays in control of the funds — VSLA UG only keeps the records.</span></p>
-     </div>
-     <div class="grid12">
-      <div class="canva-panel col-span-4 md:col-span-4 lg:col-span-6 rounded-2xl p-7 md:p-9"><svg class="ms w-7 h-7 mb-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-groups" xlink:href="#i-groups"/></svg>
-       <h3 class="fz-26 head-h3 mb-6"><span class="canva-text lu" style="font-weight: 800; font-size: 26px;">Kye ekibiina kikuuma</span><span class="canva-text en" style="font-weight: 800; font-size: 26px;">What the group keeps</span></h3>
-       <ul class="tick-list">
-        <li class="flex gap-3 items-start"><svg class="ms w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check" xlink:href="#i-check"/></svg><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Cash mu ebokisi, MoMo ne ssente mu bbanki — ekibiina kye kikulira</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Cash in the box, MoMo and bank funds — controlled by the group</span></li>
-        <li class="flex gap-3 items-start"><svg class="ms w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check" xlink:href="#i-check"/></svg><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Ebisaliddwa ku mabanja n’amateeka g’ekibiina</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Loan decisions and group rules</span></li>
-        <li class="flex gap-3 items-start"><svg class="ms w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check" xlink:href="#i-check"/></svg><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Ekitabo ky’empapula nga backup</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.5;">The paper book as a backup</span></li>
-       </ul>
-      </div>
-      <div class="canva-panel lcard col-span-4 md:col-span-4 lg:col-span-6 p-7 md:p-9"><svg class="ms w-7 h-7 mb-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-description" xlink:href="#i-description"/></svg>
-       <h3 class="fz-26 head-h3 mb-6"><span class="canva-text lu" style="font-weight: 800; font-size: 26px;">Kye VSLA UG ekuuma</span><span class="canva-text en" style="font-weight: 800; font-size: 26px;">What VSLA UG records</span></h3>
-       <ul class="tick-list">
-        <li class="flex gap-3 items-start"><svg class="ms w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check" xlink:href="#i-check"/></svg><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Balansi n’ebikoleddwa ku ssente ebikkiriziddwa</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Balances and approved money movements</span></li>
-        <li class="flex gap-3 items-start"><svg class="ms w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-sync" xlink:href="#i-sync"/></svg><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Ebikiwandiikiddwa nga tewali yintaneti bisigala ku ssimu era bikwatagana oluvannyuma</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Offline entries stay on the phone and sync later</span></li>
-        <li class="flex gap-3 items-start"><svg class="ms w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-vpn_key" xlink:href="#i-vpn_key"/></svg><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.5;">PIN ez’enjawulo zikuma okukkiriza kw’abakungu nga kw’enjawulo</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.5;">Separate PINs keep officer approvals distinct</span></li>
-       </ul>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section class="rv canva-section w-full balances">
-    <div class="shell sec grid12 items-center">
-     <div class="col-span-4 md:col-span-8 lg:col-span-5">
-      <p class="pill eyebrow mb-4"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">BALANSI</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">BALANCES</span></p>
-      <h2 class="fz-40 head-h2"><span class="canva-text lu" style="font-weight: 800; font-size: 40px;">Balansi z’ekibiina kyo, mu lwatu</span><span class="canva-text en" style="font-weight: 800; font-size: 40px;">Your group’s balances, in plain view</span></h2>
-      <p class="sec-lede mt-5"><span class="canva-text lu" style="font-weight: 400; font-size: 17px; line-height: 1.55;">Balansi ziyinza okukwatagana ne cash, MoMo oba bbanki. Ekibiina kye kikulira ssente — VSLA UG ekuuma ebiwandiiko byokka.</span><span class="canva-text en" style="font-weight: 400; font-size: 17px; line-height: 1.55;">Balances can represent cash, MoMo or bank records. The group stays in control of the funds — VSLA UG only keeps the records.</span></p>
-     </div>
-     <div class="col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7">
-      <div class="canva-card dcard p-6">
-       <p class="canva-tag pill px-2.5 py-1 mb-3"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">Ssente z’okuzannya</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">Play money</span></p>
-       <h3 class="fz-19 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 19px;">Yiga nga tetunnakoze ssente ntuufu</span><span class="canva-text en" style="font-weight: 700; font-size: 19px;">Practise before using real money</span></h3>
-       <p class="mt-2"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Ebibiina ebipya bisobola okuyiga app nga bakozesa ensimbi z’okuzannyisa — tewali ssente ntuufu zitambula.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">New groups can learn the app with play money — no real money moves.</span></p>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section class="rv canva-section w-full paper-vs">
-    <div class="shell sec grid12 items-start">
-     <div class="col-span-4 md:col-span-8 lg:col-span-4">
-      <p class="pill eyebrow mb-4"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">OKUSUKKA KU MPAPULA</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">BEYOND PAPER</span></p>
-      <h2 class="fz-40 head-h2"><span class="canva-text lu" style="font-weight: 800; font-size: 40px;">Ebiwandiiko buli mmemba by’ayinza okutegeera</span><span class="canva-text en" style="font-weight: 800; font-size: 40px;">Records every member can understand</span></h2>
-      <p class="sec-lede mt-5"><span class="canva-text lu" style="font-weight: 400; font-size: 17px; line-height: 1.55;">Ekitabo ky’empapula kyaweereza ebibiina okumala emyaka. VSLA UG kiyamba okubala amangu era kilaga buli mmemba ebiwandiiko bye.</span><span class="canva-text en" style="font-weight: 400; font-size: 17px; line-height: 1.55;">The paper book has served groups for years. VSLA UG helps it calculate faster and show each member their own records.</span></p>
-     </div>
-     <div class="col-span-4 md:col-span-8 lg:col-span-7 lg:col-start-6 grid md:grid-cols-2 gap-5 mt-10 lg:mt-0">
-      <div class="compare-card compare-paper paper rounded-2xl p-6 pl-10">
-       <p class="pill mb-4"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-book" xlink:href="#i-book"/></svg><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">Ekitabo ky’empapula</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">Paper ledger</span></p>
-       <ul class="space-y-4">
-        <li class="flex gap-3 items-start"><svg class="ms w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-close" xlink:href="#i-close"/></svg><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.45;">Empapula ziyinza okubula oba okwonooneka</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.45;">Pages can be lost or damaged</span></li>
-        <li class="flex gap-3 items-start"><svg class="ms w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-close" xlink:href="#i-close"/></svg><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.45;">Omuntu omu yekka alaba ekitabo</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.45;">Only one person sees the book</span></li>
-        <li class="flex gap-3 items-start"><svg class="ms w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-close" xlink:href="#i-close"/></svg><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.45;">Okubala n’omukono kutwala ebiseera</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.45;">Hand calculations take time</span></li>
-       </ul>
-      </div>
-      <div class="compare-card lcard p-6">
-       <p class="pill mb-4"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-phone_android" xlink:href="#i-phone_android"/></svg><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">Ebiwandiiko bya VSLA UG</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">VSLA UG record</span></p>
-       <ul class="space-y-4">
-        <li class="flex gap-3 items-start"><span class="w-5 h-5 rounded-full grid place-items-center shrink-0 mt-0.5"><svg class="ms " aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check" xlink:href="#i-check"/></svg></span><span class="canva-text lu" style="font-weight: 500; font-size: 15px; line-height: 1.45;">Buli mmemba alaba eby’okutereka bye</span><span class="canva-text en" style="font-weight: 500; font-size: 15px; line-height: 1.45;">Each member sees their savings</span></li>
-        <li class="flex gap-3 items-start"><span class="w-5 h-5 rounded-full grid place-items-center shrink-0 mt-0.5"><svg class="ms " aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check" xlink:href="#i-check"/></svg></span><span class="canva-text lu" style="font-weight: 500; font-size: 15px; line-height: 1.45;">Balansi zeyoleka, zibalibwa amangu</span><span class="canva-text en" style="font-weight: 500; font-size: 15px; line-height: 1.45;">Clear balances, calculated quickly</span></li>
-        <li class="flex gap-3 items-start"><span class="w-5 h-5 rounded-full grid place-items-center shrink-0 mt-0.5"><svg class="ms " aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check" xlink:href="#i-check"/></svg></span><span class="canva-text lu" style="font-weight: 500; font-size: 15px; line-height: 1.45;">Amabanja bakkiriza abakungu babiri</span><span class="canva-text en" style="font-weight: 500; font-size: 15px; line-height: 1.45;">Loans approved by two officers</span></li>
-       </ul>
-      </div>
-     </div>
-     <p class="col-span-4 md:col-span-8 lg:col-span-12 compare-note mt-6 flex gap-2.5 items-start"><svg class="ms w-5 h-5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-edit_note" xlink:href="#i-edit_note"/></svg><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.45;">Ekitabo ky’empapula kisigala nga backup ey’omugaso.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.45;">The paper book remains a useful backup.</span></p>
-    </div>
-   </section>
-   <section class="rv canva-section w-full proof">
-    <div class="shell sec">
-     <div class="grid12 items-end mb-10 lg:mb-12">
-      <div class="col-span-4 md:col-span-8 lg:col-span-6">
-       <p class="pill eyebrow mb-4"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">DEMO N’ENSIMBI Z’OKUZANYISA</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">CHECK IT YOURSELF</span></p>
-       <h2 class="fz-40 head-h2"><span class="canva-text lu" style="font-weight: 800; font-size: 40px;">Kikakase n’ensimbi z’okuzannyisa</span><span class="canva-text en" style="font-weight: 800; font-size: 40px;">Check it with play money</span></h2>
-      </div>
-      <p class="col-span-4 md:col-span-8 lg:col-span-5 lg:col-start-8 sec-lede"><span class="canva-text lu" style="font-weight: 400; font-size: 17px; line-height: 1.55;">Tewali kya kukusaba kukkiriza ffe. Ggula demo, wandiika olukiiko, era weesalirewo.</span><span class="canva-text en" style="font-weight: 400; font-size: 17px; line-height: 1.55;">Nothing here asks you to believe us. Open the demo, record a meeting, and decide for yourself.</span></p>
-     </div>
-     <div class="grid12">
-      <article class="canva-card lcard col-span-4 p-7"><p class="mono proof-num mb-4">01</p>
-       <h3 class="fz-21 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Ggula demo — tewali kwewandiisa</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">Open the demo — no signup</span></h3>
-       <p class="mt-3"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Oggula app era olaba. Tewali akaawunti, tewali ssente, tewali kya kusazaamu.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">You open the app and look. No account, no money involved, nothing to cancel.</span></p>
-      </article>
-      <article class="canva-card lcard col-span-4 p-7"><p class="mono proof-num mb-4">02</p>
-       <h3 class="fz-21 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Wandiika olukiiko n’ensimbi z’okuzannyisa</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">Record a meeting with play money</span></h3>
-       <p class="mt-3"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Shares, eby’okutereka, obuyambi n’amabanja. Laba nga bibala buli mmemba, era kebera cash ne bbanki.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Shares, savings, welfare and loans. Watch it total each member, then reconcile cash against the bank.</span></p>
-      </article>
-      <article class="canva-card lcard col-span-4 p-7"><p class="mono proof-num mb-4">03</p>
-       <h3 class="fz-21 head-h3"><span class="canva-text lu" style="font-weight: 700; font-size: 21px;">Laba omutendera gw’abakungu babiri</span><span class="canva-text en" style="font-weight: 700; font-size: 21px;">See the two-officer step</span></h3>
-       <p class="mt-3"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Ommemba asaba ebbanja, abakungu babiri balikkiriza, buli omu ne PIN ye. Oluvannyuma laba kye alaba ku ssimu ye.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">A member requests a loan, two officers approve it, each with their own PIN. Then look at what that member sees on their own phone.</span></p>
-      </article>
-     </div>
-     <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
-      <a href="/app?intent=demo" class="canva-button btn"><span class="lu" style="font-weight: 700; font-size: 16px;">Ggula demo</span><span class="en" style="font-weight: 700; font-size: 16px;">Open the demo</span><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-arrow_forward" xlink:href="#i-arrow_forward"/></svg></a>
-      <a class="canva-button btn btn-out-d js-whatsapp" href="https://wa.me/256727790003"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-chat" xlink:href="#i-chat"/></svg><span class="lu" style="font-weight: 700; font-size: 16px;">Buuza ekibuuzo ku demo</span><span class="en" style="font-weight: 700; font-size: 16px;">Ask a question about the demo</span></a>
-     </div>
-     <p class="canva-text mt-5 text-center" style="font-weight: 400; font-size: 14px;"><span class="lu">Demo ekozesa ensimbi z’okuzannyisa. Tewali ssente za kibiina kikozesebwa.</span><span class="en">The demo runs on play money. No real group money is involved at any point.</span></p>
-    </div>
-   </section>
-   <section id="marketplace" class="rv canva-section w-full market">
-    <div class="shell sec grid12 items-start">
-     <div class="col-span-4 md:col-span-8 lg:col-span-5">
-      <p class="canva-tag pill px-2.5 py-1 mb-4"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">Si kya kuteekateeka</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">Optional</span></p>
-      <h2 class="fz-28 head-h2"><span class="canva-text lu" style="font-weight: 800; font-size: 28px;">Ky’oyagala: tunda ebintu byo n’emirimu eri bammemba</span><span class="canva-text en" style="font-weight: 800; font-size: 28px;">Optional: sell your goods and services to members</span></h2>
-      <p class="sec-lede mt-4"><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.55;">Bammemba basobola okuteeka ebintu n’emirimu: ebirime, emmere, okutunga, bodaboda oba salon. Abagula bakukwatira ku SMS oba WhatsApp.</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.55;">Members can list goods and services: produce, food, tailoring, bodaboda or salon services. Buyers contact the seller by SMS or WhatsApp.</span></p>
-      <p class="mt-4 flex gap-2 items-start"><svg class="ms w-5 h-5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-info" xlink:href="#i-info"/></svg><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Ssente eziva mu kutunda zigenda butereevu eri omutunzi — teziyingira mu ebokisi y’ekibiina.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Sale proceeds go directly to the seller — they never enter the group cash box.</span></p>
-     </div>
-     <ul class="market-list col-span-4 md:col-span-8 lg:col-span-6 lg:col-start-7 mt-8 lg:mt-0">
-      <li class="canva-card market-row flex items-center gap-4 rounded-lg p-4"><span class="market-ico"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-grass" xlink:href="#i-grass"/></svg></span><span class="flex-1 min-w-0"><span class="block"><span class="canva-text lu" style="font-weight: 700; font-size: 16px;">Matooke — omukwa gumu</span><span class="canva-text en" style="font-weight: 700; font-size: 16px;">Matooke — one bunch</span></span><span class="canva-text" style="font-weight: 400; font-size: 13px;">Namubiru R. · <span class="market-tag">SMS</span></span></span><span class="canva-text mono" style="font-weight: 700; font-size: 14px;">UGX 25,000</span></li>
-      <li class="canva-card market-row flex items-center gap-4 rounded-lg p-4"><span class="market-ico"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-content_cut" xlink:href="#i-content_cut"/></svg></span><span class="flex-1 min-w-0"><span class="block"><span class="canva-text lu" style="font-weight: 700; font-size: 16px;">Okutunga gomesi</span><span class="canva-text en" style="font-weight: 700; font-size: 16px;">Gomesi tailoring</span></span><span class="canva-text" style="font-weight: 400; font-size: 13px;">Achieng J. · <span class="market-tag">WhatsApp</span></span></span><span class="canva-text mono" style="font-weight: 700; font-size: 14px;">UGX 60,000</span></li>
-      <li class="canva-card market-row flex items-center gap-4 rounded-lg p-4"><span class="market-ico"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-directions_bike" xlink:href="#i-directions_bike"/></svg></span><span class="flex-1 min-w-0"><span class="block"><span class="canva-text lu" style="font-weight: 700; font-size: 16px;">Bodaboda — entambula za wano</span><span class="canva-text en" style="font-weight: 700; font-size: 16px;">Bodaboda — local trips</span></span><span class="canva-text" style="font-weight: 400; font-size: 13px;">Ssali P. · <span class="market-tag">SMS</span></span></span><span class="canva-text mono" style="font-weight: 700; font-size: 14px;">UGX 3,000</span></li>
-      <li class="canva-card market-row flex items-center gap-4 rounded-lg p-4"><span class="market-ico"><svg class="ms w-5 h-5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-edit_note" xlink:href="#i-edit_note"/></svg></span><span class="flex-1 min-w-0"><span class="block"><span class="canva-text lu" style="font-weight: 700; font-size: 16px;">Okupulinta diyari y’ekibiina</span><span class="canva-text en" style="font-weight: 700; font-size: 16px;">Group diary printing</span></span><span class="canva-text" style="font-weight: 400; font-size: 13px;">Nabirye M. · <span class="market-tag">WhatsApp</span></span></span><span class="canva-text mono" style="font-weight: 700; font-size: 14px;">UGX 15,000</span></li>
-     </ul>
     </div>
    </section>
    <section id="privacy" class="rv canva-section w-full privacy">
@@ -842,7 +719,6 @@
      <div class="max-w-2xl mb-10 lg:mb-12">
       <p class="pill eyebrow mb-4"><span class="canva-text lu" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">EBY’EKYAMA N’OKUZZA</span><span class="canva-text en" style="font-weight: 700; font-size: 12px; letter-spacing: 0.06rem;">PRIVACY AND RECOVERY</span></p>
       <h2 class="fz-40 head-h2"><span class="canva-text lu" style="font-weight: 800; font-size: 40px;">Ebiwandiiko byo bya ggwe, buli lunaku</span><span class="canva-text en" style="font-weight: 800; font-size: 40px;">Your records are yours, every day</span></h2>
-      <p class="sec-lede mt-4"><span class="canva-text lu" style="font-weight: 400; font-size: 17px; line-height: 1.55;">Amannya ga bammemba, ennamba z’essimu ne ID z’ekibiina kyo bisigala mu kibiina kyo. Tufuna kyetaagisa okukola n’okukuuma ebiwandiiko — tetubitunda, tetubisoma, oba tetubigabana. Okuyingira kukoma ku abakungu be ekibiina kyo kyalonda.</span><span class="canva-text en" style="font-weight: 400; font-size: 17px; line-height: 1.55;">Your members’ names, phone numbers and ID references stay with your group. We receive what is needed to create and protect the records — we do not sell them, read them or share them. Access is limited to the officers your group appointed.</span></p>
      </div>
      <div class="grid12">
       <p class="col-span-4 flex gap-3 items-start rounded-lg p-5"><svg class="ms w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-lock" xlink:href="#i-lock"/></svg><span><span class="block canva-text lu" style="font-weight: 700; font-size: 15px;">Ani asobola okulaba ebikwata ku bammemba?</span><span class="block canva-text en" style="font-weight: 700; font-size: 15px;">Who can see my members’ details?</span><span class="block canva-text lu mt-1" style="font-weight: 400; font-size: 14px; line-height: 1.5;">Amannya, ennamba z’essimu ne ID bisigala mu kibiina kyo. Tufuna kyetaagisa okukola n’okukuuma ebiwandiiko by’ekibiina — tetubitunda, tetubisoma, oba tetubigabana. Okuyingira kukoma ku abakungu be ekibiina kyo kyalonda.</span><span class="block canva-text en mt-1" style="font-weight: 400; font-size: 14px; line-height: 1.5;">Names, phone numbers and national ID references stay with your group. We receive only what is needed to create and protect the group’s records — we do not sell them, read them or share them. Access is limited to the officers your group appointed.</span></span></p>
@@ -910,7 +786,7 @@
         <div class="faq-item" data-open="false"><h3 class="fz-17 head-h3"><button type="button" class="faq-btn w-full flex justify-between items-center gap-4 text-left p-5" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span><span class="canva-text lu" style="font-weight: 700; font-size: 17px;">Okukkiriza ebbanja kwa mangu ki?</span><span class="canva-text en" style="font-weight: 700; font-size: 17px;">How fast is loan approval?</span></span><svg class="ms chev w-5 h-5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-keyboard_arrow_down" xlink:href="#i-keyboard_arrow_down"/></svg></button></h3>
          <div id="faq-a3" role="region" aria-labelledby="faq-q3" class="faq-a"><div class="faq-a-in"><div class="px-5 pb-5"><p><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.55;">Ekibiina kye kisala mu lukiiko. Abakungu babiri bakakasa ebbanja ne PIN zaabwe. VSLA UG ekiwandiika okukkiriza era ebalira amagoba n’ennaku z’okusasula.</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.55;">The group decides in the meeting. Two officers confirm the loan with their PINs. VSLA UG records the approval and calculates interest and repayment dates.</span></p></div></div></div></div>
         <div class="faq-item" data-open="false"><h3 class="fz-17 head-h3"><button type="button" class="faq-btn w-full flex justify-between items-center gap-4 text-left p-5" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"><span><span class="canva-text lu" style="font-weight: 700; font-size: 17px;">Nnafuuna okujjukizibwa kukusasula?</span><span class="canva-text en" style="font-weight: 700; font-size: 17px;">Will I be reminded to repay?</span></span><svg class="ms chev w-5 h-5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-keyboard_arrow_down" xlink:href="#i-keyboard_arrow_down"/></svg></button></h3>
-         <div id="faq-a4" role="region" aria-labelledby="faq-q4" class="faq-a"><div class="faq-a-in"><div class="px-5 pb-5"><p><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.55;">Yee. App esobola okusindika SMS mu Luganda nga tusasula terunnatuuka.</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.55;">Yes. The app can send SMS reminders in Luganda before your due date.</span></p></div></div></div></div>
+         <div id="faq-a4" role="region" aria-labelledby="faq-q4" class="faq-a"><div class="faq-a-in"><div class="px-5 pb-5"><p><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.55;">Yee. App esobola okusindika SMS mu Luganda nga tusasula terunnatuuka.</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.55;">Yes. The app writes a reminder in Luganda, ready to send by SMS or WhatsApp before your due date.</span></p></div></div></div></div>
         <div class="faq-item" data-open="false"><h3 class="fz-17 head-h3"><button type="button" class="faq-btn w-full flex justify-between items-center gap-4 text-left p-5" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span><span class="canva-text lu" style="font-weight: 700; font-size: 17px;">Nsobola okutunda ebintu byange eri bammemba?</span><span class="canva-text en" style="font-weight: 700; font-size: 17px;">Can I sell my goods to other members?</span></span><svg class="ms chev w-5 h-5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-keyboard_arrow_down" xlink:href="#i-keyboard_arrow_down"/></svg></button></h3>
          <div id="faq-a5" role="region" aria-labelledby="faq-q5" class="faq-a"><div class="faq-a-in"><div class="px-5 pb-5"><p><span class="canva-text lu" style="font-weight: 400; font-size: 16px; line-height: 1.55;">Yee, mu katale ka bammemba aka kyerere. Abagula bakwata butereevu ku SMS oba WhatsApp, era ssente zigenda eri omutunzi.</span><span class="canva-text en" style="font-weight: 400; font-size: 16px; line-height: 1.55;">Yes, through the optional members’ marketplace. Buyers contact sellers directly by SMS or WhatsApp, and the money goes to the seller.</span></p></div></div></div></div>
         <div class="faq-item" data-open="false"><h3 class="fz-17 head-h3"><button type="button" class="faq-btn w-full flex justify-between items-center gap-4 text-left p-5" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span><span class="canva-text lu" style="font-weight: 700; font-size: 17px;">Kikola nga tewali yintaneti?</span><span class="canva-text en" style="font-weight: 700; font-size: 17px;">Does it work offline?</span></span><svg class="ms chev w-5 h-5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-keyboard_arrow_down" xlink:href="#i-keyboard_arrow_down"/></svg></button></h3>
@@ -946,7 +822,7 @@
       <a class="canva-button btn btn-out js-whatsapp" href="https://wa.me/256727790003"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-chat" xlink:href="#i-chat"/></svg><span class="lu" style="font-weight: 600; font-size: 16px;">Yogera naffe ku WhatsApp</span><span class="en" style="font-weight: 600; font-size: 16px;">Talk to us on WhatsApp</span></a>
       <a class="canva-button btn js-call" href="tel:+256752338171"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-call" xlink:href="#i-call"/></svg><span class="lu" style="font-weight: 600; font-size: 16px;">Kubira ku 0752 338 171</span><span class="en" style="font-weight: 600; font-size: 16px;">Call 0752 338 171</span></a>
      </div>
-     <p class="canva-text mono mt-6" style="font-weight: 400; font-size: 13px;">Pilot ya bwereere · Okutuuka ku bammemba 30</p>
+     <p class="canva-text mono mt-6" style="font-weight: 400; font-size: 13px;"><span class="lu">Pilot ya bwereere · Okutuuka ku bammemba 30</span><span class="en">Free pilot · Up to 30 members</span></p>
     </div>
    </section>
   </main>
@@ -961,7 +837,7 @@
       <a class="js-call canva-link flex items-center gap-2 min-h-[44px] text-sm font-bold" href="tel:+256752338171"><svg class="ms w-4 h-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-call" xlink:href="#i-call"/></svg><span>Call 0752 338 171</span></a>
      </div>
     </div>
-    <nav class="col-span-4 md:col-span-4 lg:col-span-4 flex flex-col gap-2 mt-6 md:mt-0" aria-label="Footer"><a href="#members" class="foot-link"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebirimu</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Features</span></a> <a href="#meeting"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Enkola</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">How it works</span></a> <a href="#marketplace"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Akatale</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Marketplace</span></a> <a href="#pricing"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebbeeeyi</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Pricing</span></a> <a href="#faq"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebibuuzo</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">FAQ</span></a></nav>
+    <nav class="col-span-4 md:col-span-4 lg:col-span-4 flex flex-col gap-2 mt-6 md:mt-0" aria-label="Footer"><a href="#members" class="foot-link"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebirimu</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Features</span></a> <a href="#meeting"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Enkola</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">How it works</span></a> <a href="#pricing"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebbeeeyi</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">Pricing</span></a> <a href="#faq"><span class="canva-link lu" style="font-weight: 600; font-size: 14px;">Ebibuuzo</span><span class="canva-link en" style="font-weight: 600; font-size: 14px;">FAQ</span></a></nav>
     <div class="col-span-4 md:col-span-8 lg:col-span-3 mt-6 lg:mt-0 lg:justify-self-end">
      <div class="flex rounded-full p-1 text-xs font-bold jak w-max" role="group" aria-label="Language">
       <button type="button" class="lang-btn px-4 min-h-[44px] rounded-full" data-lang="lu" aria-pressed="true">LG</button><button type="button" class="lang-btn px-4 min-h-[44px] rounded-full" data-lang="en" aria-pressed="false">EN</button>
@@ -1011,7 +887,7 @@
     </div>
     <div id="wl-success" class="hidden text-center py-4" aria-live="polite"><svg class="ms w-12 h-12 mx-auto mb-4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><use href="#i-check_circle" xlink:href="#i-check_circle"/></svg>
      <h2 class="fz-24 head-h2"><span class="canva-text lu" style="font-weight: 800; font-size: 24px;">WhatsApp ekisangalwa</span><span class="canva-text en" style="font-weight: 800; font-size: 24px;">Thank you!</span></h2>
-     <p class="mt-3"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Omulimu gwo gufumanyiidwa ku WhatsApp n’ebibikwata ebirimu. Kanna kikayise okutoma — tunkuyimiriza ku bw’oba tobola.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">WhatsApp is opening with your message written out. Press send when you are ready — we only take it from there.</span></p>
+     <p class="mt-3"><span class="canva-text lu" style="font-weight: 400; font-size: 15px; line-height: 1.5;">Omulimu gwo gufumanyiidwa ku WhatsApp n’ebibikwata ebirimu. Kanna kikayise okutoma — tunkuyimiriza ku bw’oba tobola.</span><span class="canva-text en" style="font-weight: 400; font-size: 15px; line-height: 1.5;">WhatsApp is opening with your message written out. Press send when you are ready — we reply once you send it.</span></p>
      <button type="button" data-close-modal class="canva-button btn mt-6"><span class="lu" style="font-weight: 700; font-size: 16px;">Ggalawo</span><span class="en" style="font-weight: 700; font-size: 16px;">Close</span></button>
     </div>
    </div>
@@ -1124,7 +1000,7 @@
       const start = performance.now();
       const ms = Math.min(1400, 700 + String(target).length * 60);
       const step = (now) => {
-        const t = Math.min(1, (now - start) / ms);
+        const t = Math.max(0, Math.min(1, (now - start) / ms));
         const eased = 1 - Math.pow(1 - t, 3);
         writeMoney(el, shell, target * eased);
         if (t < 1) requestAnimationFrame(step);

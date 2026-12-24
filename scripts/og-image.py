@@ -16,7 +16,7 @@ import zlib
 
 W, H = 1200, 630
 BG = (0x00, 0x26, 0x1B)
-AMBER = (0xEA, 0xB3, 0x08)
+AMBER = (0xB7, 0xF2, 0x27)  # brand lime
 CREAM = (0xFD, 0xFC, 0xF7)
 MUTED = (0x9C, 0xA3, 0xAF)
 
@@ -133,13 +133,17 @@ def draw_rounded(canvas, x0, y0, size, radius, colour, cut=0):
 def main():
     canvas = [[background(x, y) for x in range(W)] for y in range(H)]
 
-    # the app's mark: an amber tile with a dark open book, legible at 64px
+    # the app's mark: the group box with its three keyholes (public/icon.svg)
     mark, mx, my = 64, 96, 188
-    draw_rounded(canvas, mx, my, mark, 14, AMBER)
-    dark = (0x00, 0x26, 0x1B)
-    draw_rect(canvas, mx + 15, my + 20, mx + 29, my + 44, dark)   # left page
-    draw_rect(canvas, mx + 35, my + 20, mx + 49, my + 44, dark)   # right page
-    draw_rect(canvas, mx + 30, my + 27, mx + 34, my + 37, dark)   # spine
+    green, lime = (0x0F, 0x4D, 0x14), (0xB7, 0xF2, 0x27)
+    draw_rounded(canvas, mx, my, mark, 14, green)
+    draw_rect(canvas, mx + 23, my + 14, mx + 41, my + 22, lime)   # handle
+    draw_rect(canvas, mx + 27, my + 18, mx + 37, my + 22, green)
+    draw_rect(canvas, mx + 11, my + 22, mx + 53, my + 49, lime)   # box
+    draw_rect(canvas, mx + 11, my + 27, mx + 53, my + 29, green)  # lid line
+    for cx in (21, 32, 43):
+        draw_rect(canvas, mx + cx - 3, my + 33, mx + cx + 3, my + 39, green)
+        draw_rect(canvas, mx + cx - 1, my + 39, mx + cx + 2, my + 45, green)
 
     left = mx + mark + 32
     draw_text(canvas, 'VSLA UG / UGANDA', left, my + 8, 5, AMBER, tracking=2)

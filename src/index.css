@@ -1,25 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #00261b;
-  --color-primary-container: #0b3d2e;
-  --color-primary-fixed: #bcedd7;
-  --color-primary-fixed-dim: #a0d1bc;
-  --color-secondary: #006d30;
-  --color-secondary-container: #92f5a4;
-  --color-secondary-fixed: #95f8a7;
-  --color-secondary-fixed-dim: #79db8d;
-  --color-canvas-bg: #F6F7F6;
+  /* One brand with the landing page (index.html :root): deep-green pills and
+     buttons, charcoal summary cards, lime accents, a warm off-white page. */
+  --color-primary: #0F4D14;
+  --color-primary-container: #1C1F1D;
+  --color-primary-fixed: #D6F37F;
+  --color-primary-fixed-dim: #C9F75B;
+  --color-secondary: #1F7A1F;
+  --color-secondary-container: #B7F227;
+  --color-secondary-fixed: #C9F75B;
+  --color-secondary-fixed-dim: #79CD0D;
+  --color-lime: #B7F227;
+  --color-lime-soft: #D6F37F;
+  --color-leaf: #6FBF12;
+  --color-forest: #0B1F12;
+  --color-canvas-bg: #F1F3EC;
   --color-surface-card: #FFFFFF;
-  --color-surface-container: #e9edff;
-  --color-surface-container-low: #f1f3ff;
-  --color-surface-container-high: #e1e8fd;
-  --color-border-line: #E5E7EB;
+  --color-surface: #FFFFFF;
+  --color-surface-container: #E9EDE0;
+  --color-surface-container-low: #F4F6EF;
+  --color-surface-container-high: #DFE6D3;
+  --color-surface-container-highest: #D3DCC4;
+  --color-border-line: #DDE3D6;
   /* WCAG 2.2 SC 1.4.11 needs 3:1 for control boundaries; #CBD5E1 on white
      was only 1.5:1, so inputs/buttons now use a visible slate edge. */
   --color-border-strong: #64748B;
-  --color-text-muted: #4B5563;
-  --color-on-surface: #141b2b;
+  --color-text-muted: #4E5A4A;
+  --color-on-surface: #0B1F12;
   --color-on-primary: #ffffff;
   --color-on-secondary: #ffffff;
   --color-status-ok-bg: #DCFCE7;
@@ -31,9 +39,9 @@
   --color-momo-mtn: #EAB308;
   --color-momo-airtel: #DC2626;
   --color-error: #ba1a1a;
-  --color-tertiary: #002619;
-  --color-tertiary-container: #003e2b;
-  --color-tertiary-fixed: #97f5cc;
+  --color-tertiary: #0E5F63;
+  --color-tertiary-container: #0E5F63;
+  --color-tertiary-fixed: #D6F37F;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
@@ -138,3 +146,26 @@ header.sticky {
   padding-top: env(safe-area-inset-top);
 }
 
+
+/* Brand shape, shared with the landing page: soft cards, hairline borders,
+   pill buttons. Applied here once so every screen follows it. */
+@theme {
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+}
+/* containers only: inputs and buttons keep the 3:1 edge WCAG 1.4.11 asks for */
+#root :is(div, section, article, li).bg-surface-card:is(.border, .border-2).border-border-strong {
+  border-color: var(--color-border-line);
+  border-width: 1px;
+  box-shadow: 0 2px 6px rgba(11, 31, 18, 0.05), 0 14px 30px -24px rgba(11, 31, 18, 0.4);
+}
+#root :is(button, a):is(.bg-primary, .bg-secondary, .bg-primary-container):not(nav *, .w-full.text-left) {
+  border-radius: 999px;
+}
+#root header.sticky {
+  background-color: var(--color-canvas-bg);
+  border-color: var(--color-border-line);
+  box-shadow: none;
+}

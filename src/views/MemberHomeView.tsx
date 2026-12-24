@@ -61,7 +61,7 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
         {p.imageUrl ? (
           <img src={p.imageUrl} alt={p.name} className="w-12 h-12 rounded-lg object-cover shrink-0" />
         ) : (
-          <div className="w-12 h-12 rounded-lg bg-[#E8F5EE] text-[#006d30] flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-lg bg-[#E8F5EE] text-secondary flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined">storefront</span>
           </div>
         )}
@@ -147,7 +147,7 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
           <button
             type="button"
              onClick={() => onNavigate(member.loanBalance > 0 ? 'member_passbook' : 'new_loan')}
-            className="py-2.5 bg-[#EAB308] text-[#00261b] rounded-lg font-bold text-xs active:scale-95"
+            className="py-2.5 bg-lime text-forest rounded-lg font-bold text-xs active:scale-95"
           >
             {member.loanBalance > 0
               ? `${str('Owe', 'Obbanja')} UGX ${member.loanBalance.toLocaleString()}`

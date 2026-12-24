@@ -10,7 +10,7 @@
  *  - a request that is neither online nor cached gets a real offline page
  *    instead of a silent browser error, because users cannot debug a console.
  */
-const CACHE = 'vsla-ug-v2';
+const CACHE = 'vsla-ug-v3';
 const SHELL = ['/app', '/app/', '/manifest.webmanifest', '/icon.svg', '/fonts/material-symbols.woff2'];
 
 const OFFLINE_HTML = `<!doctype html>

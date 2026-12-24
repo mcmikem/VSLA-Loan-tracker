@@ -44,7 +44,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({ isOpen, onClose,
   const str = (en: string, lu: string) =>
     language === 'LU' ? lu  : en;
   const set = (k: keyof NewMemberInput, v: string) => setForm({ ...form, [k]: v });
-  const inputCls = 'w-full min-h-[44px] border border-[#E5E7EB] rounded-lg px-3 text-sm';
+  const inputCls = 'w-full min-h-[44px] border border-border-line rounded-lg px-3 text-sm';
 
   const submit = () => {
     if (!/^\d{4}$/.test(form.pin)) {
@@ -79,9 +79,9 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({ isOpen, onClose,
     <div className="fixed inset-0 bg-black/50 z-[60] flex items-end sm:items-center justify-center p-4" onClick={onClose}>
       <div className="w-full max-w-sm bg-white rounded-2xl shadow-2xl p-5 space-y-2.5 max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
-          <h2 className="font-bold text-[#00261b]">{str('Register new member', 'Wandiisa omukiise')}</h2>
+          <h2 className="font-bold text-primary">{str('Register new member', 'Wandiisa omukiise')}</h2>
           {(nextMemNumber || nextMemberNo) && (
-            <span className="text-[10px] font-mono font-bold bg-[#0b3d2e] text-white px-2 py-1 rounded">
+            <span className="text-[10px] font-mono font-bold bg-primary-container text-white px-2 py-1 rounded">
               {nextMemNumber || ''}{nextMemberNo ? ` · #${nextMemberNo}` : ''}
             </span>
           )}
@@ -91,7 +91,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({ isOpen, onClose,
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={photoBusy}
-            className="flex items-center gap-2.5 min-h-[52px] px-3 rounded-xl border-2 border-dashed border-[#CBD5E1] text-[#00261b] active:scale-95 disabled:opacity-50"
+            className="flex items-center gap-2.5 min-h-[52px] px-3 rounded-xl border-2 border-dashed border-[#CBD5E1] text-primary active:scale-95 disabled:opacity-50"
           >
             <MemberAvatar
               name={`${form.firstName} ${form.lastName}`.trim() || '?'}
@@ -120,7 +120,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({ isOpen, onClose,
            <input value={form.lastName} onChange={(e) => set('lastName', e.target.value)} placeholder={str('Last name', 'Erinya ly\'ekika')} className={inputCls} />
          </div>
          <div>
-           <label className="text-[11px] font-bold text-[#4B5563] uppercase">{str('Member PIN (4 digits)', 'PIN y\'omukiise (4 digits)')}</label>
+           <label className="text-[11px] font-bold text-text-muted uppercase">{str('Member PIN (4 digits)', 'PIN y\'omukiise (4 digits)')}</label>
            <input type="password" inputMode="numeric" maxLength={4} value={form.pin} onChange={(e) => set('pin', e.target.value.replace(/\D/g, '').slice(0, 4))} className={`${inputCls} font-mono tracking-[0.35em]`} />
          </div>
         <div className="grid grid-cols-2 gap-2">
@@ -135,21 +135,21 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({ isOpen, onClose,
           <input value={form.village} onChange={(e) => set('village', e.target.value)} placeholder={str('Village / zone', 'Ekyalo')} className={inputCls} />
           <input value={form.business} onChange={(e) => set('business', e.target.value)} placeholder={str('Business', 'Bizinesi')} className={inputCls} />
         </div>
-        <p className="text-[11px] font-bold text-[#4B5563] uppercase">{str('Next of kin', 'Ow\'oluganda')}</p>
+        <p className="text-[11px] font-bold text-text-muted uppercase">{str('Next of kin', 'Ow\'oluganda')}</p>
         <div className="grid grid-cols-2 gap-2">
           <input value={form.kinName} onChange={(e) => set('kinName', e.target.value)} placeholder={str('Kin name', 'Erinya')} className={inputCls} />
           <input value={form.kinPhone} onChange={(e) => set('kinPhone', e.target.value)} inputMode="tel" placeholder="07XX XXX XXX" className={inputCls} />
         </div>
-        <p className="text-[11px] font-bold text-[#4B5563] uppercase">{str('Guarantor (member)', 'Omuyima')}</p>
+        <p className="text-[11px] font-bold text-text-muted uppercase">{str('Guarantor (member)', 'Omuyima')}</p>
         <div className="grid grid-cols-2 gap-2">
           <input value={form.guarantorName} onChange={(e) => set('guarantorName', e.target.value)} placeholder={str('Guarantor name', 'Erinya ly\'omuyima')} className={inputCls} />
           <input value={form.guarantorPhone} onChange={(e) => set('guarantorPhone', e.target.value)} inputMode="tel" placeholder="07XX XXX XXX" className={inputCls} />
         </div>
         {error && <p className="text-[11px] font-bold text-[#B91C1C]">{error}</p>}
-        <button type="button" onClick={submit} className="w-full min-h-[48px] bg-[#006d30] text-white rounded-lg font-bold text-sm active:scale-[0.99]">
+        <button type="button" onClick={submit} className="w-full min-h-[48px] bg-secondary text-white rounded-lg font-bold text-sm active:scale-[0.99]">
           {str('Register member', 'Wandiisa')}
         </button>
-        <button type="button" onClick={onClose} className="w-full min-h-[44px] text-xs font-bold text-[#4B5563]">
+        <button type="button" onClick={onClose} className="w-full min-h-[44px] text-xs font-bold text-text-muted">
           {str('Cancel', 'Sazaamu')}
         </button>
       </div>

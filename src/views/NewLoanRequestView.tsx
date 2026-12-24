@@ -150,7 +150,7 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
              <h1 className="text-headline-md font-headline-md text-primary font-bold">
                {str('Request a Loan', 'Saba ekyewolo')}
              </h1>
-             <p className="text-xs text-text-muted">{str('VSLA Loan Appraisal & Confirmers', 'Okupima ekyewolo n’abakkiriza')}</p>
+             <p className="text-xs text-text-muted">{str('Ask for a loan', 'Saba ekyewolo')}</p>
           </div>
         </div>
          <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-status-ok-bg text-status-ok-tx text-xs font-bold font-mono">
@@ -266,8 +266,8 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
               </div>
               <div className="flex items-center justify-between">
                  <span className="text-text-muted">3. {str('Amount within limit', 'Omuwendo mu kkano')}: UGX {requestedAmount.toLocaleString('en-US')}</span>
-                <span className={`px-2 py-0.5 rounded font-bold ${eligible ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
-                   {eligible ? str('ELIGIBLE', 'Asabwa') : str('NOT ELIGIBLE', 'Terasoboka')}
+                <span className={`px-2 py-0.5 rounded font-bold ${!overLimit && !underMin ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
+                   {!overLimit && !underMin ? str('OK', 'Asabwa') : str('NOT ELIGIBLE', 'Terasoboka')}
                 </span>
               </div>
               {blockReason && (
@@ -411,7 +411,7 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
             type="submit"
             disabled={!eligible}
              title={blockReason || str('Submit loan request', 'Weereza okusaba kw’ekyewolo')}
-            className={`w-full min-h-[52px] font-bold rounded-xl shadow-md flex items-center justify-center gap-2 text-sm active:scale-[0.99] transition ${eligible ? 'bg-[#15803D] hover:bg-[#0B3D2E] text-white' : 'bg-gray-200 text-gray-500 cursor-not-allowed'}`}
+            className={`w-full min-h-[52px] font-bold rounded-xl shadow-md flex items-center justify-center gap-2 text-sm active:scale-[0.99] transition ${eligible ? 'bg-secondary hover:bg-primary-container text-white' : 'bg-gray-200 text-gray-500 cursor-not-allowed'}`}
           >
             <span className="material-symbols-outlined text-xl">send</span>
              <span>{eligible ? str('Submit loan request', 'Weereza okusaba kw’ekyewolo') : str('Blocked — see the checks above', 'Kikwene — kukebera ebiri wansi')}</span>

@@ -91,7 +91,8 @@ export function journalCommit<T extends StateWithSeq>(groupId: string, state: T,
   const store = storage();
   if (!store || !groupId) return state;
   const entries = readRaw(groupId);
-  const nextSeq = (entries.length ? entries[entries.length - 1].seq : 0) + 1;
+  // count on from the state too: the log is emptied after each saved commit
+  const nextSeq = Math.max(entries.length ? entries[entries.length - 1].seq : 0, state.journalSeq ?? 0) + 1;
   const entry: JournalEntry = {
     seq: nextSeq,
     at: new Date().toISOString(),

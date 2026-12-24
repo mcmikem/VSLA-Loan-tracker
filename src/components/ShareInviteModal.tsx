@@ -27,8 +27,8 @@ export const ShareInviteModal: React.FC<ShareInviteModalProps> = ({
   if (!isOpen) return null;
 
   const smsText = language === 'LU'
-    ? `Habari! Walakubwa okuyingira mu ${groupName} (${boxIdentifier}) ku Bakwata VSLA Platform. Koodi y'Ekibiina: ${inviteCode}. Koresa koodi kino okulaba ppaasibuku yo n'ebitabo by'olukuŋŋaana.`
-    : `Habari! You have been invited to join ${groupName} (${boxIdentifier}) on the Bakwata VSLA Platform. Group Code: ${inviteCode}. Use this code to view your digital passbook and weekly records.`;
+    ? `Habari! Walakubwa okuyingira mu ${groupName} (${boxIdentifier}) ku VSLA UG Platform. Koodi y'Ekibiina: ${inviteCode}. Koresa koodi kino okulaba ppaasibuku yo n'ebitabo by'olukuŋŋaana.`
+    : `Habari! You have been invited to join ${groupName} (${boxIdentifier}) on the VSLA UG Platform. Group Code: ${inviteCode}. Use this code to view your digital passbook and weekly records.`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
     language === 'LU'
       ? `*Invitation to ${groupName} (${boxIdentifier})*\n\nJja! Walakandiziddwa mu Mbuyatano w'Abantuze wetu w'Ensimbi n'Ebyewolo.\n\nKoresa Koodi y'Ekibiina: *${inviteCode}*\nLaba ppaasibuku yo, ekyewolo n'ebikwata mu nkalu online oba offline.`

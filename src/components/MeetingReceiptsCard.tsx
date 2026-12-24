@@ -144,7 +144,7 @@ export const MeetingReceiptsCard: React.FC<MeetingReceiptsCardProps> = ({
               setBulkNote(result.error || (lu ? 'Kikozese buli.' : 'Could not send. Try again.'));
             }
           }}
-          className="flex-1 min-h-[52px] rounded-lg bg-[#006d30] text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.99] disabled:opacity-60"
+          className="flex-1 min-h-[52px] rounded-lg bg-secondary text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.99] disabled:opacity-60"
         >
           <span className="material-symbols-outlined text-[18px]">{busy ? 'progress_activity' : 'send'}</span>
           {busy ? (lu ? 'Kitumira…' : 'Sending…') : lu ? 'Sindika SMS bonna' : 'Send all by SMS'}

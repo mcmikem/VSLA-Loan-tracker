@@ -38,9 +38,9 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({ language = 'EN',
     <div className="fixed inset-0 bg-black/60 z-[70] flex items-center justify-center p-6">
       <div className="w-full max-w-xs bg-white rounded-2xl shadow-2xl p-5 text-center space-y-3">
         <div className="w-20 h-20 mx-auto rounded-full bg-[#EAF7EE] flex items-center justify-center">
-          <span className="material-symbols-outlined text-[44px] text-[#006d30]">{s.icon}</span>
+          <span className="material-symbols-outlined text-[44px] text-secondary">{s.icon}</span>
         </div>
-        <p className="text-lg font-bold text-[#00261b] leading-tight">{s.title}</p>
+        <p className="text-lg font-bold text-primary leading-tight">{s.title}</p>
         <p className="text-sm text-on-surface leading-relaxed">{s.line}</p>
         <div className="flex justify-center gap-1.5">
           {STEPS.map((_, i) => (
@@ -61,7 +61,7 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({ language = 'EN',
           <button
             type="button"
             onClick={() => (isLast ? onDone() : setStep(step + 1))}
-            className="flex-[2] min-h-[48px] bg-[#00261b] text-white rounded-xl font-bold text-base active:scale-[0.99]"
+            className="flex-[2] min-h-[48px] bg-primary text-white rounded-xl font-bold text-base active:scale-[0.99]"
           >
             {isLast ? 'Start' : 'Next'}
           </button>

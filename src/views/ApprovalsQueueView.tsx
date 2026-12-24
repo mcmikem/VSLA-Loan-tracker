@@ -3,7 +3,6 @@ import { ApprovalItem, Language, Member, UserAccount } from '../types';
 import { isSameOfficer } from '../utils/dualApproval';
 import { estimateMoMoFee, netAfterFee } from '../utils/momoFees';
 import { findMemberPhoto } from '../utils/photo';
-import { ledgerHash } from '../utils/ledgerHash';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { ApprovalsKeyModal } from '../components/ApprovalsKeyModal';
 import { PromptDialog } from '../components/ConfirmDialog';
@@ -474,8 +473,8 @@ export const ApprovalsQueueView: React.FC<ApprovalsQueueViewProps> = ({
                              </p>
                            <p className="font-mono text-xl font-bold tracking-[0.35em] text-primary">{codeInfo.code}</p>
                            <div className="grid grid-cols-2 gap-1.5">
-                             <a href={smsHref(codeInfo.phone, str(`Loan approval ${item.reqNumber}: enter code ${codeInfo.code} in the VSLA app.`, `Okukkiriza ekyewolo ${item.reqNumber}: yingiza koodi ${codeInfo.code} mu VSLA.`))} className="min-h-[40px] rounded-lg bg-[#0b3d2e] text-white text-[11px] font-bold flex items-center justify-center gap-1">{str('SMS code', 'Koodi mu SMS')}</a>
-                             <a href={waHref(codeInfo.phone, str(`Loan approval ${item.reqNumber}: enter code ${codeInfo.code} in the VSLA app.`, `Okukkiriza ekyewolo ${item.reqNumber}: yingiza koodi ${codeInfo.code} mu VSLA.`))} target="_blank" rel="noreferrer" className="min-h-[40px] rounded-lg bg-[#006d30] text-white text-[11px] font-bold flex items-center justify-center gap-1">WhatsApp</a>
+                             <a href={smsHref(codeInfo.phone, str(`Loan approval ${item.reqNumber}: enter code ${codeInfo.code} in the VSLA app.`, `Okukkiriza ekyewolo ${item.reqNumber}: yingiza koodi ${codeInfo.code} mu VSLA.`))} className="min-h-[40px] rounded-lg bg-primary-container text-white text-[11px] font-bold flex items-center justify-center gap-1">{str('SMS code', 'Koodi mu SMS')}</a>
+                             <a href={waHref(codeInfo.phone, str(`Loan approval ${item.reqNumber}: enter code ${codeInfo.code} in the VSLA app.`, `Okukkiriza ekyewolo ${item.reqNumber}: yingiza koodi ${codeInfo.code} mu VSLA.`))} target="_blank" rel="noreferrer" className="min-h-[40px] rounded-lg bg-secondary text-white text-[11px] font-bold flex items-center justify-center gap-1">WhatsApp</a>
                            </div>
                            <div className="flex gap-1.5">
                              <input value={codeInput} onChange={(e) => setCodeInput(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" placeholder={str('Enter code', 'Yingiza koodi')} aria-label={str('Approval code', 'Koodi y’okukkiriza')} className="flex-1 min-h-[40px] border border-border-line rounded-lg px-2 text-sm font-mono" />
@@ -524,7 +523,7 @@ export const ApprovalsQueueView: React.FC<ApprovalsQueueViewProps> = ({
                       </button>
                       <button
                         onClick={() => handleAction(item.id, 'approve', item.memberName)}
-                        className="min-h-[56px] px-3 bg-[#15803D] hover:bg-[#0B3D2E] text-white text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition-transform shadow-sm focus:ring-4 focus:ring-emerald-200"
+                        className="min-h-[56px] px-3 bg-secondary hover:bg-primary-container text-white text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition-transform shadow-sm focus:ring-4 focus:ring-emerald-200"
                       >
                         <span className="material-symbols-outlined text-[18px]">key</span>
                         <span>{item.firstApprovedBy ? str('Turn key 2/2 — release', 'Yoola kisumuluzo 2/2 — funyuzya') : str('Turn key 1/2', 'Yoola kisumuluzo 1/2')} ({payoutLabel(payoutFor(item))})</span>
@@ -637,7 +636,7 @@ export const ApprovalsQueueView: React.FC<ApprovalsQueueViewProps> = ({
                       </button>
                       <button
                         onClick={() => handleAction(item.id, 'approve', item.memberName)}
-                        className="min-h-[56px] px-3 bg-[#15803D] hover:bg-[#0B3D2E] text-white text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition-transform shadow-sm focus:ring-4 focus:ring-emerald-200"
+                        className="min-h-[56px] px-3 bg-secondary hover:bg-primary-container text-white text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition-transform shadow-sm focus:ring-4 focus:ring-emerald-200"
                       >
                         <span className="material-symbols-outlined text-[18px]">key</span>
                         <span>{item.firstApprovedBy ? str('Key 2/2 — release', 'Kisumuluzo 2/2 — funyuzya') : str('Key 1/2', 'Kisumuluzo 1/2')} ({payoutLabel(payoutFor(item))})</span>
@@ -738,7 +737,7 @@ export const ApprovalsQueueView: React.FC<ApprovalsQueueViewProps> = ({
                       </button>
                       <button
                         onClick={() => handleAction(item.id, 'approve', item.memberName)}
-                        className="min-h-[56px] px-3 bg-[#15803D] hover:bg-[#0B3D2E] text-white text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition-transform shadow-sm focus:ring-4 focus:ring-emerald-200"
+                        className="min-h-[56px] px-3 bg-secondary hover:bg-primary-container text-white text-sm font-bold rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition-transform shadow-sm focus:ring-4 focus:ring-emerald-200"
                       >
                         <span className="material-symbols-outlined text-[18px]">key</span>
                         <span>{item.firstApprovedBy ? str('Key 2/2 — release', 'Kisumuluzo 2/2 — funyuzya') : str('Key 1/2', 'Kisumuluzo 1/2')} ({payoutLabel(payoutFor(item))})</span>
@@ -806,8 +805,7 @@ export const ApprovalsQueueView: React.FC<ApprovalsQueueViewProps> = ({
           <span className="material-symbols-outlined text-[16px] text-primary">
             sync_saved_locally
           </span>
-          {str('Offline Sync Ready • Group Ledger Hash:', 'Tewali mu mutimbagano • Koodi y’ekitabo ky’ekibiina:')} {' '}
-          <span className="font-mono text-primary font-semibold">{ledgerHash(approvals)}</span>
+          {str('Approvals are saved on this phone, even offline.', 'Okukkiriza kuterekebwa ku ssimu eno, ne bwe wataba mutimbagano.')}
         </p>
       </div>
 

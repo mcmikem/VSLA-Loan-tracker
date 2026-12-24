@@ -346,10 +346,10 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
           </button>
           <div>
             <h1 className="text-headline-md font-headline-md text-primary font-bold">
-              {str('Backup & Audit Center', 'Ensukusa y’ebitabo n’okukebera')}
+              {str('Backup', 'Kkopi y’ebitabo')}
             </h1>
             <p className="text-xs text-text-muted">
-              {str('Kukwata Ebiwandiiko · Offline Vault & Sync', 'Kulinda ebitabo · Ekisandiruzo n’okwikuza')}
+              {str('Keep a safe copy of your records', 'Tereka kkopi y’ebiwandiiko byammwe')}
             </p>
         </div>
         <button
@@ -397,11 +397,8 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
                   )}
             </p>
          )}
-         <div className="grid grid-cols-2 gap-2 text-xs pt-1 border-t border-border-line">
-          <div className="bg-canvas-bg p-2 rounded border border-border-line">
-             <span className="text-text-muted block text-[10px] uppercase font-semibold">{str('Backend Endpoint', 'Endda ya Backend')}</span>
-            <span className="font-mono text-primary font-bold">/api/state</span>
-          </div>
+         <div className="grid grid-cols-1 gap-2 text-xs pt-1 border-t border-border-line">
+          
           <div className="bg-canvas-bg p-2 rounded border border-border-line">
              <span className="text-text-muted block text-[10px] uppercase font-semibold">{str('Last Backup', 'Backup y’okutoolodora')}</span>
              <span className="font-mono text-primary font-bold text-[11px]">
@@ -441,7 +438,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
       <div className="flex bg-surface-card p-1 rounded-xl border border-border-strong text-xs font-bold">
         <button
           onClick={() => setActiveTab('export')}
-          className={`flex-1 py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition ${
+          className={`flex-1 min-w-0 py-2 px-1 rounded-lg flex items-center justify-center gap-1 transition ${
             activeTab === 'export'
               ? 'bg-primary-container text-white shadow-sm'
               : 'text-text-muted hover:text-primary'
@@ -453,7 +450,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
         </button>
         <button
           onClick={() => setActiveTab('restore')}
-          className={`flex-1 py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition ${
+          className={`flex-1 min-w-0 py-2 px-1 rounded-lg flex items-center justify-center gap-1 transition ${
             activeTab === 'restore'
               ? 'bg-primary-container text-white shadow-sm'
               : 'text-text-muted hover:text-primary'
@@ -465,7 +462,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
         </button>
         <button
           onClick={() => setActiveTab('snapshots')}
-          className={`flex-1 py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition ${
+          className={`flex-1 min-w-0 py-2 px-1 rounded-lg flex items-center justify-center gap-1 transition ${
             activeTab === 'snapshots'
               ? 'bg-primary-container text-white shadow-sm'
               : 'text-text-muted hover:text-primary'
@@ -477,7 +474,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
         </button>
         <button
           onClick={() => setActiveTab('audit')}
-          className={`flex-1 py-2 px-3 rounded-lg flex items-center justify-center gap-1.5 transition ${
+          className={`flex-1 min-w-0 py-2 px-1 rounded-lg flex items-center justify-center gap-1 transition ${
             activeTab === 'audit'
               ? 'bg-primary-container text-white shadow-sm'
               : 'text-text-muted hover:text-primary'
@@ -498,11 +495,11 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
               <div>
                 <h3 className="font-headline-sm text-sm font-bold text-primary flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-secondary" aria-hidden="true">file_download</span>
-                  {str('Full Group Database File', 'File yonna ya database y’ekibiina')}
+                  {str('Full copy of your group’s records', 'Kkopi yonna ey’ebiwandiiko by’ekibiina')}
                 </h3>
                 <p className="text-xs text-text-muted mt-0.5">
                   {str(
-                    `Readable JSON copy of all ${state.members.length} member passbooks, stamp cards, loan appraisals, and audit logs. Keep it secret — anyone with this file can read the books. Not encrypted.`,
+                    `All ${state.members.length} member passbooks, loans and history in one file. Keep it secret — anyone with this file can read the books. Not encrypted.`,
                     `Koppa ya JSON esobola okutoolooda ebitabo by'abakiise ${state.members.length}, ikadi za situma, ebizibuza by'ebbanja n'ebikiro by'okukebera. Yikize n'obuzibuza — buli amanyi a file eno asobola okusoma ebitabo. Tegafumba encrypt.`
                   )}
                 </p>

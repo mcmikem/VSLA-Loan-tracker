@@ -92,7 +92,7 @@ export const DefaultPinGate: React.FC<DefaultPinGateProps> = ({
           <input type="password" inputMode="numeric" maxLength={4} value={confirm} onChange={(e) => setConfirm(e.target.value.replace(/\D/g, ''))} placeholder="••••" className={inputCls} />
         </div>
         {error && <p className="text-xs font-bold text-red-800 bg-red-50 border border-red-200 rounded-lg p-2.5">{error}</p>}
-        <button type="submit" disabled={busy} className="w-full min-h-[52px] bg-[#0b3d2e] text-white rounded-xl font-bold text-sm active:scale-[0.99] disabled:opacity-60">
+        <button type="submit" disabled={busy} className="w-full min-h-[52px] bg-primary-container text-white rounded-xl font-bold text-sm active:scale-[0.99] disabled:opacity-60">
           {busy ? '…' : lu ? 'Kyuusa PIN' : 'Change PIN'}
         </button>
       </form>

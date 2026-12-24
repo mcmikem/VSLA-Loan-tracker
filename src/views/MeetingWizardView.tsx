@@ -86,6 +86,8 @@ interface Draft {
 }
 
 const DRAFT_KEY = 'vsla_meeting_draft_v1';
+/** One draft per group, so opening practice mode never touches a real meeting. */
+export const draftKey = (groupId: string) => (groupId ? `${DRAFT_KEY}:${groupId}` : DRAFT_KEY);
 const DEFAULT_MAX_SHARES = 5;
 
 /** v1 (8 steps) → v2 (6 steps): shares+welfare and fines+sales merged. */
@@ -110,25 +112,26 @@ const blankDraft = (): Draft => ({
   completed: false,
 });
 
-function loadDraft(groupId: string): Draft {
+export function loadDraft(groupId: string): Draft {
   try {
-    const raw = localStorage.getItem(DRAFT_KEY);
+    let raw = localStorage.getItem(draftKey(groupId));
+    if (!raw) {
+      // Drafts saved under the old shared key move to their own group's key.
+      const legacy = localStorage.getItem(DRAFT_KEY);
+      const owner = legacy ? JSON.parse(legacy).groupId : undefined;
+      if (legacy && (!owner || owner === groupId)) {
+        raw = legacy;
+        localStorage.removeItem(DRAFT_KEY);
+      }
+    }
     if (raw) {
-      const parsed = { ...blankDraft(), ...JSON.parse(raw) };
+      const parsed = { ...blankDraft(), ...JSON.parse(raw), groupId };
       // v1 → v2 migration: 8 steps became 6 (shares+welfare, fines+sales merged).
-      if (parsed.v !== 2 && typeof parsed.step === 'number') {
+      if (JSON.parse(raw).v !== 2 && typeof parsed.step === 'number') {
         parsed.step = migrateDraftStep(parsed.step);
         parsed.v = 2;
       }
-      // Draft ownership: a draft opened for another group is discarded, never
-      // merged — mixing two groups' cash counts would corrupt both meetings.
-      // Legacy drafts without a groupId are adopted into the current group.
-      if (!parsed.groupId) {
-        parsed.groupId = groupId;
-        return parsed;
-      }
-      if (parsed.groupId === groupId) return parsed;
-      localStorage.removeItem(DRAFT_KEY);
+      return parsed;
     }
   } catch {
     /* fresh */
@@ -188,7 +191,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
 
   useEffect(() => {
     try {
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      localStorage.setItem(draftKey(groupId), JSON.stringify(draft));
     } catch {
       /* offline */
     }
@@ -225,7 +228,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
 
   const clearDraft = () => {
     try {
-      localStorage.removeItem(DRAFT_KEY);
+      localStorage.removeItem(draftKey(groupId));
     } catch {
       /* noop */
     }
@@ -369,7 +372,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
       onClick={onClick}
       disabled={disabled}
       className={`w-full min-h-[48px] rounded-lg font-bold text-sm active:scale-[0.99] transition disabled:opacity-40 ${
-        primary ? 'bg-[#006d30] text-white hover:bg-emerald-700' : 'bg-white border border-[#CBD5E1] text-[#00261b]'
+        primary ? 'bg-secondary text-white hover:bg-emerald-700' : 'bg-white border border-[#CBD5E1] text-primary'
       }`}
     >
       {label}
@@ -383,51 +386,54 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={onExit}
-            className="w-9 h-9 rounded-lg bg-white border border-[#CBD5E1] flex items-center justify-center text-[#00261b] active:scale-95"
+            className="w-9 h-9 rounded-lg bg-white border border-[#CBD5E1] flex items-center justify-center text-primary active:scale-95"
             type="button"
             aria-label="Exit wizard"
           >
             <span className="material-symbols-outlined text-lg">close</span>
           </button>
           <div>
-            <h1 className="font-bold text-[#00261b]">
+            <h1 className="font-bold text-primary">
               {str(`Meeting #${meetingNo} Wizard`, `Olukuŋŋaana #${meetingNo}`)}
             </h1>
-            <p className="text-xs text-[#4B5563]">{str('Complete in one sitting — draft auto-saves', 'Maliriza omulundi gumu')}</p>
+            <p className="text-xs text-text-muted">{str('Complete in one sitting — draft auto-saves', 'Maliriza omulundi gumu')}</p>
           </div>
         </div>
-        <span className="font-mono text-xs font-bold text-[#00261b] bg-white px-2 py-1 rounded border">
+        <span className="font-mono text-xs font-bold text-primary bg-white px-2 py-1 rounded border">
           {draft.step + 1}/{STEP_COUNT}
         </span>
       </div>
 
       {/* Step rail */}
-      <div className="bg-white rounded-xl border border-[#E5E7EB] p-3">
+      <div className="bg-white rounded-xl border border-border-line p-3">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="font-bold text-[#00261b] text-lg leading-tight">{steps[draft.step]}</h2>
-          <span className="font-mono text-xs font-bold text-[#4B5563] shrink-0">
+          <h2 className="font-bold text-primary text-lg leading-tight">{steps[draft.step]}</h2>
+          <span className="font-mono text-xs font-bold text-text-muted shrink-0">
             {str('Step', 'Omutendera')} {draft.step + 1}/{STEP_COUNT}
           </span>
         </div>
-        <div className="w-full bg-[#E5E7EB] rounded-full h-2 mt-2 overflow-hidden">
-          <div className="bg-[#006d30] h-2 rounded-full transition-all" style={{ width: `${((draft.step + 1) / STEP_COUNT) * 100}%` }} />
+        <div className="w-full bg-border-line rounded-full h-2 mt-2 overflow-hidden">
+          <div className="bg-secondary h-2 rounded-full transition-all" style={{ width: `${((draft.step + 1) / STEP_COUNT) * 100}%` }} />
         </div>
       </div>
-      <div className="flex gap-1">
+      <div className="flex justify-between gap-1">
         {steps.map((label, i) => (
           <button
             key={label}
             type="button"
             onClick={() => patch({ step: i })}
-            className={`flex-1 rounded-lg py-1.5 text-[11px] font-bold transition truncate px-0.5 ${
+            aria-label={`${i + 1}. ${label}`}
+            aria-current={i === draft.step ? 'step' : undefined}
+            title={label}
+            className={`w-11 h-11 rounded-full text-sm font-bold transition ${
               i === draft.step
-                ? 'bg-[#00261b] text-white'
+                ? 'bg-primary text-white'
                 : i < draft.step
                 ? 'bg-[#DCFCE7] text-[#166534]'
-                : 'bg-white text-[#4B5563] border border-[#E5E7EB]'
+                : 'bg-white text-text-muted border border-border-line'
             }`}
           >
-            {i + 1}. {label}
+            {i < draft.step ? '✓' : i + 1}
           </button>
         ))}
       </div>
@@ -435,26 +441,26 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
       {/* STEP 1: ATTENDANCE */}
       {draft.step === 0 && (
         <section className="space-y-2">
-          <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 flex items-center justify-between">
+          <div className="bg-white rounded-xl border border-border-line p-4 flex items-center justify-between">
             <div>
-              <h3 className="text-xs font-bold text-[#00261b] uppercase tracking-wider">{steps[0]}</h3>
-              <p className="text-[11px] text-[#4B5563]">{attendanceCount}/{members.length} {str('present or late', 'beetabye')}</p>
+              <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[0]}</h3>
+              <p className="text-[11px] text-text-muted">{attendanceCount}/{members.length} {str('present or late', 'beetabye')}</p>
             </div>
             <button
               type="button"
                onClick={() => patch({ attendance: Object.fromEntries(members.map((m) => [m.id, 'present'])) })}
-              className="text-[11px] font-bold text-[#006d30] underline"
+              className="text-[11px] font-bold text-secondary underline"
             >
               {str('Mark all present', 'Bonnna beetabye')}
             </button>
           </div>
           {members.map((m) => (
-            <div key={m.id} className="bg-white rounded-xl border border-[#E5E7EB] p-2.5 flex items-center justify-between gap-2">
+            <div key={m.id} className="bg-white rounded-xl border border-border-line p-3 space-y-2.5">
               <div className="min-w-0 flex items-center gap-2">
                 <MemberAvatar name={m.name} initials={m.initials} photoUrl={m.photoUrl} sizeClass="w-9 h-9 text-xs" />
-                <p className="text-xs font-bold truncate">{m.name} <span className="font-mono text-[#4B5563]">#{m.no}</span></p>
+                <p className="text-sm font-bold">{m.name} <span className="font-mono text-text-muted">#{m.no}</span></p>
               </div>
-              <div className="flex gap-1 shrink-0">
+              <div className="grid grid-cols-4 gap-1.5">
                  {([
                    ['present', str('Here', 'Wooza')],
                    ['late', str('Late', 'Mu kkwanvu')],
@@ -465,8 +471,8 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                      key={s}
                      type="button"
                      onClick={() => patch({ attendance: { ...draft.attendance, [m.id]: s } })}
-                     className={`px-2 py-1.5 rounded-md text-[10px] font-bold ${
-                       attOf(m.id) === s ? 'bg-[#00261b] text-white' : 'bg-[#F6F7F6] text-[#4B5563] border border-[#E5E7EB]'
+                     className={`min-h-[44px] px-1 rounded-full text-xs font-bold ${
+                       attOf(m.id) === s ? 'bg-primary text-white' : 'bg-canvas-bg text-text-muted border border-border-line'
                      }`}
                    >
                      {label}
@@ -483,10 +489,10 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
       {/* STEP 2: CONTRIBUTE — shares first, welfare right below, one screen */}
       {draft.step === 1 && (
         <section className="space-y-2">
-          <div className="bg-white rounded-xl border border-[#E5E7EB] p-4">
-            <h3 className="text-xs font-bold text-[#00261b] uppercase tracking-wider">{steps[1]} · {str('Shares', 'Emigabo')}</h3>
-            <p className="text-[11px] text-[#4B5563] mt-0.5">
-              UGX {sharePrice.toLocaleString()} {str(`per share · max ${maxSharesPerMeeting} · total staged:`, `bwali mugabo · ekkano ${maxSharesPerMeeting} ·`)} <strong className="font-mono">{sharesTotal}</strong>
+          <div className="bg-white rounded-xl border border-border-line p-4">
+            <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[1]} · {str('Shares', 'Emigabo')}</h3>
+            <p className="text-[11px] text-text-muted mt-0.5">
+              UGX {sharePrice.toLocaleString()} {str(`per share · max ${maxSharesPerMeeting} · total so far:`, `bwali mugabo · ekkano ${maxSharesPerMeeting} ·`)} <strong className="font-mono">{sharesTotal}</strong>
             </p>
           </div>
           {presentIds.map((id) => {
@@ -494,12 +500,12 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
             if (!m) return null;
             const n = draft.shares[id] || 0;
             return (
-              <div key={id} className="bg-white rounded-xl border border-[#E5E7EB] p-2.5 flex items-center justify-between gap-2">
-                <p className="text-xs font-bold truncate">{m.name} <span className="font-mono text-[#4B5563]">#{m.no}</span></p>
+              <div key={id} className="bg-white rounded-xl border border-border-line p-2.5 flex items-center justify-between gap-2">
+                <p className="text-xs font-bold truncate">{m.name} <span className="font-mono text-text-muted">#{m.no}</span></p>
                 <div className="flex items-center gap-2 shrink-0">
-                  <button type="button" onClick={() => patch({ shares: { ...draft.shares, [id]: Math.max(0, n - 1) } })} className="w-9 h-9 rounded-lg bg-[#F6F7F6] border border-[#E5E7EB] font-bold">−</button>
+                  <button type="button" onClick={() => patch({ shares: { ...draft.shares, [id]: Math.max(0, n - 1) } })} className="w-9 h-9 rounded-lg bg-canvas-bg border border-border-line font-bold">−</button>
                   <span className="font-mono font-bold w-5 text-center">{n}</span>
-                   <button type="button" onClick={() => patch({ shares: { ...draft.shares, [id]: Math.min(maxSharesPerMeeting, n + 1) } })} className="w-9 h-9 rounded-lg bg-[#00261b] text-white font-bold">+</button>
+                   <button type="button" onClick={() => patch({ shares: { ...draft.shares, [id]: Math.min(maxSharesPerMeeting, n + 1) } })} className="w-9 h-9 rounded-lg bg-primary text-white font-bold">+</button>
                 </div>
               </div>
             );
@@ -514,9 +520,9 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
             sharesTotal === 0 && !draft.sharesRecorded
           )}
           {/* WELFARE — collected on the same screen, straight below shares */}
-          <div className="bg-white rounded-xl border border-[#E5E7EB] p-4">
-            <h3 className="text-xs font-bold text-[#00261b] uppercase tracking-wider">{steps[1]} · {str('Welfare', 'Obuyambi')}</h3>
-            <p className="text-[11px] text-[#4B5563] mt-0.5">
+          <div className="bg-white rounded-xl border border-border-line p-4">
+            <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[1]} · {str('Welfare', 'Obuyambi')}</h3>
+            <p className="text-[11px] text-text-muted mt-0.5">
               UGX {welfareAmount.toLocaleString()} {str('from each present member', 'buli mukiise')}
             </p>
           </div>
@@ -529,12 +535,12 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               else patch({ step: 2 });
             }
           )}
-          <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 space-y-2">
-            <h4 className="text-xs font-bold text-[#00261b]">{str('Request emergency payout (goes to approvals)', 'Saba obuyambi (kugenda mu approvals)')}</h4>
+          <div className="bg-white rounded-xl border border-border-line p-4 space-y-2">
+            <h4 className="text-xs font-bold text-primary">{str('Request emergency payout (goes to approvals)', 'Saba obuyambi (kugenda mu approvals)')}</h4>
             <MemberFaceGrid members={members} value={payoutMember} onChange={setPayoutMember} layout="row" />
             <div className="flex gap-2">
-              <input value={payoutAmount} onChange={(e) => setPayoutAmount(e.target.value)} inputMode="numeric" placeholder="UGX" className="flex-1 min-h-[44px] border border-[#E5E7EB] rounded-lg px-3 text-sm font-mono" />
-              <input value={payoutReason} onChange={(e) => setPayoutReason(e.target.value)} placeholder={str('Reason (e.g. hospital)', 'Ensonga')} className="flex-[2] min-h-[44px] border border-[#E5E7EB] rounded-lg px-3 text-sm" />
+              <input value={payoutAmount} onChange={(e) => setPayoutAmount(e.target.value)} inputMode="numeric" placeholder="UGX" className="flex-1 min-w-0 min-h-[44px] border border-border-line rounded-lg px-3 text-sm font-mono" />
+              <input value={payoutReason} onChange={(e) => setPayoutReason(e.target.value)} placeholder={str('Reason (e.g. hospital)', 'Ensonga')} className="flex-[2] min-w-0 min-h-[44px] border border-border-line rounded-lg px-3 text-sm" />
             </div>
             {stepBtn(
               str('Send payout request', 'Weereza okusaba'),
@@ -554,18 +560,18 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
       {/* STEP 3: REPAYMENTS */}
       {draft.step === 2 && (
         <section className="space-y-2">
-          <div className="bg-white rounded-xl border border-[#E5E7EB] p-4">
-            <h3 className="text-xs font-bold text-[#00261b] uppercase tracking-wider">{steps[2]}</h3>
-            <p className="text-[11px] text-[#4B5563] mt-0.5">{debtors.length} {str('members owe', 'abali n’ebbanja')}</p>
+          <div className="bg-white rounded-xl border border-border-line p-4">
+            <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[2]}</h3>
+            <p className="text-[11px] text-text-muted mt-0.5">{debtors.length} {str('members owe', 'abali n’ebbanja')}</p>
             {(() => {
               const entered = debtors.reduce((s, m) => s + Math.max(0, Math.floor(Number(repayInputs[m.id] || 0))), 0);
               const owed = debtors.reduce((s, m) => s + (m.loanBalance || 0), 0);
               return (
-                <div className="mt-2 pt-2 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold text-[#00261b]">
+                <div className="mt-2 pt-2 border-t border-border-line flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold text-primary">
                     {str('Entered:', 'Oteekeddemu:')} <span className="font-mono">UGX {entered.toLocaleString()}</span>
                   </span>
-                  <span className="text-[11px] text-[#4B5563]">
+                  <span className="text-[11px] text-text-muted">
                     {str('of', 'ku')} <span className="font-mono">UGX {owed.toLocaleString()}</span>
                   </span>
                   <button
@@ -575,7 +581,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                       debtors.forEach((m) => { full[m.id] = String(m.loanBalance || 0); });
                       setRepayInputs(full);
                     }}
-                    className="text-[11px] font-bold text-[#006d30] underline shrink-0"
+                    className="text-[11px] font-bold text-secondary underline shrink-0"
                   >
                     {str('Fill all full', 'Jjuza zonna')}
                   </button>
@@ -585,12 +591,12 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
           </div>
           {debtors.length === 0 && <p className="text-xs font-bold text-[#166534] bg-[#DCFCE7] rounded-lg p-3">{str('No outstanding loans. All clean!', 'Tewali bbanja erisigadde! Byonna birungi!')}</p>}
           {debtors.map((m) => (
-            <div key={m.id} className="bg-white rounded-xl border border-[#E5E7EB] p-2.5 space-y-1.5">
+            <div key={m.id} className="bg-white rounded-xl border border-border-line p-2.5 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0 flex items-center gap-2">
                   <MemberAvatar name={m.name} initials={m.initials} photoUrl={m.photoUrl} sizeClass="w-9 h-9 text-xs" />
                   <div className="min-w-0">
-                    <p className="text-xs font-bold truncate">{m.name} <span className="font-mono text-[#4B5563]">#{m.no}</span></p>
+                    <p className="text-xs font-bold truncate">{m.name} <span className="font-mono text-text-muted">#{m.no}</span></p>
                     <p className="text-[11px] font-mono text-[#B91C1C]">{str('Owes', 'Alina bbanja')} UGX {m.loanBalance.toLocaleString()}</p>
                   </div>
                 </div>
@@ -600,13 +606,13 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                     onChange={(e) => setRepayInputs({ ...repayInputs, [m.id]: e.target.value })}
                     inputMode="numeric"
                     placeholder="UGX"
-                    className="w-24 min-h-[44px] border border-[#E5E7EB] rounded-lg px-3 text-sm font-mono text-right"
+                    className="w-24 min-h-[44px] border border-border-line rounded-lg px-3 text-sm font-mono text-right"
                   />
                   <div className="flex flex-col gap-1">
                     <button
                       type="button"
                       onClick={() => setRepayInputs({ ...repayInputs, [m.id]: String(m.loanBalance || 0) })}
-                      className="px-2 py-1 rounded-lg bg-[#DCFCE7] border border-[#006d30] text-[11px] font-bold text-[#166534]"
+                      className="px-2 py-1 rounded-lg bg-[#DCFCE7] border border-secondary text-[11px] font-bold text-[#166534]"
                       title={str('Fill full balance', 'Jjuza zonna')}
                     >
                       {str('Full', 'Zonna')}
@@ -614,7 +620,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setRepayInputs({ ...repayInputs, [m.id]: String(Math.floor((m.loanBalance || 0) / 2)) })}
-                      className="px-2 py-1 rounded-lg bg-[#F6F7F6] border border-[#E5E7EB] text-[11px] font-bold text-[#4B5563]"
+                      className="px-2 py-1 rounded-lg bg-canvas-bg border border-border-line text-[11px] font-bold text-text-muted"
                       title={str('Fill half balance', 'Jjuza kitundu')}
                     >
                       ½
@@ -638,7 +644,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
             }
           )}
           {!draft.repaymentsRecorded && (
-            <button type="button" onClick={() => patch({ step: 3 })} className="w-full text-xs font-bold text-[#4B5563] underline">{str('Skip for now', 'Buuka')}</button>
+            <button type="button" onClick={() => patch({ step: 3 })} className="w-full text-xs font-bold text-text-muted underline">{str('Skip for now', 'Buuka')}</button>
           )}
         </section>
       )}
@@ -646,18 +652,18 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
       {/* STEP 4: NEW LOANS */}
       {draft.step === 3 && (
         <section className="space-y-2">
-          <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 space-y-2">
-            <h3 className="text-xs font-bold text-[#00261b] uppercase tracking-wider">{steps[3]}</h3>
+          <div className="bg-white rounded-xl border border-border-line p-4 space-y-2">
+            <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[3]}</h3>
             <MemberFaceGrid members={members} value={loanForm.memberId} onChange={(memberId) => setLoanForm({ ...loanForm, memberId })} layout="row" />
             {loanMember && (
-              <p className="text-[11px] text-[#4B5563]">
+              <p className="text-[11px] text-text-muted">
                 {str('Saved', 'Enterekanya')} UGX {loanMember.sharesTotal.toLocaleString()} · {str('Max', 'Ekkomo')} UGX {(loanMember.maxBorrowLimit || 0).toLocaleString()}
                 {(loanMember.loanBalance || 0) > 0 && <span className="text-[#B91C1C] font-bold"> · {str('has active loan — must clear first', 'alina bbanja')}</span>}
               </p>
             )}
             <div className="flex gap-2">
-              <input value={loanForm.amount} onChange={(e) => setLoanForm({ ...loanForm, amount: e.target.value })} inputMode="numeric" placeholder="UGX" className="flex-1 min-h-[44px] border border-[#E5E7EB] rounded-lg px-3 text-sm font-mono" />
-              <select value={loanForm.term} onChange={(e) => setLoanForm({ ...loanForm, term: e.target.value })} className="flex-1 min-h-[44px] border border-[#E5E7EB] rounded-lg px-3 text-sm bg-white">
+              <input value={loanForm.amount} onChange={(e) => setLoanForm({ ...loanForm, amount: e.target.value })} inputMode="numeric" placeholder="UGX" className="flex-1 min-w-0 min-h-[44px] border border-border-line rounded-lg px-3 text-sm font-mono" />
+              <select value={loanForm.term} onChange={(e) => setLoanForm({ ...loanForm, term: e.target.value })} className="flex-1 min-w-0 min-h-[44px] border border-border-line rounded-lg px-3 text-sm bg-white">
                 {['1 month', '2 months', '3 months'].map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
@@ -684,26 +690,26 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
       {/* STEP 5: FINES & SALES — levies first, shop right below, one screen */}
       {draft.step === 4 && (
         <section className="space-y-2">
-          <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 space-y-2">
-            <h3 className="text-xs font-bold text-[#00261b] uppercase tracking-wider">{steps[4]} · {str('Fines', 'Engassi')}</h3>
+          <div className="bg-white rounded-xl border border-border-line p-4 space-y-2">
+            <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[4]} · {str('Fines', 'Engassi')}</h3>
             <MemberFaceGrid members={members} value={fineMember} onChange={setFineMember} layout="row" />
             <div className="flex flex-wrap gap-1.5">
               {STANDARD_FINE_REASONS.slice(0, 4).map((r) => (
-                <button key={r.en} type="button" onClick={() => setFineReason(r.en)} className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${fineReason === r.en ? 'bg-[#00261b] text-white' : 'bg-[#F6F7F6] border border-[#E5E7EB]'}`}>
+                <button key={r.en} type="button" onClick={() => setFineReason(r.en)} className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${fineReason === r.en ? 'bg-primary text-white' : 'bg-canvas-bg border border-border-line'}`}>
                   {language === 'LU' ? r.lu : r.en}
                 </button>
               ))}
             </div>
             <div className="flex gap-2">
-              <input value={fineAmount} onChange={(e) => setFineAmount(e.target.value)} inputMode="numeric" placeholder="UGX" className="flex-1 min-h-[44px] border border-[#E5E7EB] rounded-lg px-3 text-sm font-mono" />
-              <button type="button" onClick={() => setFinePaid(!finePaid)} className={`flex-1 min-h-[44px] rounded-lg text-xs font-bold border ${finePaid ? 'bg-[#DCFCE7] border-[#006d30] text-[#166534]' : 'bg-white border-[#E5E7EB] text-[#4B5563]'}`}>
+              <input value={fineAmount} onChange={(e) => setFineAmount(e.target.value)} inputMode="numeric" placeholder="UGX" className="flex-1 min-w-0 min-h-[44px] border border-border-line rounded-lg px-3 text-sm font-mono" />
+              <button type="button" onClick={() => setFinePaid(!finePaid)} className={`flex-1 min-h-[44px] rounded-lg text-xs font-bold border ${finePaid ? 'bg-[#DCFCE7] border-secondary text-[#166534]' : 'bg-white border-border-line text-text-muted'}`}>
                 {finePaid ? str('Paid now → welfare', 'Asasudde → obuyambi') : str('Pending', 'Kyakulinda')}
               </button>
             </div>
             {stepBtn(str('Add fine to list', 'Teekamu engassi'), stageFine, false)}
           </div>
           {stagedFines.map((f, i) => (
-            <div key={i} className="bg-white rounded-xl border border-[#E5E7EB] p-2.5 flex items-center justify-between gap-2 text-xs">
+            <div key={i} className="bg-white rounded-xl border border-border-line p-2.5 flex items-center justify-between gap-2 text-xs">
               <span className="font-semibold">{f.memberName} · {displayFineReason(f.reason, language)} · <span className="font-mono">UGX {f.amount.toLocaleString()}</span> · {f.paid ? str('paid', 'asasudde') : str('pending', 'ekyakulinda')}</span>
               <button type="button" onClick={() => setStagedFines(stagedFines.filter((_, j) => j !== i))} className="text-[#B91C1C] font-bold px-2">✕</button>
             </div>
@@ -718,33 +724,33 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
             stagedFines.length === 0 && !draft.finesRecorded
           )}
           {/* SALES — same screen, straight below fines */}
-          <div className="bg-white rounded-xl border border-[#E5E7EB] p-4">
-            <h3 className="text-xs font-bold text-[#00261b] uppercase tracking-wider">{steps[4]} · {str('Sales', 'Okutunda')}</h3>
-            <p className="text-[11px] text-[#4B5563] mt-0.5">{str('Group stock only · profit returns to the loan fund', 'Ebyamaguzi byekibiina byokka')}</p>
+          <div className="bg-white rounded-xl border border-border-line p-4">
+            <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[4]} · {str('Sales', 'Okutunda')}</h3>
+            <p className="text-[11px] text-text-muted mt-0.5">{str('Group stock only · profit returns to the loan fund', 'Ebyamaguzi byekibiina byokka')}</p>
           </div>
           {groupProducts.length === 0 && (
-            <p className="text-xs text-[#4B5563] bg-white border border-[#E5E7EB] rounded-xl p-4 text-center">
+            <p className="text-xs text-text-muted bg-white border border-border-line rounded-xl p-4 text-center">
               {str('No group stock. Add products in Shop first.', 'Tewali bintu. Yongera mu Shop.')}
             </p>
           )}
           {groupProducts.map((p) => {
             const q = saleQty[p.id] || 0;
             return (
-              <div key={p.id} className="bg-white rounded-xl border border-[#E5E7EB] p-2.5 flex items-center justify-between gap-2">
+              <div key={p.id} className="bg-white rounded-xl border border-border-line p-2.5 flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-xs font-bold truncate">{p.name}</p>
-                  <p className="text-[11px] font-mono text-[#4B5563]">{str('Stock:', 'Zisigadde:')} {p.stockQty} · UGX {p.salePrice.toLocaleString()}/{p.unit}</p>
+                  <p className="text-[11px] font-mono text-text-muted">{str('Stock:', 'Zisigadde:')} {p.stockQty} · UGX {p.salePrice.toLocaleString()}/{p.unit}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <button type="button" onClick={() => setSaleQty({ ...saleQty, [p.id]: Math.max(0, q - 1) })} className="w-9 h-9 rounded-lg bg-[#F6F7F6] border border-[#E5E7EB] font-bold">−</button>
+                  <button type="button" onClick={() => setSaleQty({ ...saleQty, [p.id]: Math.max(0, q - 1) })} className="w-9 h-9 rounded-lg bg-canvas-bg border border-border-line font-bold">−</button>
                   <span className="font-mono font-bold w-5 text-center">{q}</span>
-                  <button type="button" onClick={() => setSaleQty({ ...saleQty, [p.id]: Math.min(p.stockQty, q + 1) })} className="w-9 h-9 rounded-lg bg-[#00261b] text-white font-bold">+</button>
+                  <button type="button" onClick={() => setSaleQty({ ...saleQty, [p.id]: Math.min(p.stockQty, q + 1) })} className="w-9 h-9 rounded-lg bg-primary text-white font-bold">+</button>
                 </div>
               </div>
             );
           })}
           {groupProducts.length > 0 && (
-            <input value={saleBuyer} onChange={(e) => setSaleBuyer(e.target.value)} placeholder={str('Buyer / note (optional)', 'Aguzze')} className="w-full min-h-[44px] border border-[#E5E7EB] rounded-lg px-3 text-sm bg-white" />
+            <input value={saleBuyer} onChange={(e) => setSaleBuyer(e.target.value)} placeholder={str('Buyer / note (optional)', 'Aguzze')} className="w-full min-h-[44px] border border-border-line rounded-lg px-3 text-sm bg-white" />
           )}
           {draft.salesRecorded && <p className="text-xs font-bold text-[#166534]">✓ {str('Recorded', 'Kikoseddwa')}</p>}
           {stepBtn(
@@ -757,7 +763,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
             Object.values(saleQty).every((q) => !(q > 0)) && !draft.salesRecorded
           )}
           {!draft.salesRecorded && (
-            <button type="button" onClick={() => patch({ step: 5 })} className="w-full text-xs font-bold text-[#4B5563] underline">{str('No sales — go to Close', 'Tewali kutunda')}</button>
+            <button type="button" onClick={() => patch({ step: 5 })} className="w-full text-xs font-bold text-text-muted underline">{str('No sales — go to Close', 'Tewali kutunda')}</button>
           )}
         </section>
       )}
@@ -765,7 +771,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
       {/* STEP 6: CLOSE & SEAL */}
       {draft.step === 5 && (
         <section className="space-y-2">
-          <div className="bg-[#0b3d2e] text-white rounded-xl p-4">
+          <div className="bg-primary-container text-white rounded-xl p-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#bcedd7]">{steps[5]}</h3>
             <div className="flex items-baseline gap-2 mt-1">
               <span className="text-xs text-white/70">{str('Expected in box:', 'Ezisuubirwa:')}</span>
@@ -780,13 +786,16 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               </p>
             )}
           </div>
-          <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 space-y-2">
-            <label className="text-xs font-bold text-[#00261b] block">{str('Physical cash counted', 'Ssente ezibaliddwa')} (UGX)</label>
-            <input value={draft.counted} onChange={(e) => patch({ counted: e.target.value, gapFirstBy: undefined })} inputMode="numeric" placeholder="e.g. 1450000" className="w-full min-h-[52px] border-2 border-[#00261b] rounded-lg px-3 font-mono text-lg" />
-            <DenomCounter
-              language={language}
-              onTotal={(t) => patch({ counted: String(t), gapFirstBy: undefined })}
-            />
+          <div className="bg-white rounded-xl border border-border-line p-4 space-y-2">
+            <label className="text-xs font-bold text-primary block">{str('Physical cash counted', 'Ssente ezibaliddwa')} (UGX)</label>
+            <input value={draft.counted} onChange={(e) => patch({ counted: e.target.value, gapFirstBy: undefined })} inputMode="numeric" placeholder="e.g. 1450000" className="w-full min-h-[52px] border-2 border-primary rounded-lg px-3 font-mono text-lg" />
+            <details className="rounded-lg border border-border-line">
+              <summary className="min-h-[44px] flex items-center px-3 text-xs font-bold text-primary cursor-pointer">{str('Count notes and coins', 'Bala empapula n’ensimbi')}</summary>
+              <DenomCounter
+                language={language}
+                onTotal={(t) => patch({ counted: String(t), gapFirstBy: undefined })}
+              />
+            </details>
             {draft.counted !== '' && (
               <div className={`p-3 rounded-lg text-xs font-bold ${difference === 0 ? 'bg-[#DCFCE7] text-[#166534]' : 'bg-[#FEF3C7] text-[#92400E]'}`}>
                 {difference === 0
@@ -795,7 +804,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               </div>
             )}
             {draft.counted !== '' && difference !== 0 && (
-              <input value={discrepancyNote} onChange={(e) => setDiscrepancyNote(e.target.value)} placeholder={str('Explain the gap (required)', 'Nyonyola enjawulo')} className="w-full min-h-[44px] border border-[#E5E7EB] rounded-lg px-3 text-sm" />
+              <input value={discrepancyNote} onChange={(e) => setDiscrepancyNote(e.target.value)} placeholder={str('Explain the gap (required)', 'Nyonyola enjawulo')} className="w-full min-h-[44px] border border-border-line rounded-lg px-3 text-sm" />
             )}
             {draft.counted !== '' && difference !== 0 && gapNeedsSecondKey(Math.abs(difference)) && (
               <div className="p-3 rounded-lg text-xs font-bold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">
@@ -804,7 +813,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                   : str(`Big gap (≥ UGX ${GAP_TWO_KEY_THRESHOLD.toLocaleString()}): sealing needs 2 different officers. Your tap counts as key 1/2.`, `Enjawulo ennene: okusiba kwetaaga abakulu babiri. Okunyiga kwo kye kisumuluzo 1/2.`)}
               </div>
             )}
-            <textarea value={draft.minutes} onChange={(e) => patch({ minutes: e.target.value })} placeholder={str('Meeting minutes / resolutions (optional)', 'Ebiwandiiko by\'olukuŋŋaana')} rows={2} className="w-full border border-[#E5E7EB] rounded-lg px-3 py-2 text-sm" />
+            <textarea value={draft.minutes} onChange={(e) => patch({ minutes: e.target.value })} placeholder={str('Meeting minutes / resolutions (optional)', 'Ebiwandiiko by\'olukuŋŋaana')} rows={2} className="w-full border border-border-line rounded-lg px-3 py-2 text-sm" />
           </div>
           {/* Review before seal: every section is Done, Zero, or Needs attention.
               The seal stays locked until the secretary ticks the confirm box. */}
@@ -876,13 +885,13 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               s === 'done'
                 ? 'bg-[#DCFCE7] text-[#166534]'
                 : s === 'zero'
-                  ? 'bg-[#F6F7F6] text-[#4B5563] border border-[#E5E7EB]'
+                  ? 'bg-canvas-bg text-text-muted border border-border-line'
                   : 'bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]';
             const chipText = (s: S) =>
               s === 'done' ? '✓' : s === 'zero' ? '0' : '!';
             return (
-              <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 space-y-2">
-                <h4 className="text-xs font-bold text-[#00261b] uppercase tracking-wider">
+              <div className="bg-white rounded-xl border border-border-line p-4 space-y-2">
+                <h4 className="text-xs font-bold text-primary uppercase tracking-wider">
                   {str('Review before seal', 'Kebera nga tonnasiba')}
                 </h4>
                 {rows.map((r) => (
@@ -896,8 +905,8 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                       {chipText(r.status)}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-xs font-bold text-[#00261b]">{r.label}</span>
-                      <span className="block text-[11px] text-[#4B5563] truncate">{r.detail}</span>
+                      <span className="block text-xs font-bold text-primary">{r.label}</span>
+                      <span className="block text-[11px] text-text-muted truncate">{r.detail}</span>
                     </span>
                     {r.status === 'attention' && (
                       <span className="material-symbols-outlined text-[#92400E] text-[18px] shrink-0">arrow_forward</span>
@@ -916,10 +925,10 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                   type="button"
                   onClick={() => setReviewConfirmed(!reviewConfirmed)}
                   className={`w-full min-h-[48px] rounded-lg text-xs font-bold border-2 flex items-center justify-center gap-2 active:scale-[0.99] ${
-                    reviewConfirmed ? 'bg-[#DCFCE7] border-[#006d30] text-[#166534]' : 'bg-white border-[#CBD5E1] text-[#4B5563]'
+                    reviewConfirmed ? 'bg-[#DCFCE7] border-secondary text-[#166534]' : 'bg-white border-[#CBD5E1] text-text-muted'
                   }`}
                 >
-                  <span className={`w-5 h-5 rounded border-2 flex items-center justify-center ${reviewConfirmed ? 'bg-[#006d30] border-[#006d30] text-white' : 'border-[#CBD5E1] text-transparent'}`}>
+                  <span className={`w-5 h-5 rounded border-2 flex items-center justify-center ${reviewConfirmed ? 'bg-secondary border-secondary text-white' : 'border-[#CBD5E1] text-transparent'}`}>
                     <span className="material-symbols-outlined text-[16px]">check</span>
                   </span>
                   {str('I reviewed every section above', 'Nkeberedde emitendera gyonna waggulu')}
@@ -929,7 +938,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
           })()}
           {draft.completed
             ? (
-              <div className="bg-[#DCFCE7] border border-[#006d30] rounded-xl p-4 text-center space-y-2">
+              <div className="bg-[#DCFCE7] border border-secondary rounded-xl p-4 text-center space-y-2">
                 <p className="font-bold text-[#166534] text-sm">{str(`Meeting #${meetingNo} sealed!`, 'Olukuŋŋaana luggaddwa!')}</p>
                 <p className="text-[11px] text-[#166534] leading-relaxed">
                   {str(
@@ -964,7 +973,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate('audio_broadcast')}
-                    className="w-full min-h-[48px] rounded-lg font-bold text-sm bg-white border border-[#006d30] text-[#006d30] active:scale-[0.99]"
+                    className="w-full min-h-[48px] rounded-lg font-bold text-sm bg-white border border-secondary text-secondary active:scale-[0.99]"
                   >
                     {str('Send SMS reminders to debtors →', 'Weereza SMS eri abeebbanja →')}
                   </button>
@@ -984,11 +993,11 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
 
       {/* Footer nav */}
       {draft.step > 0 && !draft.completed && (
-        <button type="button" onClick={() => patch({ step: draft.step - 1 })} className="w-full text-xs font-bold text-[#4B5563] underline">
+        <button type="button" onClick={() => patch({ step: draft.step - 1 })} className="w-full text-xs font-bold text-text-muted underline">
           ← {str('Back', 'Ddayo')}
         </button>
       )}
-      <button type="button" onClick={() => onNavigate('member_passbook')} className="w-full text-xs font-bold text-[#4B5563] underline">
+      <button type="button" onClick={() => onNavigate('member_passbook')} className="w-full text-xs font-bold text-text-muted underline">
         {str('View passbooks', 'Laba ppaasibuku')}
       </button>
 

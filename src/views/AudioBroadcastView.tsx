@@ -133,9 +133,7 @@ export const AudioBroadcastView: React.FC<AudioBroadcastViewProps> = ({
             </p>
           </div>
         </div>
-        <span className="px-2 py-0.5 rounded bg-status-ok-bg text-status-ok-tx text-xs font-bold font-mono">
-          {str('SPEECH SYNTH', 'DDOBOOZI SYNT')}
-        </span>
+        
       </div>
 
       {/* Voice Readout Player Card */}

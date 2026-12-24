@@ -284,7 +284,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
           <p className="text-xs text-text-muted">
             {language === 'LU'
               ? `${accounts.length} abakozesa · ${secretaries} munaasiki · ${treasurers} mufunye nsimbi · ${members} bakiise`
-              : `${accounts.length} logins · ${secretaries} secretary · ${treasurers} treasurer · ${members} members`}
+              : `${accounts.length} logins · ${secretaries} secretary · ${treasurers} treasurer · ${members} member logins`}
           </p>
         </div>
       </div>
@@ -365,7 +365,9 @@ export const UsersView: React.FC<UsersViewProps> = ({
         })}
         {visible.length === 0 && (
           <p className="text-xs text-text-muted bg-surface-card border border-border-line rounded-xl p-4 text-center">
-            {language === 'LU' ? `Tewali mukozesa alagana na “${query}”.` : `No users match “${query}”.`}
+            {query
+              ? language === 'LU' ? `Tewali mukozesa alagana na “${query}”.` : `No users match “${query}”.`
+              : language === 'LU' ? 'Tewali bakozesa.' : 'No logins yet.'}
           </p>
         )}
       </div>

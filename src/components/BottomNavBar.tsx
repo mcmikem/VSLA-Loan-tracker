@@ -51,15 +51,15 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
         onTabChange(tab);
         onNavigateScreen(screen);
       }}
-      className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[52px] min-w-[56px] rounded-lg transition-colors active:scale-95 ${
+      className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[52px] min-w-[56px] rounded-2xl transition-colors active:scale-95 ${
         activeTab === tab
-          ? 'bg-primary-container text-white shadow-sm'
+          ? 'bg-primary text-lime shadow-sm'
           : 'text-text-muted hover:bg-surface-container-low'
       }`}
       type="button"
     >
       {activeTab === tab && (
-        <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-secondary" aria-hidden="true" />
+        <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-lime" aria-hidden="true" />
       )}
       <span
         className="material-symbols-outlined text-[24px]"
@@ -91,15 +91,15 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
       onClick={() => setShowMoreMenu(false)}
     >
       <div
-        className="w-full max-w-lg bg-surface-card rounded-t-2xl p-4 space-y-2.5 shadow-2xl border-t border-border-line mb-16 animate-in slide-in-from-bottom duration-150"
+        className="w-full max-w-lg max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-surface-card rounded-t-2xl p-4 space-y-2.5 shadow-2xl border-t border-border-line mb-16 animate-in slide-in-from-bottom duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-12 h-1 bg-border-strong rounded-full mx-auto mb-2" />
         <div className="flex items-center justify-between pb-2 border-b border-border-line">
           <span className="font-bold text-primary text-headline-sm">
             {language === 'LU'
-              ? 'Ebikwata ku Kibiina kya Bakwata'
-               : 'Bakwata VSLA Modules'}
+              ? 'Ebirala'
+               : 'More'}
           </span>
           <button
             onClick={() => setShowMoreMenu(false)}
@@ -109,12 +109,12 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 pt-1">
+        <div className="grid grid-cols-2 gap-2.5 pt-1 leading-snug">
           <button
             onClick={() => handleSelectMoreOption('member_home', 'members')}
-            className="col-span-2 p-3 text-left rounded-lg bg-[#FFF8E1] border-2 border-[#EAB308] hover:border-[#006d30] active:bg-surface-container transition-all flex items-start gap-2.5 shadow-sm"
+            className="col-span-2 p-3 text-left rounded-xl bg-lime-soft border-2 border-lime-soft hover:border-secondary active:bg-surface-container transition-all flex items-start gap-2.5 shadow-sm"
           >
-            <div className="w-9 h-9 rounded-lg bg-[#00261b] text-[#EAB308] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-primary text-lime flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-[20px]">account_circle</span>
             </div>
             <div>
@@ -126,6 +126,176 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               </span>
             </div>
           </button>
+          <p className="col-span-2 text-[11px] font-bold uppercase tracking-wider text-text-muted pt-1">{language === 'LU' ? 'Ensimbi' : 'Money'}</p>
+          <button
+            onClick={() => handleSelectMoreOption('welfare_fund', 'more')}
+            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
+          >
+            <div className="w-9 h-9 rounded-lg bg-status-ok-bg text-secondary flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]">health_and_safety</span>
+            </div>
+            <div>
+              <span className="font-bold text-sm block text-primary">
+                {t.home.welfareFund}
+              </span>
+              <span className="text-[11px] text-text-muted">
+                 {str('Emergency fund', 'Enkoba y’obuyambi')}
+              </span>
+            </div>
+          </button>
+          {canApprove && (
+          <button
+            onClick={() => handleSelectMoreOption('share_out', 'more')}
+            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
+          >
+            <div className="w-9 h-9 rounded-lg bg-[#FEF3C7] text-status-warn-tx flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+            </div>
+            <div>
+              <span className="font-bold text-sm block text-primary">
+                 {str('Share-out', 'Okugaba emigabo')}
+              </span>
+              <span className="text-[11px] text-text-muted">
+                 {str('Dividends & payouts', 'Amagoba n’ebikomo')}
+              </span>
+            </div>
+          </button>
+          )}
+          <button
+            onClick={() => handleSelectMoreOption('momo_push', 'meetings')}
+            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
+          >
+            <div className="w-9 h-9 rounded-lg bg-[#FEF9C3] text-[#854D0E] flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]">send_to_mobile</span>
+            </div>
+            <div>
+              <span className="font-bold text-sm block text-primary">
+                 {str('Send MoMo', 'Sindika MoMo')}
+              </span>
+               <span className="text-[11px] text-text-muted">{str('MTN & Airtel Money', 'MTN ne Airtel Money')}</span>
+            </div>
+          </button>
+          <button
+            onClick={() => handleSelectMoreOption('shop', 'shop')}
+            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
+          >
+            <div className="w-9 h-9 rounded-lg bg-[#FEF3C7] text-status-warn-tx flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]">storefront</span>
+            </div>
+            <div>
+              <span className="font-bold text-sm block text-primary">
+                {language === 'LU' ? 'Kaduuka'  : 'Group Shop'}
+              </span>
+              <span className="text-[11px] text-text-muted">
+                {language === 'LU' ? 'Ebintu n\'amagoba'  : 'Stock, sales & profit'}
+              </span>
+            </div>
+          </button>
+          <button
+            onClick={() => handleSelectMoreOption('reports', 'more')}
+            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
+          >
+            <div className="w-9 h-9 rounded-lg bg-surface-container text-secondary flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]">bar_chart</span>
+            </div>
+            <div>
+              <span className="font-bold text-sm block text-primary">
+                {language === 'LU' ? 'Lipoota z\'Ensimbi'  : 'Financial Reports'}
+              </span>
+              <span className="text-[11px] text-text-muted">
+                 {str('Arrears, exports & health', 'Amabanja, exports n’ebilamu')}
+              </span>
+            </div>
+          </button>
+          <p className="col-span-2 text-[11px] font-bold uppercase tracking-wider text-text-muted pt-1">{language === 'LU' ? 'Ekibiina' : 'Group'}</p>
+          {!isMember && (
+          <button
+            onClick={() => handleSelectMoreOption('constitution_fines', 'more')}
+            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
+          >
+            <div className="w-9 h-9 rounded-lg bg-surface-container text-primary flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]">gavel</span>
+            </div>
+            <div>
+              <span className="font-bold text-sm block text-primary">
+                 {str('Constitution & fines', 'Ssemateeka n engenassi')}
+              </span>
+              <span className="text-[11px] text-text-muted">
+                 {str('Rules & penalties', 'Amateeka n engenassi')}
+              </span>
+            </div>
+          </button>
+          )}
+          {canLock && (
+          <button
+            onClick={() => handleSelectMoreOption('meeting_close', 'meetings')}
+            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
+          >
+            <div className="w-9 h-9 rounded-lg bg-primary text-white flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]">lock_reset</span>
+            </div>
+            <div>
+              <span className="font-bold text-sm block text-primary">
+                {language === 'LU' ? 'Ggalawo Akasanduuko'  : 'Close Box'}
+              </span>
+              <span className="text-[11px] text-text-muted">
+                {language === 'LU' ? 'Bala ensimbi'  : 'Reconcile & Padlock'}
+              </span>
+            </div>
+          </button>
+          )}
+          <button
+            onClick={() => handleSelectMoreOption('audio_broadcast', 'meetings')}
+            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
+          >
+            <div className="w-9 h-9 rounded-lg bg-primary-container text-white flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]">volume_up</span>
+            </div>
+            <div>
+              <span className="font-bold text-sm block text-primary">
+                 {str('Audio broadcast', 'Amaloboozi')}
+              </span>
+              <span className="text-[11px] text-text-muted">
+                 {str('Voice summary', 'Amagambo mu ddoboozi')}
+              </span>
+            </div>
+          </button>
+          {!isMember && (
+          <button
+            onClick={() => handleSelectMoreOption('users', 'more')}
+            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
+          >
+            <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]">group</span>
+            </div>
+            <div>
+              <span className="font-bold text-sm block text-primary">
+                {language === 'LU' ? 'Abakozesa'  : 'Users & Roles'}
+              </span>
+              <span className="text-[11px] text-text-muted">
+                 {str('Logins & permissions', 'Okuyingira n’obuyinza')}
+              </span>
+            </div>
+          </button>
+          )}
+          {!isMember && (
+          <button
+            onClick={() => handleSelectMoreOption('group_settings', 'more')}
+            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
+          >
+            <div className="w-9 h-9 rounded-lg bg-slate-200 text-slate-800 flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]">settings</span>
+            </div>
+            <div>
+              <span className="font-bold text-sm block text-primary">
+                 {str('Group settings', 'Enteekateeka y’ekibiina')}
+              </span>
+              <span className="text-[11px] text-text-muted">
+                 {str('Name, shares, welfare', 'Erinya, emigabo n’enkoba')}
+              </span>
+            </div>
+          </button>
+          )}
           {canBackup && (
           <button
             onClick={() => handleSelectMoreOption('backup', 'more')}
@@ -149,145 +319,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
           </button>
           )}
-
-          <button
-            onClick={() => handleSelectMoreOption('welfare_fund', 'more')}
-            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
-          >
-            <div className="w-9 h-9 rounded-lg bg-status-ok-bg text-secondary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">health_and_safety</span>
-            </div>
-            <div>
-              <span className="font-bold text-sm block text-primary">
-                {t.home.welfareFund}
-              </span>
-              <span className="text-[11px] text-text-muted">
-                 {str('Emergency fund', 'Enkoba y’obuyambi')}
-              </span>
-            </div>
-          </button>
-
-          {!isMember && (
-          <button
-            onClick={() => handleSelectMoreOption('constitution_fines', 'more')}
-            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
-          >
-            <div className="w-9 h-9 rounded-lg bg-surface-container text-primary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">gavel</span>
-            </div>
-            <div>
-              <span className="font-bold text-sm block text-primary">
-                 {str('Constitution & fines', 'Ssemateeka n engenassi')}
-              </span>
-              <span className="text-[11px] text-text-muted">
-                 {str('Rules & penalties', 'Amateeka n engenassi')}
-              </span>
-            </div>
-          </button>
-          )}
-
-          {canApprove && (
-          <button
-            onClick={() => handleSelectMoreOption('share_out', 'more')}
-            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
-          >
-            <div className="w-9 h-9 rounded-lg bg-[#FEF3C7] text-status-warn-tx flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">account_balance_wallet</span>
-            </div>
-            <div>
-              <span className="font-bold text-sm block text-primary">
-                 {str('Share-out', 'Okugaba emigabo')}
-              </span>
-              <span className="text-[11px] text-text-muted">
-                 {str('Dividends & payouts', 'Amagoba n’ebikomo')}
-              </span>
-            </div>
-          </button>
-          )}
-
-          <button
-            onClick={() => handleSelectMoreOption('audio_broadcast', 'meetings')}
-            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
-          >
-            <div className="w-9 h-9 rounded-lg bg-primary-container text-white flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">volume_up</span>
-            </div>
-            <div>
-              <span className="font-bold text-sm block text-primary">
-                 {str('Audio broadcast', 'Amaloboozi')}
-              </span>
-              <span className="text-[11px] text-text-muted">
-                 {str('Voice summary', 'Amagambo mu ddoboozi')}
-              </span>
-            </div>
-          </button>
-
-          <button
-            onClick={() => handleSelectMoreOption('legal', 'more')}
-            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
-          >
-            <div className="w-9 h-9 rounded-lg bg-surface-container-high text-primary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">policy</span>
-            </div>
-            <div>
-              <span className="font-bold text-sm block text-primary">
-                {t.legal.title}
-              </span>
-              <span className="text-[11px] text-text-muted">
-                {language === 'LU' ? 'Amateeka n\'ebyama'  : 'Terms, privacy, bylaws'}
-              </span>
-            </div>
-          </button>
-
-          <button
-            onClick={() => handleSelectMoreOption('momo_push', 'meetings')}
-            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
-          >
-            <div className="w-9 h-9 rounded-lg bg-[#FEF9C3] text-[#854D0E] flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">send_to_mobile</span>
-            </div>
-            <div>
-              <span className="font-bold text-sm block text-primary">
-                 {str('Send MoMo', 'Sindika MoMo')}
-              </span>
-               <span className="text-[11px] text-text-muted">{str('MTN & Airtel Money', 'MTN ne Airtel Money')}</span>
-            </div>
-          </button>
-
-          <button
-            onClick={() => handleSelectMoreOption('reports', 'more')}
-            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
-          >
-            <div className="w-9 h-9 rounded-lg bg-surface-container text-secondary flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">bar_chart</span>
-            </div>
-            <div>
-              <span className="font-bold text-sm block text-primary">
-                {language === 'LU' ? 'Lipoota z\'Ensimbi'  : 'Financial Reports'}
-              </span>
-              <span className="text-[11px] text-text-muted">
-                 {str('Arrears, exports & health', 'Amabanja, exports n’ebilamu')}
-              </span>
-            </div>
-          </button>
-
-          <button
-            onClick={() => handleSelectMoreOption('shop', 'shop')}
-            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
-          >
-            <div className="w-9 h-9 rounded-lg bg-[#FEF3C7] text-status-warn-tx flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">storefront</span>
-            </div>
-            <div>
-              <span className="font-bold text-sm block text-primary">
-                {language === 'LU' ? 'Kaduuka'  : 'Group Shop'}
-              </span>
-              <span className="text-[11px] text-text-muted">
-                {language === 'LU' ? 'Ebintu n\'amagoba'  : 'Stock, sales & profit'}
-              </span>
-            </div>
-          </button>
-
+          <p className="col-span-2 text-[11px] font-bold uppercase tracking-wider text-text-muted pt-1">{language === 'LU' ? 'Obuyambi' : 'Help'}</p>
           <button
             onClick={() => handleSelectMoreOption('help', 'more')}
             className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
@@ -304,7 +336,6 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               </span>
             </div>
           </button>
-
           <button
             onClick={() => handleSelectMoreOption('about', 'more')}
             className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
@@ -321,63 +352,22 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               </span>
             </div>
           </button>
-
-          {canLock && (
           <button
-            onClick={() => handleSelectMoreOption('meeting_close', 'meetings')}
+            onClick={() => handleSelectMoreOption('legal', 'more')}
             className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
           >
-            <div className="w-9 h-9 rounded-lg bg-primary text-white flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">lock_reset</span>
+            <div className="w-9 h-9 rounded-lg bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[20px]">policy</span>
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                {language === 'LU' ? 'Ggalawo Akasanduuko'  : 'Close Box'}
+                {language === 'LU' ? 'Amateeka n’ebyama' : 'Terms & privacy'}
               </span>
               <span className="text-[11px] text-text-muted">
-                {language === 'LU' ? 'Bala ensimbi'  : 'Reconcile & Padlock'}
+                {language === 'LU' ? 'Amateeka n\'ebyama'  : 'Terms, privacy, bylaws'}
               </span>
             </div>
           </button>
-          )}
-
-          {!isMember && (
-          <button
-            onClick={() => handleSelectMoreOption('users', 'more')}
-            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
-          >
-            <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">group</span>
-            </div>
-            <div>
-              <span className="font-bold text-sm block text-primary">
-                {language === 'LU' ? 'Abakozesa'  : 'Users & Roles'}
-              </span>
-              <span className="text-[11px] text-text-muted">
-                 {str('Logins & permissions', 'Okuyingira n’obuyinza')}
-              </span>
-            </div>
-          </button>
-          )}
-
-          {!isMember && (
-          <button
-            onClick={() => handleSelectMoreOption('group_settings', 'more')}
-            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
-          >
-            <div className="w-9 h-9 rounded-lg bg-slate-200 text-slate-800 flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">settings</span>
-            </div>
-            <div>
-              <span className="font-bold text-sm block text-primary">
-                 {str('Group settings', 'Enteekateeka y’ekibiina')}
-              </span>
-              <span className="text-[11px] text-text-muted">
-                 {str('Name, shares, welfare', 'Erinya, emigabo n’enkoba')}
-              </span>
-            </div>
-          </button>
-          )}
         </div>
       </div>
     </div>
@@ -420,8 +410,8 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               onClick={handleMoreClick}
               aria-label={str('More', 'Ekikwata')}
               aria-expanded={showMoreMenu}
-              className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[52px] min-w-[56px] rounded-lg transition-colors active:scale-95 ${
-                showMoreMenu ? 'bg-primary-container text-white shadow-sm' : 'text-text-muted hover:bg-surface-container-low'
+              className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[52px] min-w-[56px] rounded-2xl transition-colors active:scale-95 ${
+                showMoreMenu ? 'bg-primary text-lime shadow-sm' : 'text-text-muted hover:bg-surface-container-low'
               }`}
             >
               <span className="material-symbols-outlined text-[24px]">menu</span>
@@ -459,15 +449,15 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               onTabChange('home');
               onNavigateScreen('home');
             }}
-            className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[44px] min-w-[44px] rounded-lg transition-colors active:scale-95 ${
+            className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[44px] min-w-[44px] rounded-2xl transition-colors active:scale-95 ${
               activeTab === 'home'
-                ? 'bg-primary-container text-white shadow-sm'
+                ? 'bg-primary text-lime shadow-sm'
                 : 'text-text-muted hover:bg-surface-container-low'
             }`}
             type="button"
           >
             {activeTab === 'home' && (
-              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-secondary" aria-hidden="true" />
+              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-lime" aria-hidden="true" />
             )}
             <span
               className="material-symbols-outlined text-[22px]"
@@ -486,15 +476,15 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               onTabChange('meetings');
               onNavigateScreen('meeting_wizard');
             }}
-            className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[44px] min-w-[44px] rounded-lg transition-colors active:scale-95 ${
+            className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[44px] min-w-[44px] rounded-2xl transition-colors active:scale-95 ${
               activeTab === 'meetings'
-                ? 'bg-primary-container text-white shadow-sm'
+                ? 'bg-primary text-lime shadow-sm'
                 : 'text-text-muted hover:bg-surface-container-low'
             }`}
             type="button"
           >
             {activeTab === 'meetings' && (
-              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-secondary" aria-hidden="true" />
+              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-lime" aria-hidden="true" />
             )}
             <span
               className="material-symbols-outlined text-[22px]"
@@ -513,15 +503,15 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               onTabChange('members');
               onNavigateScreen('member_passbook');
             }}
-            className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[44px] min-w-[44px] rounded-lg transition-colors active:scale-95 ${
+            className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[44px] min-w-[44px] rounded-2xl transition-colors active:scale-95 ${
               activeTab === 'members'
-                ? 'bg-primary-container text-white shadow-sm'
+                ? 'bg-primary text-lime shadow-sm'
                 : 'text-text-muted hover:bg-surface-container-low'
             }`}
             type="button"
           >
             {activeTab === 'members' && (
-              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-secondary" aria-hidden="true" />
+              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-lime" aria-hidden="true" />
             )}
             <span
               className="material-symbols-outlined text-[22px]"
@@ -540,15 +530,15 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               onTabChange('shop');
               onNavigateScreen('shop');
             }}
-            className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[44px] min-w-[44px] rounded-lg transition-colors active:scale-95 ${
+            className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[44px] min-w-[44px] rounded-2xl transition-colors active:scale-95 ${
               activeTab === 'shop'
-                ? 'bg-primary-container text-white shadow-sm'
+                ? 'bg-primary text-lime shadow-sm'
                 : 'text-text-muted hover:bg-surface-container-low'
             }`}
             type="button"
           >
             {activeTab === 'shop' && (
-              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-secondary" aria-hidden="true" />
+              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-lime" aria-hidden="true" />
             )}
             <span
               className="material-symbols-outlined text-[22px]"
@@ -567,15 +557,15 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               onTabChange('approvals');
               onNavigateScreen('approvals');
             }}
-            className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[44px] min-w-[44px] rounded-lg transition-colors active:scale-95 ${
+            className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[44px] min-w-[44px] rounded-2xl transition-colors active:scale-95 ${
               activeTab === 'approvals'
-                ? 'bg-primary-container text-white shadow-sm'
+                ? 'bg-primary text-lime shadow-sm'
                 : 'text-text-muted hover:bg-surface-container-low'
             }`}
             type="button"
           >
             {activeTab === 'approvals' && (
-              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-secondary" aria-hidden="true" />
+              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-lime" aria-hidden="true" />
             )}
             <span
               className="material-symbols-outlined text-[22px]"
@@ -596,16 +586,16 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
           {/* Tab 6: More / Menu drawer */}
           <button
             onClick={handleMoreClick}
-            className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[44px] min-w-[44px] rounded-lg transition-colors active:scale-95 ${
+            className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[44px] min-w-[44px] rounded-2xl transition-colors active:scale-95 ${
               activeTab === 'more'
-                ? 'bg-primary-container text-white shadow-sm'
+                ? 'bg-primary text-lime shadow-sm'
                 : 'text-text-muted hover:bg-surface-container-low'
             }`}
             type="button"
             title={t.nav.more}
           >
             {activeTab === 'more' && (
-              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-secondary" aria-hidden="true" />
+              <span className="absolute top-0.5 left-1/2 -translate-x-1/2 w-8 h-1 rounded-full bg-lime" aria-hidden="true" />
             )}
             <span className="material-symbols-outlined text-[22px]">menu</span>
             <span className="text-label-sm font-label-sm font-semibold tracking-tight mt-0.5">

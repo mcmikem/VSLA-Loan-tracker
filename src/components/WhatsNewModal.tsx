@@ -32,7 +32,7 @@ export const WhatsNewModal: React.FC<WhatsNewModalProps> = ({ onClose }) => {
         <button
           type="button"
           onClick={onClose}
-          className="w-full min-h-[48px] bg-[#00261b] text-white rounded-lg font-bold text-sm active:scale-[0.99]"
+          className="w-full min-h-[48px] bg-primary text-white rounded-lg font-bold text-sm active:scale-[0.99]"
         >
           Start using
         </button>

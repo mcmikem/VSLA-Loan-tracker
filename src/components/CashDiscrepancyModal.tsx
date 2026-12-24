@@ -58,7 +58,7 @@ export const CashDiscrepancyModal: React.FC<CashDiscrepancyModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-end justify-center">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#00261b]/80 backdrop-blur-[2px] transition-opacity"
+        className="fixed inset-0 bg-primary/80 backdrop-blur-[2px] transition-opacity"
         onClick={onClose}
       />
 
@@ -433,7 +433,7 @@ export const CashDiscrepancyModal: React.FC<CashDiscrepancyModalProps> = ({
         <div className="p-4 border-t border-border-line bg-surface-card space-y-2.5 rounded-b-[20px]">
           <button
             onClick={handleApply}
-            className="w-full min-h-[52px] px-4 py-3 bg-[#15803D] hover:bg-[#0B3D2E] active:scale-[0.98] text-white rounded-xl font-label-md font-bold flex items-center justify-center gap-2 shadow-md transition-all"
+            className="w-full min-h-[52px] px-4 py-3 bg-secondary hover:bg-primary-container active:scale-[0.98] text-white rounded-xl font-label-md font-bold flex items-center justify-center gap-2 shadow-md transition-all"
             type="button"
           >
             <span className="material-symbols-outlined text-lg">check</span>

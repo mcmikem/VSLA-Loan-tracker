@@ -153,7 +153,7 @@ export const ApprovalsKeyModal: React.FC<ApprovalsKeyModalProps> = ({
           </button>
           <button
             type="submit"
-            className="flex-[2] py-3 bg-[#15803D] text-white text-sm font-bold rounded-xl shadow"
+            className="flex-[2] py-3 bg-secondary text-white text-sm font-bold rounded-xl shadow"
           >
             Confirm — turn {keyLabel.split('—')[0].trim()}
           </button>

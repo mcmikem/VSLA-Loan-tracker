@@ -330,21 +330,11 @@ describe('landing: the funnel actually ends somewhere', () => {
   });
 
   it('holds the design together after the fixes', () => {
-    // one icon treatment across the trust strip
-    expect(landing.match(/class="trust-ico"/g)?.length).toBe(4);
-    // every marketplace row carries the row treatment, not just the first, and
-    // there are four of them so the list reads as a marketplace rather than
-    // three sample lines
-    expect(landing.match(/market-row flex/g)?.length).toBe(4);
-    expect(landing.match(/class="market-ico"/g)?.length).toBe(4);
     // no type under 12px anywhere
     expect(landing).not.toContain('font-size: 10px');
     expect(landing).not.toContain('font-size: 11px');
-    // the member tags sit under the account card, not floating over it
-    expect(landing).toContain('class="member-tags mt-5"');
-    expect(landing.match(/class="canva-tag pill px-3 py-1.5"/g)?.length).toBe(3);
     // the dark cards are labelled in the reader's language, not English only
-    for (const word of ['OKUTEREKA', 'OBUYAMBI', 'AMABANJA', 'CASH', 'MOMO', 'BBANKI', 'OMUWENDO GWONNA']) {
+    for (const word of ['OKUTEREKA', 'DEMO ACCOUNT', 'AKAWWUNTI YA DEMO']) {
       expect(landing, `${word} must be a real label`).toContain(word);
     }
   });
@@ -363,9 +353,8 @@ describe('landing: what the rendered page was actually doing', () => {
     // a `>` immediately before it would mean the attribute is element text
     expect(landing).not.toContain('> data-count=');
     const counts = [...landing.matchAll(/ data-count="(\d+)"/g)].map((m) => m[1]);
-    expect(counts.length).toBeGreaterThanOrEqual(5);
+    expect(counts.length).toBeGreaterThanOrEqual(1);
     // and the number is still there as text for anyone without the script
-    expect(landing).toContain('data-count="780000">780,000');
     // reduced motion must still land the number, not skip it
     expect(landing).toContain('if (reduceMotion) { writeMoney(el, shell, target); return; }');
     expect(landing).toContain('countTargets.forEach(el => countUp(el));');
@@ -403,17 +392,16 @@ describe('landing: what the rendered page was actually doing', () => {
 
   it('is member-first: a member sees themselves before the officers do', () => {
     const pos = (needle: string) => landing.indexOf(needle);
+    // what members get, how a meeting works, trust, then price
     expect(pos('id="members"')).toBeGreaterThan(-1);
-    expect(pos('AKAWWUNTI Y\u2019OMUWAMMEMBA')).toBeLessThan(pos('TRUST AND CONTROL'));
-    expect(pos('id="members"')).toBeLessThan(pos('TRUST AND CONTROL'));
-    expect(pos('id="loans"')).toBeLessThan(pos('id="meeting"'));
-    // the six things a member actually came for, in the reader's own words
+    expect(pos('id="members"')).toBeLessThan(pos('id="meeting"'));
+    expect(pos('id="meeting"')).toBeLessThan(pos('id="privacy"'));
+    expect(pos('id="privacy"')).toBeLessThan(pos('id="pricing"'));
+    expect(pos('KU BAMMEMBA')).toBeLessThan(pos('KU ABAKUNGU'));
     for (const line of [
       'Laba eby\u2019okutereka ne shares zo',
-      'Manya embeera y\u2019ebbanja lyo',
       'Saba ebbanja era ogoberere',
       'Fuuna okujjukizibwa kukusasula',
-      'Tunda eri bammemba',
       'Goberera ebirangiriro by\u2019ekibiina',
     ]) {
       expect(landing, `missing member line: ${line}`).toContain(line);
@@ -446,17 +434,6 @@ describe('landing: what the rendered page was actually doing', () => {
     expect(balanced.length).toBeGreaterThanOrEqual(7);
   });
 
-  it('the trust strip breathes outside its own inset', () => {
-    expect(landing).toContain('class="rv canva-banner w-full py-10"');
-    expect(landing).toContain('<ul class="shell grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4');
-  });
-
-  it('the comparison note is a full-width block below the cards', () => {
-    // it once lived inside the two-card grid, where any placement squeezed it
-    expect(landing).not.toContain('col-span-2 compare-note');
-    expect(landing).toContain('class="col-span-4 md:col-span-8 lg:col-span-12 compare-note mt-6 flex gap-2.5 items-start"');
-  });
-
   it('the count-up only rewrites digits, so a money figure never loses its currency', () => {
     // Counting up by assigning textContent dropped the "UGX ", and on the way
     // there a treasurer watched figures that do not add up scroll past: the
@@ -471,20 +448,6 @@ describe('landing: what the rendered page was actually doing', () => {
     expect(landing).toMatch(/data-count="1420000">UGX 1,420,000/);
   });
 
-  it('proves the product instead of claiming it, using something checkable', () => {
-    // No invented testimonials and no invented customer names: a sales page
-    // that quotes a person who does not exist is worse than one with no quote.
-    // The proof offered here is the free demo, which any visitor can open and
-    // check for themselves, with play money so no real group is at risk.
-    expect(landing).toContain('Kikakase n’ensimbi z’okuzannyisa');
-    expect(landing).toContain('Check it with play money');
-    expect(landing.match(/class="mono proof-num mb-4"/g)?.length).toBe(3);
-    expect(landing).toContain('href="/app?intent=demo"');
-    // and it says plainly that no real money is involved
-    expect(landing).toContain('The demo runs on play money');
-    expect(landing).not.toContain('testimonial');
-  });
-
   it('the Pro card earns its space, and is translated', () => {
     // it was one line of copy above 200px of nothing, and its status pill read
     // "Coming soon" in English even to a Luganda reader
@@ -496,21 +459,6 @@ describe('landing: what the rendered page was actually doing', () => {
     expect(landing).toContain('Audit and inspection reports as PDF and CSV');
     // a gap before the button, so the last planned item never touches it
     expect(landing).toContain('class="mt-6 mb-6 flex flex-col gap-3"');
-  });
-
-  it('no card is styled as if it were an accident', () => {
-    // the third trust card was dashed while its two siblings were solid, and
-    // the paper ledger card had ruled paper with no margin rule, so the pair
-    // read as one card having been styled by mistake
-    const trustRow = landing.slice(landing.indexOf('class="trust-item'));
-    expect(trustRow).not.toContain('1px dashed');
-    // the dashed treatment that IS deliberate: the comparison note
-    expect(landing).toContain('.compare-note{border:1px dashed');
-    expect(landing).toContain('compare-paper paper rounded-2xl p-6 pl-10');
-    expect(landing).toContain('.compare-paper::before');
-    // the channel in a marketplace row is a tag, not another heading
-    expect(landing).toContain('.market-tag{');
-    expect(landing.match(/class="market-tag"/g)?.length).toBe(4);
   });
 
   it('a card inside a 12-column grid declares how many columns it takes', () => {
@@ -527,7 +475,7 @@ describe('landing: what the rendered page was actually doing', () => {
     }
     // the marketplace list, the member grid and the two pricing cards all do
     // declare a span, and that is the shape the rest of the page follows
-    expect(landing.match(/col-span-4/g)?.length ?? 0).toBeGreaterThan(20);
+    expect(landing.match(/col-span-4/g)?.length ?? 0).toBeGreaterThan(8);
   });
 
   it('a collapsed FAQ answer cannot show a sliver of its own text', () => {
@@ -540,15 +488,6 @@ describe('landing: what the rendered page was actually doing', () => {
     expect(landing).toContain('.faq-a-in{overflow:hidden;min-height:0}');
     // and the no-JavaScript path must still lay every answer open
     expect(landing).toContain('.faq-a{grid-template-rows:1fr}');
-  });
-
-  it('the hero shows a working account, not a picture of one', () => {
-    // a loan line in the activity list and the four figures underneath, so the
-    // card above the fold is doing the thing the page is selling
-    expect(landing).toContain('Ebbanja lakkiriziddwa');
-    expect(landing).toContain('class="passbook-sum mt-4 grid grid-cols-4 gap-2 pt-4"');
-    expect(landing).toContain('.passbook-sum{border-top:1px dashed #E5E7EB}');
-    expect(landing.match(/class="canva-text block lu"[^>]*>OKUTEREKA</g)?.length).toBe(1);
   });
 
   it('every pill and label that carries a language exists in both languages', () => {

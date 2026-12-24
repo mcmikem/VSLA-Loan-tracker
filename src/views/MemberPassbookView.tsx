@@ -201,10 +201,10 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
   return (
     <div className="w-full max-w-lg mx-auto flex flex-col flex-1 pb-12">
       {/* OFFLINE FIELD READINESS BANNER */}
-      <div className="w-full bg-primary text-white text-xs py-1.5 px-4">
+      <div className="w-full text-text-muted text-xs pt-3 px-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5 font-medium">
-            <span className="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-leaf" />
             <span>
               {language === 'LU'
                  ? 'KIKOLA AWATALI YINTANEETI · Ebizibu biri mu ssimu'
@@ -235,7 +235,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
             <button
               type="button"
               onClick={onAddMember}
-              className="px-2.5 py-1.5 bg-[#006d30] text-white rounded-lg text-[11px] font-bold flex items-center gap-1 active:scale-95"
+              className="px-2.5 py-1.5 bg-secondary text-white rounded-lg text-[11px] font-bold flex items-center gap-1 active:scale-95"
             >
               <span className="material-symbols-outlined text-[14px]">person_add</span>
                 {str('Register', 'Wandiika')}
@@ -294,26 +294,6 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
           <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-surface-container-high text-primary">
             {str('Cycle', 'Enziringana')} {cycle} · {str('Week', 'Wiiki')} {meetingNo}
           </span>
-        </div>
-
-        {/* Member record export */}
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => handleExportMember('json')}
-            className="flex-1 min-h-[40px] px-3 bg-surface-card border border-border-line rounded-lg text-xs font-bold text-primary flex items-center justify-center gap-1.5 active:scale-[0.99]"
-          >
-            <span className="material-symbols-outlined text-[16px]">download</span>
-             {str('Record (.json)', 'Kikope (.json)')}
-          </button>
-          <button
-            type="button"
-            onClick={() => handleExportMember('csv')}
-            className="flex-1 min-h-[40px] px-3 bg-surface-card border border-border-line rounded-lg text-xs font-bold text-primary flex items-center justify-center gap-1.5 active:scale-[0.99]"
-          >
-            <span className="material-symbols-outlined text-[16px]">table_view</span>
-             {str('Sheet (.csv)', 'Olupapula (.csv)')}
-          </button>
         </div>
 
         {/* MEMBER IDENTITY HERO CARD */}
@@ -482,17 +462,17 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
             </div>
 
             {/* Metric 3: Active Loan Balance */}
-            <div className="bg-status-bad-bg/60 text-on-surface p-3 rounded-lg border border-status-bad-tx/30">
-              <div className="flex items-center justify-between text-status-bad-tx mb-0.5">
+            <div className={`p-3 rounded-lg border ${member.loanBalance > 0 ? 'bg-status-bad-bg border-status-bad-tx/30 text-status-bad-tx' : 'bg-surface-card border-border-line text-primary'}`}>
+              <div className="flex items-center justify-between mb-0.5">
                 <span className="text-xs font-semibold">{t.passbook.loanBalance}</span>
-                <span className="material-symbols-outlined text-status-bad-tx text-[16px]">
+                <span className="material-symbols-outlined text-[16px]">
                   pending_actions
                 </span>
               </div>
-              <div className="font-mono text-currency-lg text-status-bad-tx font-bold tracking-tight">
+              <div className="font-mono text-currency-lg font-bold tracking-tight">
                 UGX {member.loanBalance.toLocaleString('en-US')}
               </div>
-              <p className="text-[11px] text-status-bad-tx font-semibold mt-0.5">
+              <p className="text-[11px] font-semibold mt-0.5">
                  {member.loanBalance > 0
                    ? str('Active loan obligation', 'Banja ly’ekyewolo erisigadde')
                    : str('No active debt', 'Tewali bbanja erisigadde')}
@@ -592,14 +572,6 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
             })}
           </div>
 
-          <div className="mt-2.5 pt-2 border-t border-border-line flex items-center justify-between text-[11px] text-text-muted">
-            <span>
-              {language === 'LU'
-                 ? 'Sitamu y’omuwandiisi ekakasiddwa bulungi'
-                 : 'Permanent physical stamp ink verified by Secretary'}
-            </span>
-            <span className="font-mono font-bold text-primary">#STAMP-SEC-01</span>
-          </div>
         </section>
 
         {/* ACTIVE LOAN & REPAYMENT SECTION */}
@@ -745,6 +717,26 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
             </div>
           )}
         </section>
+        {/* Member record export */}
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => handleExportMember('json')}
+            className="flex-1 min-h-[40px] px-3 bg-surface-card border border-border-line rounded-lg text-xs font-bold text-primary flex items-center justify-center gap-1.5 active:scale-[0.99]"
+          >
+            <span className="material-symbols-outlined text-[16px]">download</span>
+             {str('Record (.json)', 'Kikope (.json)')}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleExportMember('csv')}
+            className="flex-1 min-h-[40px] px-3 bg-surface-card border border-border-line rounded-lg text-xs font-bold text-primary flex items-center justify-center gap-1.5 active:scale-[0.99]"
+          >
+            <span className="material-symbols-outlined text-[16px]">table_view</span>
+             {str('Sheet (.csv)', 'Olupapula (.csv)')}
+          </button>
+        </div>
+
       </main>
 
       {/* REPAYMENT MODAL */}

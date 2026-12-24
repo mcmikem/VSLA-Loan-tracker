@@ -31,7 +31,7 @@ export const BootSplash: React.FC<BootSplashProps> = ({
   if (!visible) return null;
   return (
     <div
-      className={`fixed inset-0 z-[90] bg-[#00261b] flex flex-col items-center justify-center gap-4 transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[90] bg-primary flex flex-col items-center justify-center gap-4 transition-opacity duration-300 ${
         leaving ? 'opacity-0' : 'opacity-100'
       }`}
     >
@@ -46,7 +46,7 @@ export const BootSplash: React.FC<BootSplashProps> = ({
         {[0, 1, 2].map((i) => (
           <span
             key={i}
-            className="w-1.5 h-1.5 rounded-full bg-[#EAB308] animate-pulse"
+            className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse"
             style={{ animationDelay: `${i * 180}ms` }}
           />
         ))}

@@ -13,7 +13,7 @@ import { LoginView } from '../views/LoginView';
 interface WelcomeViewProps {
   language?: Language;
   onEnterPractice: () => void;
-  onLogin: (account: UserAccount) => void;
+  onLogin: (account: UserAccount, groupId?: string) => void;
   // Group onboarding passthrough (register / join / directory).
   availableGroups: GroupSummary[];
   currentGroupId: string;
@@ -179,7 +179,7 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({
           groupName={signGroup.groupName}
           boxIdentifier={signGroup.boxIdentifier}
           groupId={signGroup.groupId}
-          onLogin={onLogin}
+          onLogin={(account) => onLogin(account, signGroup.groupId)}
           language={language}
         />
       </div>
@@ -204,7 +204,7 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({
 
         <div className="space-y-3">
           {localGroup && (
-            <section className="rounded-xl bg-[#DCFCE7] border-2 border-[#006d30] p-4 space-y-2.5">
+            <section className="rounded-xl bg-[#DCFCE7] border-2 border-secondary p-4 space-y-2.5">
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#166534]">
                 {lu ? 'Ekibiina kyo kiri ku ssimu eno' : 'Your group is on this phone'}
               </p>
@@ -229,14 +229,14 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({
                 type="button"
                 onClick={doResume}
                 disabled={resumeBusy}
-                className="w-full min-h-[52px] bg-[#006d30] text-white rounded-lg font-bold text-sm disabled:opacity-60 active:scale-[0.99]"
+                className="w-full min-h-[52px] bg-secondary text-white rounded-lg font-bold text-sm disabled:opacity-60 active:scale-[0.99]"
               >
                 {resumeBusy ? '…' : (lu ? 'Weeyongereyo okuteekateeka' : 'Continue setting up')}
               </button>
               {resumeError && <p className="text-[11px] font-bold text-status-bad-tx">{resumeError}</p>}
             </section>
           )}
-          <button type="button" onClick={() => openModal('join')} className={`${bigBtn} bg-[#006d30] text-white`}>
+          <button type="button" onClick={() => openModal('join')} className={`${bigBtn} bg-secondary text-white`}>
             <span className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold text-lg shrink-0">1</span>
             <span>
               <span className="block">{lu ? 'Yegatte ku kibiina' : 'Join my group'}</span>

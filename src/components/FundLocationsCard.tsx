@@ -100,7 +100,7 @@ export const FundLocationsCard: React.FC<FundLocationsCardProps> = ({
                       type="button"
                       onClick={() => (l === 'cash' ? setFrom(opt) : setTo(opt))}
                       className={`flex-1 py-1.5 rounded text-[10px] font-bold capitalize ${
-                        (l === 'cash' ? from : to) === opt ? 'bg-[#EAB308] text-[#00261b]' : 'bg-white/10 text-white/70'
+                        (l === 'cash' ? from : to) === opt ? 'bg-lime text-forest' : 'bg-white/10 text-white/70'
                       }`}
                     >
                        {locationLabel(opt)}
@@ -115,7 +115,7 @@ export const FundLocationsCard: React.FC<FundLocationsCardProps> = ({
             <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={str('Note (e.g. fees trip)', 'Ensonga (eg. ssente za travel)')} className="flex-[2] min-h-[44px] rounded-lg px-3 text-sm text-black" />
           </div>
           {error && <p className="text-[11px] font-bold text-amber-200">{error}</p>}
-          <button type="button" onClick={submit} className="w-full min-h-[44px] bg-[#EAB308] text-[#00261b] rounded-lg font-bold text-xs active:scale-[0.99]">
+          <button type="button" onClick={submit} className="w-full min-h-[44px] bg-lime text-forest rounded-lg font-bold text-xs active:scale-[0.99]">
              {str('Record the move (audited)', 'Wandiika mu kkubo (kikakasseetwa)')}
           </button>
         </div>

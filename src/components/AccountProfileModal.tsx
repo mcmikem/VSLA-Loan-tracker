@@ -141,7 +141,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
             <span className="material-symbols-outlined text-primary text-2xl">account_circle</span>
             <div>
                <h2 className="font-bold text-primary text-base">{str('Actual User Account', 'Akawunti y\'Omukulu')}</h2>
-               <p className="text-[11px] text-text-muted">{str('Bakwata VSLA Authentication & Identity', 'Bakwata VSLA — Kuyimiriza n\'Okutandika')}</p>
+               <p className="text-[11px] text-text-muted">{str('VSLA UG Authentication & Identity', 'VSLA UG — Kuyimiriza n\'Okutandika')}</p>
             </div>
           </div>
            <button

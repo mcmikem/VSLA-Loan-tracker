@@ -90,7 +90,8 @@ import {
 } from './utils/dualApproval';
 import { mergePhotosIntoRestored, stripPhotosForSnapshot } from './utils/photo';
 import { isDefaultPin, migratePlaintextPins } from './utils/pin';
-import { journalCommit, recoverUnfinishedCommit } from './utils/journal';
+import { clearJournal, journalCommit, recoverUnfinishedCommit } from './utils/journal';
+import { hasUnsynced, markSynced, markUnsynced } from './utils/unsynced';
 import { hasPermission, permissionRefusal } from './utils/permissions';
 import { PublicDisplayModal } from './components/PublicDisplayModal';
 import { WelcomeView } from './components/WelcomeView';
@@ -208,7 +209,11 @@ export function App() {
     // A commit that was journalled but never finished is newer than what we
     // were handed: the phone died between the two writes. Take the journal's.
     const { state: recovered } = recoverUnfinishedCommit(currentGroupId, incoming);
-    let next = recovered;
+    return upgradePins(recovered);
+  }, [currentGroupId]);
+
+  const upgradePins = useCallback((incoming: VSLAState): VSLAState => {
+    let next = incoming;
 
     const accounts = next?.availableAccounts;
     if (Array.isArray(accounts) && accounts.length) {
@@ -224,7 +229,7 @@ export function App() {
       }
     }
     return next;
-  }, [currentGroupId]);
+  }, []);
   const [availableGroups, setAvailableGroups] = useState<GroupSummary[]>([]);
   // Groups signed in on THIS phone (id → name + session token). The switcher
   // and directory only ever offer these — strangers' groups are unreachable.
@@ -283,9 +288,9 @@ export function App() {
   // Centralized VSLA State
   const [vslaState, setVslaState] = useState<VSLAState>(() => {
     try {
-      const cached = localStorage.getItem('bakwata_vsla_state');
+      const cached = localStorage.getItem(isPracticeGroup(currentGroupId) ? 'vsla_practice_state_v1' : 'bakwata_vsla_state');
       if (cached) {
-        return JSON.parse(cached);
+        return recoverUnfinishedCommit(currentGroupId, JSON.parse(cached) as VSLAState).state;
       }
     } catch (e) {
       console.warn('LocalStorage read error:', e);
@@ -336,6 +341,21 @@ export function App() {
     }
     try {
       setIsSyncing(true);
+      // Changes made offline go up first; fetching now would overwrite them.
+      if (hasUnsynced(gid)) {
+        const local = localStorage.getItem('bakwata_vsla_state');
+        if (local && JSON.parse(local).groupId === gid) {
+          const sent = await apiFetch(`/api/state?groupId=${gid}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-group-id': gid },
+            body: JSON.stringify({ state: JSON.parse(local), groupId: gid }),
+          });
+          if (sent.ok || sent.status === 403) markSynced(gid);
+          setIsServerConnected(sent.ok);
+          return;
+        }
+        markSynced(gid);
+      }
       const res = await apiFetch(`/api/state?groupId=${gid}`, {
         headers: { 'x-group-id': gid },
       });
@@ -368,11 +388,13 @@ export function App() {
     // Write-ahead: the journal is written BEFORE the state key, so a phone
     // that dies here leaves a recoverable trace rather than a silently lost
     // meeting. journalCommit never throws, so a full phone still saves.
-    const nextState = journalCommit(currentGroupId, adoptState(rawState));
+    const nextState = journalCommit(currentGroupId, upgradePins(rawState));
     nextState.groupId = currentGroupId;
     setVslaState(nextState);
     try {
       localStorage.setItem(isPracticeGroup(currentGroupId) ? 'vsla_practice_state_v1' : 'bakwata_vsla_state', JSON.stringify(nextState));
+      // saved: the log has done its job and must not override later records
+      clearJournal(currentGroupId);
     } catch (e) {
       console.warn('LocalStorage write error:', e);
     }
@@ -383,6 +405,7 @@ export function App() {
       return;
     }
 
+    markUnsynced(currentGroupId);
     try {
       setIsSyncing(true);
       const res = await apiFetch(`/api/state?groupId=${currentGroupId}`, {
@@ -394,9 +417,12 @@ export function App() {
         body: JSON.stringify({ state: nextState, groupId: currentGroupId }),
       });
       if (res.ok) {
+        markSynced(currentGroupId);
         setIsServerConnected(true);
         fetchGroupsList();
       } else if (res.status === 403) {
+        // the server will never accept this rank's write: do not hold back updates
+        markSynced(currentGroupId);
         // Forbidden (e.g. member rank) still proves the server is reachable.
         setIsServerConnected(true);
       } else {
@@ -781,31 +807,61 @@ export function App() {
     }
   };
 
-  const handleLogin = async (account: UserAccount) => {
+  const handleLogin = async (account: UserAccount, signedGroupId?: string) => {
+    // Signing in to a different group than the one on screen (for example from
+    // practice): never write what is on screen into that group.
+    const gid = signedGroupId || currentGroupId;
+    const switching = gid !== currentGroupId;
+    if (switching) {
+      // Load that group's records BEFORE switching, so practice figures can
+      // never sit under a real group's name.
+      let loaded: VSLAState | null = null;
+      try {
+        const res = await apiFetch(`/api/state?groupId=${gid}`, { headers: { 'x-group-id': gid } });
+        const data = res.ok ? await res.json() : null;
+        if (data?.state && Array.isArray(data.state.members)) {
+          loaded = { ...data.state, groupId: gid, currentUser: account };
+        }
+      } catch {
+        /* reported below */
+      }
+      if (!loaded) {
+        setSessionToken(null);
+        alert(language === 'LU' ? 'Ebiwandiiko by’ekibiina tebisobodde kuggulwawo. Gezaako nate.' : 'Could not load your group’s records. Check your connection and sign in again.');
+        return;
+      }
+      setVslaState(loaded);
+      setCurrentGroupId(gid);
+      try {
+        localStorage.setItem('bakwata_vsla_state', JSON.stringify(loaded));
+        localStorage.setItem('bakwata_active_group_id', gid);
+      } catch {}
+    }
+    setFrontDoor(false);
     setSessionTokenState(getSessionToken());
     setLoginPreselectId(undefined);
      setShowGroupHome(false);
      setCurrentScreen(account.role === 'member' ? 'member_home' : 'home');
      setActiveTab(account.role === 'member' ? 'members' : 'home');
-     rememberSession(currentGroupId, vslaState.groupName || currentGroupId);
+     rememberSession(gid, switching ? gid : vslaState.groupName || gid);
     if (account.memberId) {
       setSelectedMemberId(account.memberId);
     }
-    await persistState({ ...vslaState, currentUser: account });
+    if (!switching) await persistState({ ...vslaState, currentUser: account });
     // Pull the shared ledger now that we hold a session (cross-device sync),
     // keeping THIS login as the current user — never the server's stale one.
     try {
-      const res = await apiFetch(`/api/state?groupId=${currentGroupId}`, {
-        headers: { 'x-group-id': currentGroupId },
+      const res = await apiFetch(`/api/state?groupId=${gid}`, {
+        headers: { 'x-group-id': gid },
       });
       if (res.ok) {
         const data = await res.json();
         if (data.state && Array.isArray(data.state.members)) {
-          const merged: VSLAState = { ...data.state, groupId: currentGroupId, currentUser: account };
+          const merged: VSLAState = { ...data.state, groupId: gid, currentUser: account };
           setVslaState(merged);
           try {
             localStorage.setItem('bakwata_vsla_state', JSON.stringify(merged));
-            localStorage.setItem('bakwata_active_group_id', currentGroupId);
+            localStorage.setItem('bakwata_active_group_id', gid);
           } catch {}
           setIsServerConnected(true);
         }
@@ -950,7 +1006,7 @@ export function App() {
   };
 
   useEffect(() => {
-    document.title = 'Bakwata VSLA — Group App';
+    document.title = 'VSLA UG — Group App';
     // Heal a poisoned group pointer: the session token knows which group you
     // belong to — trust it over a stale local pointer (e.g. after tapping a
     // group you could never enter). Runs before any fetch.
@@ -986,6 +1042,9 @@ export function App() {
     setSelectedMemberId('p-m1');
     try {
       localStorage.setItem('vsla_practice_state_v1', JSON.stringify(p));
+      // a fresh practice group starts with a fresh meeting
+      localStorage.removeItem(`vsla_meeting_draft_v1:${PRACTICE_GROUP_ID}`);
+      clearJournal(PRACTICE_GROUP_ID);
       localStorage.setItem('bakwata_active_group_id', PRACTICE_GROUP_ID);
     } catch {}
     setCurrentScreen('home');
@@ -999,6 +1058,9 @@ export function App() {
     readEntryIntent(typeof window === 'undefined' ? '' : window.location.search)
   );
   const entryApplied = useRef(false);
+  // "Log in" and "Register" must reach the sign-in screen, even though a
+  // visitor with no group yet is sitting in the practice group underneath.
+  const [frontDoor, setFrontDoor] = useState(() => entryIntent === 'login' || entryIntent === 'register');
   useEffect(() => {
     if (!entryIntent || entryApplied.current) return;
     entryApplied.current = true;
@@ -1011,6 +1073,11 @@ export function App() {
 
   const handleExitPractice = () => {
     const restored = popStashedGroup();
+    if (!restored && !sessionToken) {
+      // nothing to go back to: offer sign in / register instead
+      setFrontDoor(true);
+      return;
+    }
     if (restored) {
       setVslaState(restored.state);
       setCurrentGroupId(restored.groupId);
@@ -1102,7 +1169,7 @@ export function App() {
     }
     else if (screen === 'meeting_close' || screen === 'meeting_wizard' || screen === 'audio_broadcast') setActiveTab('meetings');
     else if (screen === 'member_passbook' || screen === 'member_home') {
-      setActiveTab('members');
+      setActiveTab(screen === 'member_home' && currentUser.role !== 'member' ? 'more' : 'members');
       // Members opening the passbook land on their OWN book, not the roster.
       if (screen === 'member_passbook' && currentUser.role === 'member') {
         const self =
@@ -2856,11 +2923,14 @@ export function App() {
 
   // Entry gate: strangers get real paths (join / register / sign in) plus a
   // clearly-labeled demo door. Seed accounts never greet real users.
-  if (authEnforced && !sessionToken && !isPractice) {
+  if (!sessionToken && ((frontDoor && isPractice) || (authEnforced && !isPractice))) {
     return (
       <WelcomeView
         language={language}
-        onEnterPractice={handleEnterPractice}
+        onEnterPractice={() => {
+          setFrontDoor(false);
+          handleEnterPractice();
+        }}
         onLogin={handleLogin}
         availableGroups={visibleGroups}
         currentGroupId={currentGroupId}
@@ -2899,7 +2969,7 @@ export function App() {
   return (
     <div className={`min-h-screen bg-canvas-bg text-on-surface flex flex-col font-sans selection:bg-secondary/20 ${elderMode ? 'elder-mode' : ''} ${sunlightMode ? 'sunlight-mode' : ''}`}>
       {isPractice && (
-        <div className="bg-[#EAB308] text-[#00261b] text-xs font-bold px-3 py-2 flex items-center justify-between gap-2 no-print sticky top-0 z-50">
+        <div className="bg-[#EAB308] text-primary text-xs font-bold px-3 py-2 flex items-center justify-between gap-2 no-print sticky top-0 z-50">
           <span className="flex items-center gap-1.5">
             <span className="material-symbols-outlined text-[18px]">sports_esports</span>
             {language === 'LU' ? 'PRACTICE — Ssente za kuzannya, si za ddala' : 'PRACTICE MODE — play money, nothing real'}
@@ -2907,7 +2977,7 @@ export function App() {
           <button
             type="button"
             onClick={handleExitPractice}
-            className="px-3 py-1.5 bg-[#00261b] text-white rounded-lg text-xs font-bold active:scale-95"
+            className="px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-bold active:scale-95"
           >
             {language === 'LU' ? 'Fuluma → ekibiina kyaffe' : 'Exit → my real group'}
           </button>
@@ -3311,6 +3381,8 @@ export function App() {
           <MoMoPushView
             onNavigate={handleNavigateScreen}
             onSuccessTransaction={handleMoMoSuccess}
+            groupName={vslaState.groupName}
+            isPractice={isPracticeGroup(currentGroupId)}
             language={language}
           />
         )}
@@ -3359,6 +3431,7 @@ export function App() {
              welfareBalance={vslaState.welfareFundBalance}
              grants={vslaState.welfareGrants}
              categoryCaps={vslaState.groupProfile?.welfareCategoryCaps}
+            perMeeting={vslaState.groupProfile?.welfareMonthly || 5000}
             members={vslaState.members}
              onDisburseGrant={handleDisburseWelfareGrant}
              canDisburseWelfare={hasPermission(currentUser, 'canDisburseWelfare')}
@@ -3398,6 +3471,10 @@ export function App() {
             onCollectFine={handleCollectFine}
             onWaiveFine={handleWaiveFine}
             onLevyFine={handleLevyFine}
+            sharePrice={vslaState.groupProfile?.sharePrice}
+            maxShares={vslaState.groupProfile?.maxSharesPerMeeting || 5}
+            welfareAmount={vslaState.groupProfile?.welfareMonthly || 5000}
+            multiplier={vslaState.groupProfile?.borrowMultiplier || 3}
              onNavigate={handleNavigateScreen}
              language={language}
              meetingNumber={vslaState.recentMeetingsCount + 1}

@@ -100,7 +100,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                 {t.meetingClose.meetingLabel(meetingNumber)}
               </h1>
               <p className="font-label-sm text-label-sm text-text-muted text-xs">
-                {str('Step 8 of 8 — Physical Reconciliation & Padlocking', 'Omutendera 8 ku 8 — bala ensimbi era ggalawo akasanduuko')}
+                {str('Count and lock the box. For the weekly meeting, use Meetings.', 'Bala ssente era ggalawo akasanduuko. Olukuŋŋaana luli mu Meetings.')}
               </p>
             </div>
             <div className="flex items-center gap-1.5 px-2.5 py-1 bg-status-ok-bg text-status-ok-tx rounded-full border border-[#bbf7d0]">
@@ -108,31 +108,6 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
               <span className="font-label-sm text-label-sm font-semibold tracking-tight text-xs">
                 {str('Live Audit', 'Okukebera Kitali')}
               </span>
-            </div>
-          </div>
-
-          {/* Step Horizontal Tracker */}
-          <div className="flex items-center justify-between gap-1 pt-1.5 overflow-x-auto no-scrollbar">
-            {[1, 2, 3, 4, 5, 6, 7].map((step) => (
-              <div key={step} className="flex items-center gap-1 shrink-0">
-                <div
-                  className="w-6 h-6 rounded-full bg-status-ok-bg text-status-ok-tx flex items-center justify-center border border-secondary text-xs"
-                  title={str(`Step ${step} completed`, `Omutendera ${step} gumakasedde`)}
-                >
-                  <span className="material-symbols-outlined text-[14px]">check</span>
-                </div>
-                <div className="w-2 h-0.5 bg-secondary" />
-              </div>
-            ))}
-
-            {/* Active Step 8 */}
-            <div className="flex items-center shrink-0">
-              <div
-                className="w-7 h-7 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-[13px] ring-2 ring-primary ring-offset-1"
-                title={str('Final Reconciliation', 'Okukebera Kiggalo')}
-              >
-                8
-              </div>
             </div>
           </div>
 
@@ -185,7 +160,9 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
           </div>
 
           {/* Discrepancy Alert */}
-          {difference === 0 ? (
+          {countedTotal === 0 && expectedTotal > 0 ? (
+            <p className="text-sm font-semibold text-text-muted">{language === 'LU' ? 'Bala ssente eziri mu kasanduuko.' : 'Count the cash in the box.'}</p>
+          ) : difference === 0 ? (
             <div className="bg-secondary/30 border border-secondary p-2.5 rounded-lg flex items-center justify-between text-xs">
               <span className="flex items-center gap-1.5 font-bold text-white">
                 <span className="material-symbols-outlined text-base text-secondary-fixed">
@@ -380,7 +357,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                   <span className="text-[10px] text-text-muted">{t.meetingClose.custodian1}</span>
                 </div>
               </div>
-              <span className="text-[10px] font-mono font-bold text-status-ok-tx">{t.meetingClose.signed}</span>
+              <span className="text-[10px] font-mono font-bold text-status-ok-tx">{keyholder1Signed ? t.meetingClose.signed : language === 'LU' ? 'Tannakakasa' : 'Not yet signed'}</span>
             </label>
 
             <label className="flex items-center justify-between p-2.5 bg-canvas-bg rounded-lg border border-border-line cursor-pointer">
@@ -396,7 +373,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                   <span className="text-[10px] text-text-muted">{t.meetingClose.custodian2}</span>
                 </div>
               </div>
-              <span className="text-[10px] font-mono font-bold text-status-ok-tx">{t.meetingClose.signed}</span>
+              <span className="text-[10px] font-mono font-bold text-status-ok-tx">{keyholder2Signed ? t.meetingClose.signed : language === 'LU' ? 'Tannakakasa' : 'Not yet signed'}</span>
             </label>
 
             <label className="flex items-center justify-between p-2.5 bg-canvas-bg rounded-lg border border-border-line cursor-pointer">
@@ -412,7 +389,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                   <span className="text-[10px] text-text-muted">{t.meetingClose.custodian3}</span>
                 </div>
               </div>
-              <span className="text-[10px] font-mono font-bold text-status-ok-tx">{t.meetingClose.signed}</span>
+              <span className="text-[10px] font-mono font-bold text-status-ok-tx">{keyholder3Signed ? t.meetingClose.signed : language === 'LU' ? 'Tannakakasa' : 'Not yet signed'}</span>
             </label>
           </div>
         </section>

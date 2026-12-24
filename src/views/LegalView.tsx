@@ -74,7 +74,7 @@ export const LegalView: React.FC<LegalViewProps> = ({
         {tab === 'terms' && language !== 'LU' && (
           <>
             <h2 className="font-bold text-sm text-primary">Terms of Service</h2>
-            <p>1. <strong>Group responsibility.</strong> Bakwata VSLA is a record-keeping tool. Cash custody, loan decisions and dispute resolution remain the responsibility of the savings group and its elected officers.</p>
+            <p>1. <strong>Group responsibility.</strong> VSLA UG is a record-keeping tool. Cash custody, loan decisions and dispute resolution remain the responsibility of the savings group and its elected officers.</p>
             <p>2. <strong>Accurate records.</strong> Secretaries and treasurers must record transactions truthfully at meeting time. Deliberate falsification is a constitutional offence in your group.</p>
             <p>3. <strong>Your data.</strong> Records are stored on your device and, where enabled, synced to your group's private store. Export your backup regularly from Backup &amp; Audit.</p>
             <p>4. <strong>Fair use.</strong> One account per member. Do not share officer PINs. Report misuse to your group chairperson.</p>

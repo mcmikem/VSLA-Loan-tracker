@@ -10,7 +10,7 @@ const App = lazy(() => import('./App.tsx'));
 
 function RouteLoader() {
   return (
-    <div className="min-h-screen bg-[#F6F7F6] flex items-center justify-center">
+    <div className="min-h-screen bg-canvas-bg flex items-center justify-center">
       <img src="/icon.svg" alt="VSLA UG" className="w-14 h-14 rounded-2xl animate-pulse" />
     </div>
   );

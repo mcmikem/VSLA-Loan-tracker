@@ -44,7 +44,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             type="button"
             onClick={onConfirm}
             className={`w-full min-h-[52px] rounded-lg font-bold text-sm active:scale-[0.99] ${
-              danger ? 'bg-status-bad-tx text-white' : 'bg-[#00261b] text-white'
+              danger ? 'bg-status-bad-tx text-white' : 'bg-primary text-white'
             }`}
           >
             {confirmLabel}
@@ -112,7 +112,7 @@ export const PromptDialog: React.FC<PromptDialogProps> = ({
               setValue('');
               onSubmit(v);
             }}
-            className="w-full min-h-[52px] bg-[#00261b] text-white rounded-lg font-bold text-sm active:scale-[0.99]"
+            className="w-full min-h-[52px] bg-primary text-white rounded-lg font-bold text-sm active:scale-[0.99]"
           >
             {confirmLabel}
           </button>

@@ -28,6 +28,10 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
   hideDirectory = false,
 }) => {
   const [activeTab, setActiveTab] = useState<'directory' | 'register' | 'join'>(defaultTab);
+  // The window stays mounted while closed: pick up the tab it was asked to open.
+  React.useEffect(() => {
+    if (isOpen) setActiveTab(defaultTab);
+  }, [isOpen, defaultTab]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedbackError, setFeedbackError] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<{
@@ -163,7 +167,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
             </div>
             <div>
                <h2 className="text-title-md font-bold leading-tight">{str('VSLA UG Groups', 'Ebibiina bya VSLA UG')}</h2>
-               <p className="text-[11px] text-white/80">{str('Multi-tenant group management & self-serve enrollment', 'Kuyimiriza ebibiina n\'okuziyogerako buli kikwata ku kifo')}</p>
+               <p className="text-[11px] text-white/80">{str('Start a group or join yours', 'Tandika ekibiina oba wegatte ku kyo')}</p>
             </div>
           </div>
            <button

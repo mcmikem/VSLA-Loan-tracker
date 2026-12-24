@@ -596,7 +596,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                 className="w-full min-h-[48px] bg-secondary hover:bg-emerald-700 text-white font-bold rounded-lg text-xs flex items-center justify-center gap-2 active:scale-95 transition shadow"
               >
                 <span className="material-symbols-outlined text-base">calculate</span>
-                <span>{str('Simulate Share-Out Protocol & Generate Slips', 'Ssimula n’okugaba emigabo era funza amazzi g’okuggaba')}</span>
+                <span>{str('Preview payout slips (no money is paid)', 'Laba empapula z’okugaba (tewali nsimbi zisasulwa)')}</span>
               </button>
             )}
           </section>

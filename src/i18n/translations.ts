@@ -84,7 +84,7 @@ export const translations = {
       recordRepayment: 'Record Repayment',
       recordRepaymentSub: 'Loans & monthly interest',
       newLoan: 'New Loan',
-      newLoanSub: 'Appraisal & approval form',
+      newLoanSub: 'Ask and get approval',
       welfareGrant: 'Welfare Grant',
       welfareGrantSub: 'Emergency fund assistance',
       buyShares: 'Buy Shares',
@@ -184,7 +184,7 @@ export const translations = {
     },
     // New Loan Request & Appraisal
     loan: {
-      title: 'VSLA Loan Request & Appraisal',
+      title: 'Request a Loan',
       subtitle: 'Rule-based credit limit & guarantor underwriting',
       applicantLabel: 'Borrowing Member',
       maxBorrowingLimit: 'Maximum Eligible Borrowing (3x Savings)',

@@ -115,6 +115,8 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
     },
   ];
 
+  const singleGroup = currentUser?.role === 'member' || availableGroups.length <= 1;
+
   return (
     <header className="sticky top-0 z-40 bg-surface-card border-b border-border-line shadow-[0px_1px_3px_rgba(0,0,0,0.08)]">
       {/* Row 1: Brand Anchor, Active Account Chip & Controls */}
@@ -124,15 +126,15 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
           <GroupLogo logoUrl={logoUrl} alt={t.topBar.appName} className="w-8 h-8 rounded-lg" />
           <div className="flex flex-col min-w-0">
             <div className="flex items-center gap-1.5">
-              <h1 className="text-headline-sm font-headline-sm font-bold text-primary tracking-tight truncate">
-                {t.topBar.appName}
+              <h1 className={`font-bold text-primary tracking-tight ${singleGroup ? 'text-sm leading-tight line-clamp-2' : 'text-headline-sm font-headline-sm truncate'}`}>
+                {singleGroup ? selectedBox : t.topBar.appName}
               </h1>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-primary text-white tracking-wide uppercase">
                 {currentUser?.role || 'Executive'}
               </span>
-              <span className="text-[10px] text-text-muted font-medium truncate">
+              <span className="hidden min-[430px]:inline text-[10px] text-text-muted font-medium truncate">
                 {roleSubtitle || t.topBar.tagline}
               </span>
             </div>
@@ -153,7 +155,7 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
             >
               {currentUser?.avatarInitials || '?'}
             </div>
-            <span className="font-bold text-xs max-w-[80px] truncate">
+            <span className="hidden min-[430px]:inline font-bold text-xs max-w-[80px] truncate">
               {currentUser?.name.split(' ')[0] || t.topBar.activeAccount}
             </span>
             <span className="material-symbols-outlined text-[14px] text-text-muted">
@@ -304,16 +306,10 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
         </div>
       </div>
 
-      {/* Row 2: group name for members / single groups; switcher only when
-          there are 2+ reachable groups — never strangers' groups. */}
+      {/* Row 2: a switcher only when there are 2+ reachable groups. With one
+          group its name is the header title, so no second bar is spent on it. */}
+      {!singleGroup && (
       <div className="px-4 pb-2.5 pt-0.5 max-w-lg mx-auto relative">
-        {currentUser?.role === 'member' || availableGroups.length <= 1 ? (
-          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-canvas-bg border border-border-strong rounded-lg text-xs min-h-[38px]">
-            <span className="material-symbols-outlined text-[16px] text-secondary">domain</span>
-            <span className="font-bold text-on-surface truncate">{selectedBox}</span>
-          </div>
-        ) : (
-        <>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowBoxDropdown(!showBoxDropdown)}
@@ -426,9 +422,8 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
             )}
           </div>
         )}
-        </>
-          )}
       </div>
+      )}
     </header>
   );
 };

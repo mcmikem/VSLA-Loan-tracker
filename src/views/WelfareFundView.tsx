@@ -7,6 +7,7 @@ interface WelfareFundViewProps {
   welfareBalance: number;
   grants: WelfareGrant[];
   categoryCaps?: { medical: number; bereavement: number; other: number };
+  perMeeting?: number;
   members?: Member[];
   /** Returns an error message when the payout is refused, null on success. */
   onDisburseGrant: (grant: WelfareGrant) => string | null;
@@ -20,6 +21,7 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
   welfareBalance,
   grants,
   categoryCaps = { medical: 150000, bereavement: 200000, other: 100000 },
+  perMeeting = 5000,
   members = [],
   onDisburseGrant,
   canDisburseWelfare = true,
@@ -129,12 +131,12 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
             {str('Available Emergency Buffer', 'Ssente eziri okukwata obuzibu')}
           </span>
           <span className="text-[11px] bg-white/15 px-2 py-0.5 rounded text-white">
-            UGX 2,000 / {str('member', 'mukiise')} / {str('week', 'wiiki')}
+            UGX {perMeeting.toLocaleString('en-US')} / {str('member', 'mukiise')} / {str('meeting', 'lukuŋŋaana')}
           </span>
         </div>
 
         <div>
-          <span className="text-xs text-[#c0c8c3] block mb-0.5">{str('Physical cash in the red metal tray', 'Ssente enkalu mu ddibu lya mmaze oluyindulwa')}</span>
+          <span className="text-xs text-[#c0c8c3] block mb-0.5">{str('Welfare cash in the box', 'Ssente z’obuyambi mu kasanduuko')}</span>
           <div className="flex items-baseline gap-1.5">
             <span className="text-tertiary-fixed text-lg font-bold font-mono">UGX</span>
             <span className="font-mono text-[28px] font-bold text-white tracking-tight">
