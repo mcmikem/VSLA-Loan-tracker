@@ -27,9 +27,38 @@ export function setSessionToken(token: string | null) {
   }
 }
 
+/**
+ * Does a 401 mean the current sign-in is dead? Only if that request carried it.
+ * A request sent before signing in can be refused after sign-in has succeeded.
+ */
+export function sessionWasRejected(sent: string | null, current: string | null): boolean {
+  return !!sent && sent === current;
+}
+
 export interface AuthStatus {
   authEnforced: boolean;
   storage: { driver: string; durable: boolean; shared?: boolean };
+}
+
+/** Read the account a session token belongs to (display only — never trust). */
+export function sessionAccountId(token: string | null): string | null {
+  try {
+    if (!token) return null;
+    const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    return typeof payload?.sub === 'string' ? payload.sub : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The shared group records name whoever saved last. The person looking at this
+ * phone is whoever signed in on it.
+ */
+export function asSignedInUser<T extends { currentUser?: any; availableAccounts?: any[] }>(state: T, token: string | null): T {
+  const id = sessionAccountId(token);
+  const mine = id ? state?.availableAccounts?.find((a) => a.id === id) : undefined;
+  return mine ? { ...state, currentUser: mine } : state;
 }
 
 /** Read the group a session token belongs to (routing only — never trust). */

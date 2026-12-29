@@ -107,7 +107,10 @@ export default async function handler(req, res) {
       groups.push(publicGroupSummary(getBakwataSeed()), publicGroupSummary(getKibuliSeed()));
     }
     const seen = new Set(['bakwata-01', 'kibuli-01']);
-    for (const gid of (await groupRegistry()).ids) {
+    // A signed-in person sees their own group only: the summary carries the
+    // join code, and the code opens the books.
+    const ids = authEnforced() ? [session.groupId] : (await groupRegistry()).ids;
+    for (const gid of ids) {
       if (seen.has(gid)) continue;
       seen.add(gid);
       try {

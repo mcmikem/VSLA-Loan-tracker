@@ -939,7 +939,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
           {draft.completed
             ? (
               <div className="bg-[#DCFCE7] border border-secondary rounded-xl p-4 text-center space-y-2">
-                <p className="font-bold text-[#166534] text-sm">{str(`Meeting #${meetingNo} sealed!`, 'Olukuŋŋaana luggaddwa!')}</p>
+                <p className="font-bold text-[#166534] text-sm">{str(`Meeting #${meetingNo - 1} sealed!`, 'Olukuŋŋaana luggaddwa!')}</p>
                 <p className="text-[11px] text-[#166534] leading-relaxed">
                   {str(
                     'Paper still counts: stamp the paper passbooks, then keep the downloaded backup + recovery sheet INSIDE the metal box.',

@@ -100,7 +100,7 @@ import { DefaultPinGate } from './components/DefaultPinGate';
 import { LanguagePicker } from './components/LanguagePicker';
 import { BootSplash } from './components/BootSplash';
 import { LoginView } from './views/LoginView';
-import { apiFetch, approveWithCodeRemote, changePinRequest, createLoanRequestRemote, fetchAuthStatus, getSessionToken, requestApprovalCodeRemote, sessionGroupId, setSessionToken } from './utils/api';
+import { apiFetch, approveWithCodeRemote, changePinRequest, createLoanRequestRemote, fetchAuthStatus, getSessionToken, requestApprovalCodeRemote, sessionGroupId, asSignedInUser, sessionWasRejected, setSessionToken } from './utils/api';
 
 export function App() {
   // Default Luganda: local users first. Persisted once the user picks.
@@ -210,7 +210,7 @@ export function App() {
     // A commit that was journalled but never finished is newer than what we
     // were handed: the phone died between the two writes. Take the journal's.
     const { state: recovered } = recoverUnfinishedCommit(currentGroupId, incoming);
-    return upgradePins(recovered);
+    return asSignedInUser(upgradePins(recovered), getSessionToken());
   }, [currentGroupId]);
 
   const upgradePins = useCallback((incoming: VSLAState): VSLAState => {
@@ -307,8 +307,14 @@ export function App() {
 
   const currentUser: UserAccount = vslaState.currentUser || SEED_ACCOUNTS[0];
 
+  // The header label follows the records on screen, however they got there.
+  useEffect(() => {
+    if (vslaState.groupName) setSelectedBox(`${vslaState.groupName} • ${vslaState.boxIdentifier || 'BOX'}`);
+  }, [vslaState.groupName, vslaState.boxIdentifier]);
+
   // Fetch groups list from SaaS registry
   const fetchGroupsList = useCallback(async () => {
+    const sentToken = getSessionToken();
     try {
       const res = await apiFetch('/api/groups');
       if (res.ok) {
@@ -316,7 +322,7 @@ export function App() {
         if (data.groups && Array.isArray(data.groups)) {
           setAvailableGroups(data.groups);
         }
-      } else if (res.status === 401) {
+      } else if (res.status === 401 && sessionWasRejected(sentToken, getSessionToken())) {
         // Dead/foreign session: drop it so the welcome gate appears instead
         // of a PIN screen for an account that isn't yours.
         setSessionToken(null);

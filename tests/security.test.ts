@@ -791,3 +791,39 @@ describe('durable approval code actions', () => {
     expect(stolen.statusCode).toBe(403);
   });
 });
+
+describe('what a registration test found', () => {
+  it('a secretary can still sign in after the phone has saved its own PIN format', async () => {
+    const { derivePinVerifier } = await import('../src/utils/pin');
+    const read = mockRes();
+    await stateHandler(mockReq({ method: 'GET', query: { groupId: G1 }, headers: authHeaders(tokenA, G1) }), read);
+    const state = read.body.state;
+    const saved = mockRes();
+    await stateHandler(
+      mockReq({
+        method: 'POST',
+        query: { groupId: G1 },
+        headers: authHeaders(tokenA, G1),
+        body: {
+          groupId: G1,
+          state: {
+            ...state,
+            availableAccounts: state.availableAccounts.map((a: any) =>
+              a.id === adminA.id ? { ...a, pin: derivePinVerifier('5678') } : a
+            ),
+          },
+        },
+      }),
+      saved
+    );
+    expect(saved.statusCode).toBe(200);
+    expect((await login(G1, adminA.id, '5678')).statusCode).toBe(200);
+  });
+
+  it('the group list shows a signed-in person their own group only', async () => {
+    const res = mockRes();
+    await groupsHandler(mockReq({ method: 'GET', action: 'list', headers: authHeaders(tokenA, G1) }), res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body.groups.map((g: any) => g.id)).toEqual([G1]);
+  });
+});
