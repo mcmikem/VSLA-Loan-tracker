@@ -236,7 +236,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                {language === 'LU' ? 'Ggalawo Akasanduuko'  : 'Close Box'}
+                {language === 'LU' ? 'Ggalawo Ebokisi'  : 'Close Box'}
               </span>
               <span className="text-[11px] text-text-muted">
                 {language === 'LU' ? 'Bala ensimbi'  : 'Reconcile & Padlock'}
@@ -408,7 +408,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             <button
               type="button"
               onClick={handleMoreClick}
-              aria-label={str('More', 'Ekikwata')}
+              aria-label={str('More', 'Ebirala')}
               aria-expanded={showMoreMenu}
               className={`relative flex flex-col items-center justify-center px-2 py-1 min-h-[52px] min-w-[56px] rounded-2xl transition-colors active:scale-95 ${
                 showMoreMenu ? 'bg-primary text-lime shadow-sm' : 'text-text-muted hover:bg-surface-container-low'
@@ -416,7 +416,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             >
               <span className="material-symbols-outlined text-[24px]">menu</span>
               <span className="tracking-tight mt-0.5 text-xs font-semibold">
-                {str('More', 'Ekikwata')}
+                {str('More', 'Ebirala')}
               </span>
               {pendingApprovalsCount > 0 && (
                 <span className="absolute top-1 right-1 flex items-center justify-center min-w-4 h-4 px-0.5 rounded-full bg-status-warn-bg text-status-warn-tx font-bold text-[10px] border border-[#FDE68A]">

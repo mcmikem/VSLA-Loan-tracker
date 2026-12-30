@@ -1,7 +1,7 @@
 import { createHash, randomInt } from 'node:crypto';
 import { resolveGroupId } from '../lib/_seed.js';
 import { cors, memberCap, planOf, rateLimit, stateSchema, validate } from '../lib/_lib.js';
-import { actorName, requireGroup, requireRole } from '../lib/_auth.js';
+import { actorName, forViewer, keepStoredPins, requireGroup, requireRole } from '../lib/_auth.js';
 import { groupExists, loadGroup, saveGroup, storageInfo } from '../lib/_db.js';
 
 function isAdmin(req) {
@@ -83,7 +83,7 @@ async function handleLoanRequestAction(req, res, groupId) {
   const state = await loadGroup(groupId);
   const approvalId = String(payload.approvalId || `app-${Date.now().toString(36)}`);
   const existing = (state.approvals || []).find((approval) => approval.id === approvalId);
-  if (existing) return res.status(200).json({ success: true, groupId, state: publicState(state) });
+  if (existing) return res.status(200).json({ success: true, groupId, state: forViewer(publicState(state), session) });
 
   const memberNo = String(payload.memberNo || '');
   const member = (state.members || []).find((record) => record.no === memberNo);
@@ -166,7 +166,7 @@ async function handleLoanRequestAction(req, res, groupId) {
     amount
   );
   const saved = await saveGroup(groupId, nextState);
-  return res.status(200).json({ success: true, groupId, state: publicState(saved) });
+  return res.status(200).json({ success: true, groupId, state: forViewer(publicState(saved), session) });
 }
 
 async function handleApprovalAction(req, res, groupId, action) {
@@ -297,7 +297,7 @@ export default async function handler(req, res) {
     if (session === undefined) return;
     if (!requireGroup(req, res, groupId)) return;
      const state = await loadGroup(groupId);
-     const safeState = publicState(state);
+     const safeState = forViewer(publicState(state), session);
      return res.status(200).json({ success: true, groupId, state: safeState, storage: storageInfo(), ...safeState });
   }
 
@@ -350,7 +350,7 @@ export default async function handler(req, res) {
       });
     }
 
-     const saved = await saveGroup(groupId, nextState);
+     const saved = await saveGroup(groupId, keepStoredPins(nextState, prev));
      res.setHeader('x-vsla-actor', actorName(req, session));
      return res.status(200).json({ success: true, groupId, state: publicState(saved) });
   }

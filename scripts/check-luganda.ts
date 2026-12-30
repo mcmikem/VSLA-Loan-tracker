@@ -96,7 +96,6 @@ if (typeof backupSubtitle === 'string' && /kweka/i.test(backupSubtitle)) {
 const RETIRED_BOX_WORDS = /sanduuko/gi;
 const RETIRED_BOX_WORD_BASELINE: Record<string, number> = {
   'components/AccountProfileModal.tsx': 2,
-  'components/BottomNavBar.tsx': 1,
   'components/CashDiscrepancyModal.tsx': 2,
   'components/GroupOnboardingModal.tsx': 2,
   'components/PublicDisplayModal.tsx': 2,
@@ -109,10 +108,9 @@ const RETIRED_BOX_WORD_BASELINE: Record<string, number> = {
   'views/ConstitutionFinesView.tsx': 1,
   'views/GroupSettingsView.tsx': 3,
   'views/HelpView.tsx': 1,
-  'views/HomeView.tsx': 6,
+  'views/HomeView.tsx': 2,
   'views/LegalView.tsx': 3,
   'views/MeetingCloseBoxView.tsx': 5,
-  'views/MeetingWizardView.tsx': 1,
   'views/ReportsView.tsx': 1,
   'views/ShopView.tsx': 3,
   'views/UsersView.tsx': 1,

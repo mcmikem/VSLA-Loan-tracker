@@ -180,14 +180,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <span className="material-symbols-outlined">account_balance_wallet</span>
           </span>
           <p className="text-xs text-primary-fixed uppercase tracking-wider font-semibold pr-12">
-             {str(t.home.boxCashBalance, 'Ssente enkalu eziri mu sanduuko')}
+             {str(t.home.boxCashBalance, 'Ssente mu Ebokisi')}
           </p>
           <p className="font-mono font-bold tracking-tight mt-1">
             <span className="text-xl align-top mr-1">UGX</span>
             <span className="text-4xl">{formatUGX(boxCashBalance)}</span>
           </p>
           <p className="text-xs text-primary-fixed/80 mt-1">
-             {str('Physical cash counted in the metal box', 'Ensimbi enkalu ezibaliddwa mu sanduuko')}
+             {str('Physical cash counted in the metal box', 'Ssente ezibaliddwa mu Ebokisi')}
             {recentMeetingsCount > 0 && (
               <span> · {t.home.meetingNumber(recentMeetingsCount)}</span>
             )}
@@ -542,7 +542,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         {/* Box Cash (Primary Hero Number) */}
         <div className="mb-5">
           <span className="text-label-sm font-label-sm text-[#c0c8c3] block mb-1">
-            {str(t.home.boxCashBalance, 'Ssente enkalu eziri mu sanduuko')}
+            {str(t.home.boxCashBalance, 'Ssente mu Ebokisi')}
           </span>
           <div className="flex items-baseline gap-1.5">
             <span className="text-currency-md font-currency-md text-primary-fixed-dim font-bold font-mono">
@@ -955,7 +955,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="grid grid-cols-2 gap-3 py-3">
             <div>
               <span className="text-label-sm font-label-sm text-text-muted block text-xs">
-                 {str(t.home.boxNow, 'Ssente enkalu eziri mu sanduuko')}
+                 {str(t.home.boxNow, 'Ssente mu Ebokisi')}
               </span>
               <span className="font-mono text-currency-md font-bold text-on-surface">
                 UGX {formatUGX(boxCashBalance)}

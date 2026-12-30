@@ -32,7 +32,7 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
   onOpenGroupHome,
 }) => {
   const str = (en: string, lu: string) => (language === 'LU' ? lu : en);
-  const eligible = member.loanBalance > 0 ? 0 : Math.max(0, member.maxBorrowLimit || 0);
+  const latest = requests.find((r) => r.type === 'vsla_loan');
   const mine = memberBusinesses.filter((p) => p.sellerName === member.name);
   const others = memberBusinesses.filter((p) => p.sellerName !== member.name);
 
@@ -123,39 +123,63 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
         )}
       </div>
 
-      {/* My savings */}
-      <section className="bg-primary-container text-white rounded-xl p-4 shadow-sm">
-        <p className="text-xs text-primary-fixed uppercase tracking-wider font-semibold">{str('My savings', 'Enterekanya yange')}</p>
-        <p className="font-mono text-3xl font-bold">UGX {member.sharesTotal.toLocaleString()}</p>
-        <p className="text-xs text-primary-fixed mt-0.5">
-          {member.sharesCount} {str('shares', 'emigabo')} · {str('can borrow up to', 'nsobola okuwewola')} <span className="font-mono font-bold">UGX {eligible.toLocaleString()}</span>
+      {/* One picture, one number, one button. Everything else is under More. */}
+      <section className="bg-primary-container text-white rounded-2xl p-5 text-center shadow-sm">
+        <span className="material-symbols-outlined text-lime" style={{ fontSize: 56 }} aria-hidden="true">savings</span>
+        <p className="text-lg font-bold">{str('My savings', 'Enterekanya yange')}</p>
+        <p className="font-mono text-4xl font-bold mt-1">{member.sharesTotal.toLocaleString()}</p>
+        <p className="text-sm font-bold text-primary-fixed">UGX</p>
+      </section>
+
+      <section className="bg-surface-card border-2 border-border-strong rounded-2xl p-5 text-center">
+        <span className="material-symbols-outlined text-primary" style={{ fontSize: 56 }} aria-hidden="true">payments</span>
+        <p className="text-lg font-bold text-primary">
+          {member.loanBalance > 0 ? str('I owe', 'Ebbanja lyange') : str('No loan', 'Tolina bbanja')}
         </p>
-        <SpeakButton
-          tone="dark"
-          className="mt-2.5"
-          label={str('Read aloud', 'Soma')}
-          text={`My savings: ${speakableAmount(member.sharesTotal)} shillings. I can borrow up to ${speakableAmount(eligible)} shillings.`}
-        />
-        <div className="grid grid-cols-2 gap-2 mt-3">
+        {member.loanBalance > 0 && (
+          <p className="font-mono text-4xl font-bold text-primary mt-1">{member.loanBalance.toLocaleString()}</p>
+        )}
+        {latest && (
+          <p className="text-base font-bold text-text-muted mt-2">
+            {latest.status === 'pending'
+              ? str('Loan request: waiting', 'Okusaba: kulindirira')
+              : latest.status === 'approved'
+                ? str('Loan request: yes', 'Okusaba: kukkiriziddwa')
+                : str('Loan request: no', 'Okusaba: kugaaniddwa')}
+          </p>
+        )}
+      </section>
+
+      <button
+        type="button"
+        onClick={() => onNavigate(member.loanBalance > 0 ? 'member_passbook' : 'new_loan')}
+        className="w-full min-h-[72px] rounded-2xl bg-lime text-forest text-xl font-bold flex items-center justify-center gap-3 active:scale-[0.99]"
+      >
+        <span className="material-symbols-outlined" style={{ fontSize: 32 }} aria-hidden="true">
+          {member.loanBalance > 0 ? 'menu_book' : 'add_card'}
+        </span>
+        {member.loanBalance > 0 ? str('See my payments', 'Laba bye nsasudde') : str('Ask for a loan', 'Saba ebbanja')}
+      </button>
+
+      <SpeakButton
+        className="w-full justify-center min-h-[64px] !text-lg"
+        label={str('Listen', 'Wuliriza')}
+        text={`My savings: ${speakableAmount(member.sharesTotal)} shillings. ${member.loanBalance > 0 ? `I owe ${speakableAmount(member.loanBalance)} shillings.` : 'I have no loan.'}`}
+      />
+
+      <details className="group">
+        <summary className="list-none cursor-pointer min-h-[56px] rounded-2xl border-2 border-border-line text-lg font-bold text-primary flex items-center justify-center gap-2">
+          <span className="material-symbols-outlined" aria-hidden="true">menu</span>
+          {str('More', 'Ebirala')}
+        </summary>
+        <div className="space-y-4 pt-4">
           <button
             type="button"
             onClick={() => onNavigate('member_passbook')}
-            className="py-2.5 bg-white/15 border border-white/30 rounded-lg font-bold text-xs active:scale-95"
+            className="w-full min-h-[56px] rounded-xl bg-primary text-white font-bold"
           >
             {str('My passbook', 'Ppaasibuku yange')}
           </button>
-          <button
-            type="button"
-             onClick={() => onNavigate(member.loanBalance > 0 ? 'member_passbook' : 'new_loan')}
-            className="py-2.5 bg-lime text-forest rounded-lg font-bold text-xs active:scale-95"
-          >
-            {member.loanBalance > 0
-              ? `${str('Owe', 'Obbanja')} UGX ${member.loanBalance.toLocaleString()}`
-              : str('Request a loan', 'Saba Ekyewolo')}
-          </button>
-        </div>
-      </section>
-
       {/* Proof, not promises: the member can send their own record to whoever
           needs to see it. This is the whole point of a savings group. */}
       <section className="bg-surface-card border border-border-strong rounded-xl p-3.5 space-y-2">
@@ -240,6 +264,8 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
           </>
         )}
       </section>
+        </div>
+      </details>
     </main>
   );
 };

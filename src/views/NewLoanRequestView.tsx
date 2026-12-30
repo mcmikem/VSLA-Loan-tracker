@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Language, Member, ScreenId } from '../types';
 import { DEFAULT_BORROW_MULTIPLIER, DEFAULT_LOAN_MINIMUM, DEFAULT_LOAN_RATES, DEFAULT_REQUIRED_GUARANTORS, loanRateForTerm } from '../utils/policy';
-import { InfoTip } from '../components/InfoTip';
+import { MemberAvatar } from '../components/MemberAvatar';
 import { smsHref, waHref } from '../utils/smsReminders';
 
 interface NewLoanRequestViewProps {
@@ -58,47 +58,58 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
       : loanBalance;
   const hasActiveLoan = activeLoanBalance > 0 || loanBalance > 0;
 
-  const [requestedAmount, setRequestedAmount] = useState(() =>
-    Math.min(600000, Math.max(0, maxLimit))
-  );
+  const STEP = 50_000;
+  const [requestedAmount, setRequestedAmount] = useState(0);
   const [term, setTerm] = useState('3 months');
-  const [purpose, setPurpose] = useState('');
+  const [choice, setChoice] = useState('');
+  const [otherPurpose, setOtherPurpose] = useState('');
+  // Nothing is called wrong until the person has tried to send.
+  const [tried, setTried] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const selectMember = (no: string) => {
     setSelectedNo(no);
     setGuarantorNos([]);
+    setRequestedAmount(0);
+    setTried(false);
     setIsSubmitted(false);
-    const m = roster.find((x) => x.no === no);
-    if (m) {
-      const newMax = m.maxBorrowLimit || (m.sharesTotal || 0) * borrowMultiplier;
-       setRequestedAmount((prev) => Math.min(prev, Math.max(newMax, loanMinimum)));
-    }
   };
+
+  const reasons = [
+    { id: 'school', icon: 'menu_book', label: str('School fees', 'Essomero') },
+    { id: 'farm', icon: 'grass', label: str('Farming', 'Okulima') },
+    { id: 'business', icon: 'storefront', label: str('Business', 'Bizineesi') },
+    { id: 'health', icon: 'local_hospital', label: str('Sickness', 'Obulwadde') },
+    { id: 'other', icon: 'edit_note', label: str('Other', 'Ekirala') },
+  ];
+  const purpose = choice === 'other' ? otherPurpose.trim() : reasons.find((r) => r.id === choice)?.label || '';
 
   const interestFee = requestedAmount * (loanRateForTerm(term, loanRates) / 100);
   const totalRepayable = requestedAmount + interestFee;
   const overLimit = requestedAmount > maxLimit;
   const underMin = requestedAmount < loanMinimum;
   const guarantorsReady = guarantorNos.length >= requiredGuarantors;
-  const purposeReady = purpose.trim().length > 0;
+  const purposeReady = purpose.length > 0;
   const eligible = !!fullMember && !hasActiveLoan && !overLimit && !underMin && guarantorsReady && purposeReady;
-  const blockReason = !fullMember
-    ? str('Add a member to this group before requesting a loan.', 'Yongera omukiise mu kibiina nga tannasaba ekyewolo.')
-    : hasActiveLoan
-      ? str(`Blocked: ${fullMember.name} has an active loan balance of UGX ${activeLoanBalance.toLocaleString('en-US')}. Repay it fully before a new loan.`, `Kikwene: ${fullMember.name} alina bbanja ly'ekyewolo erisigadde. Asasula bulungi ng'akaseera okusaba enda.`)
-      : overLimit
-        ? str(`Blocked: UGX ${requestedAmount.toLocaleString('en-US')} exceeds the ${borrowMultiplier}× limit of UGX ${maxLimit.toLocaleString('en-US')}.`, `Kikwene: UGX ${requestedAmount.toLocaleString('en-US')} kikira ekkano ly'${borrowMultiplier}× ekigwanga UGX ${maxLimit.toLocaleString('en-US')}.`)
-        : underMin
-          ? str(`Blocked: minimum loan is UGX ${loanMinimum.toLocaleString('en-US')}.`, `Kikwene: ekyewolo ekikomo kya UGX ${loanMinimum.toLocaleString('en-US')}.`)
-          : !guarantorsReady
-            ? str(`Choose ${requiredGuarantors} real confirmer${requiredGuarantors === 1 ? '' : 's'}.`, `Londa abakkiriza ${requiredGuarantors} abakozesa b’ekibiina.`)
-            : !purposeReady
-              ? str('Tell the group what the loan is for.', 'Buulira ekibiina lwaki ekyewolo esabikwa.')
-              : null;
+  const cannotBorrow = hasActiveLoan || maxLimit < loanMinimum;
+
+  const money = (n: number) => `UGX ${n.toLocaleString('en-US')}`;
+  const missing = overLimit
+    ? str(`Too much. The most is ${money(maxLimit)}.`, `Ziyitiridde. Ezisinga obungi ${money(maxLimit)}.`)
+    : underMin
+      ? str(`Choose how much. The least is ${money(loanMinimum)}.`, `Londa ssente mmeka. Ezisinga obutono ${money(loanMinimum)}.`)
+      : !purposeReady
+        ? str('Choose what the loan is for.', 'Londa ky’ogenda okuzikozesa.')
+        : !guarantorsReady
+          ? str(`Choose ${requiredGuarantors} member${requiredGuarantors === 1 ? '' : 's'} to confirm.`, `Londa abakiise ${requiredGuarantors} abakakasa.`)
+          : null;
+
+  const more = () => setRequestedAmount((n) => Math.min(maxLimit, n < loanMinimum ? loanMinimum : n + STEP));
+  const less = () => setRequestedAmount((n) => (n - STEP < loanMinimum ? 0 : n - STEP));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setTried(true);
     if (!eligible || !fullMember) return;
     onSubmitLoan({
       memberName: fullMember.name,
@@ -106,7 +117,7 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
       amount: requestedAmount,
       term,
       serviceFee: interestFee,
-      purpose: purpose.trim(),
+      purpose,
       guarantorNos,
       phone: fullMember.phone,
       provider: (fullMember.provider === 'Airtel' ? 'Airtel' : 'MTN') as 'MTN' | 'Airtel',
@@ -115,8 +126,8 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
   };
 
   const phoneRequestText = fullMember
-    ? str(`Loan request from ${fullMember.name}: UGX ${requestedAmount.toLocaleString()} for ${purpose.trim() || 'a group-approved purpose'}. Please review it in the VSLA app.`, `Okusaba ekyewolo okuva ku ${fullMember.name}: UGX ${requestedAmount.toLocaleString()} ku ${purpose.trim() || 'ensonga ekkirizidwa'}. Kebera mu app ya VSLA.`)
-    : str('Please review this loan request in the VSLA app.', 'Kebera okusaba kino mu app ya VSLA.');
+    ? str(`Loan request from ${fullMember.name}: ${money(requestedAmount)} for ${purpose || 'a group-approved purpose'}. Please review it in the VSLA app.`, `Okusaba ebbanja okuva ku ${fullMember.name}: ${money(requestedAmount)} ku ${purpose || 'ensonga ekkiriziddwa'}. Kebera mu app ya VSLA.`)
+    : '';
 
   if (roster.length === 0) {
     return (
@@ -134,288 +145,193 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
     );
   }
 
+  const card = 'bg-surface-card border border-border-line rounded-2xl p-4 space-y-3';
+  const question = 'text-lg font-bold text-primary';
+
   return (
     <main className="w-full max-w-lg mx-auto px-4 pt-4 pb-12 flex-1 space-y-4">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => onNavigate('home')}
-            className="w-9 h-9 rounded-lg bg-surface-card border border-border-strong flex items-center justify-center text-primary"
-            type="button"
-          >
-            <span className="material-symbols-outlined text-lg">arrow_back</span>
-          </button>
-          <div>
-             <h1 className="text-headline-md font-headline-md text-primary font-bold">
-               {str('Request a Loan', 'Saba ekyewolo')}
-             </h1>
-             <p className="text-xs text-text-muted">{str('Ask for a loan', 'Saba ekyewolo')}</p>
-          </div>
-        </div>
-         <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-status-ok-bg text-status-ok-tx text-xs font-bold font-mono">
-           {str('GROUP RULE', 'EKIGENDERWA')}: {borrowMultiplier}× {str('SAVINGS', 'YEEBIRI')}
-            <InfoTip language={language} label={str('About the group rule', 'Kikwata ekigendererwa')} >{str('The secretary sets this rule in Group Settings.', 'Omuwandiisi ayoza eki kizibu mu Group Settings.')}</InfoTip>
-         </span>
+      <div className="flex items-center gap-3">
+        <button
+          onClick={() => onNavigate(requestAsMemberNo ? 'member_home' : 'home')}
+          aria-label={str('Back', 'Ddayo')}
+          className="w-12 h-12 rounded-xl bg-surface-card border border-border-strong flex items-center justify-center text-primary shrink-0"
+          type="button"
+        >
+          <span className="material-symbols-outlined">arrow_back</span>
+        </button>
+        <h1 className="text-headline-md font-bold text-primary">{str('Ask for a loan', 'Saba ebbanja')}</h1>
       </div>
 
       {isSubmitted ? (
-        <section className="bg-status-ok-bg border-2 border-secondary rounded-xl p-6 text-center space-y-3">
-          <span className="material-symbols-outlined text-4xl text-secondary">verified</span>
-           <h2 className="text-headline-md font-bold text-status-ok-tx">{str('Loan request submitted!', 'Okusaba ekyewolo kwaweeredwa!')}</h2>
-           <p className="text-xs text-emerald-800">
-             {str(`Request for UGX ${requestedAmount.toLocaleString('en-US')} was sent to the approvals queue. Two different officers must each turn a key.`, `Okusaba UGX ${requestedAmount.toLocaleString('en-US')} kugenda mu kizibu ky’ebisanyizo. Abakozesa babiri bayo baetaagisa okuyoola ebisumuluzo.`)}
-           </p>
-          <div className="pt-2 flex gap-2">
-            <button
-               onClick={() => onNavigate(requestAsMemberNo ? 'member_home' : 'approvals')}
-               className="flex-1 py-2.5 bg-secondary text-white text-xs font-bold rounded-lg"
-             >
-               {str(requestAsMemberNo ? 'Track my request' : 'Open Approvals Queue', requestAsMemberNo ? 'Ssoma ekigendererwa kange' : 'Sula ekizibu')}
-            </button>
-            <button
-              onClick={() => setIsSubmitted(false)}
-              className="py-2.5 px-3 bg-white border border-border-strong text-primary text-xs font-semibold rounded-lg"
-            >
-               {str('New request', 'Okusaba kukya')}
-            </button>
-          </div>
+        <section className="bg-status-ok-bg border-2 border-secondary rounded-2xl p-6 text-center space-y-3">
+          <span className="material-symbols-outlined text-secondary" style={{ fontSize: 56 }}>check_circle</span>
+          <h2 className="text-headline-md font-bold text-status-ok-tx">{str('Sent!', 'Kiweerezeddwa!')}</h2>
+          <p className="text-sm text-status-ok-tx">
+            {str(`${money(requestedAmount)}. Two officers must now say yes.`, `${money(requestedAmount)}. Kati abakulu babiri balina okukkiriza.`)}
+          </p>
+          <button
+            type="button"
+            onClick={() => onNavigate(requestAsMemberNo ? 'member_home' : 'approvals')}
+            className="w-full min-h-[56px] bg-secondary text-white text-base font-bold rounded-xl"
+          >
+            {requestAsMemberNo ? str('OK', 'Kale') : str('Open Approvals', 'Ggulawo okukkiriza')}
+          </button>
         </section>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Member Card */}
-          <section className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-primary uppercase tracking-wider">
-                 {str('Applying member', 'Omukiise asaba')}
-              </span>
-              {lockedNo ? (
-                <span className="px-2 py-0.5 rounded bg-status-ok-bg text-status-ok-tx text-xs font-bold">
-                   {str('You', 'Gwe')} — #{lockedNo}
-                </span>
-              ) : (
-              <div className="flex gap-1 overflow-x-auto max-w-[200px] no-scrollbar">
+          {!lockedNo && (
+            <section className={card}>
+              <h2 className={question}>{str('Who?', 'Ani?')}</h2>
+              <div className="grid grid-cols-3 gap-2">
                 {roster.map((m) => (
                   <button
                     key={m.no}
                     type="button"
+                    aria-pressed={selectedNo === m.no}
                     onClick={() => selectMember(m.no)}
-                    className={`px-2 py-0.5 rounded text-xs font-bold shrink-0 ${
-                      selectedNo === m.no
-                        ? 'bg-primary-container text-white'
-                        : 'bg-canvas-bg text-text-muted border'
-                    }`}
+                    className={`min-h-[76px] rounded-xl border-2 p-1.5 flex flex-col items-center justify-center gap-1 ${selectedNo === m.no ? 'border-secondary bg-status-ok-bg' : 'border-border-line bg-canvas-bg'}`}
                   >
-                    #{m.no} {m.name.split(' ')[1] || m.name.split(' ')[0]}
+                    <MemberAvatar name={m.name} initials={m.initials} photoUrl={m.photoUrl} sizeClass="w-9 h-9 text-xs" />
+                    <span className="text-xs font-bold text-primary leading-tight text-center line-clamp-2">{m.name}</span>
                   </button>
                 ))}
               </div>
-              )}
-            </div>
+            </section>
+          )}
 
-            <div className="flex items-center justify-between p-3 bg-canvas-bg rounded-lg border border-border-line">
-              <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-full bg-primary-container text-white flex items-center justify-center font-bold">
-                  {fullMember.name.split(' ').map((n) => n[0]).join('')}
-                </div>
-                <div>
-                  <span className="font-bold text-sm text-primary block">{fullMember.name}</span>
-                  <span className="text-xs text-text-muted">
-                     {str('No.', 'Namba')} {fullMember.no} · {fullMember.provider} {fullMember.phone}
-                  </span>
-                </div>
-              </div>
-              <div className="text-right">
-                 <span className="text-[11px] text-text-muted block">{str('Shares saved', 'Emigabo ateredwa')}</span>
-                <span className="font-mono text-xs font-bold text-primary">
-                  UGX {shares.toLocaleString('en-US')}
-                </span>
-              </div>
-            </div>
-
-            {/* {borrowMultiplier}x borrowing limit banner */}
-            <div className="bg-status-ok-bg/50 border border-secondary/30 rounded-lg p-2.5 flex items-center justify-between text-xs">
-              <div className="flex items-center gap-1.5 text-status-ok-tx font-medium">
-                <span className="material-symbols-outlined text-base">rule</span>
-                 <span>{str('Maximum allowed', 'Ekkano ekikomo')} ({borrowMultiplier}× {str('savings', 'nterekanya')}):</span>
-              </div>
-              <span className="font-mono font-bold text-secondary text-sm">
-                UGX {maxLimit.toLocaleString('en-US')}
-              </span>
-            </div>
-
-            {/* Eligibility display: {borrowMultiplier}x rule + one-active-loan, evaluated before submit */}
-            <div className={`rounded-lg border p-3 space-y-2 text-xs ${eligible ? 'bg-emerald-50 border-emerald-200' : 'bg-red-50 border-red-200'}`}>
-              <p className="font-bold text-primary uppercase tracking-wider text-[11px] flex items-center gap-1">
-                <span className="material-symbols-outlined text-sm">fact_check</span>
-                 {str('Eligibility check', 'Kukebera k’ekikomo')} ({str('before submit', 'nga tannasubira')})
+          {cannotBorrow ? (
+            <section className="bg-status-warn-bg rounded-2xl p-5 text-center space-y-2">
+              <span className="material-symbols-outlined text-status-warn-tx" style={{ fontSize: 48 }}>info</span>
+              <p className="text-base font-bold text-status-warn-tx">
+                {hasActiveLoan
+                  ? str(`Pay your loan first: ${money(activeLoanBalance)}.`, `Sooka osasule ebbanja: ${money(activeLoanBalance)}.`)
+                  : str('Save more first, then you can borrow.', 'Sooka otereke, olyoke weewole.')}
               </p>
-              <div className="flex items-center justify-between">
-                 <span className="text-text-muted">1. {borrowMultiplier}× {str('savings rule', 'ekigendererwa kya nterekanya')}: UGX {shares.toLocaleString('en-US')} × {borrowMultiplier} = UGX {maxLimit.toLocaleString('en-US')}</span>
-                <span className={`px-2 py-0.5 rounded font-bold ${overLimit ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'}`}>
-                   {overLimit ? str('FAIL', 'Kikwene') : str('PASS', 'Mukiko')}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-text-muted">
-                   2. {str('One active loan', 'Ekyewolo kimwe ekiri')} : {hasActiveLoan ? str(`UGX ${activeLoanBalance.toLocaleString('en-US')} outstanding`, `UGX ${activeLoanBalance.toLocaleString('en-US')} erisigadde`) : str('no active loan', 'tewali kikwene kya kuyoola')}
-                </span>
-                <span className={`px-2 py-0.5 rounded font-bold ${hasActiveLoan ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'}`}>
-                   {hasActiveLoan ? str('BLOCKED', 'Kikwene') : str('CLEAR', 'Bulungi')}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                 <span className="text-text-muted">3. {str('Amount within limit', 'Omuwendo mu kkano')}: UGX {requestedAmount.toLocaleString('en-US')}</span>
-                <span className={`px-2 py-0.5 rounded font-bold ${!overLimit && !underMin ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}`}>
-                   {!overLimit && !underMin ? str('OK', 'Asabwa') : str('NOT ELIGIBLE', 'Terasoboka')}
-                </span>
-              </div>
-              {blockReason && (
-                <p className="text-[11px] font-bold text-red-800 bg-white/70 border border-red-200 rounded p-2">
-                  {blockReason}
-                </p>
-              )}
-            </div>
-          </section>
-
-          {/* Amount & Purpose */}
-          <section className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-3">
-            <label className="text-xs font-bold text-primary block uppercase tracking-wider">
-               {str('Loan amount & term', 'Omuwendo gw’ekyewolo n’obutikidde') }
-            </label>
-
-            <div>
-              <div className="flex items-baseline justify-between mb-1">
-                 <span className="text-xs text-text-muted">{str('Requested amount', 'Omuwendo oguusaba')}</span>
-                <span className="font-mono text-currency-lg text-primary font-bold">
-                  UGX {requestedAmount.toLocaleString('en-US')}
-                </span>
-              </div>
-              <input
-                type="range"
-                 min={loanMinimum}
-                 max={Math.max(maxLimit, loanMinimum)}
-                 step="50000"
-                 value={Math.min(requestedAmount, Math.max(maxLimit, loanMinimum))}
-                onChange={(e) => setRequestedAmount(Number(e.target.value))}
-                className="w-full h-2 bg-canvas-bg rounded-lg appearance-none cursor-pointer accent-secondary"
-              />
-              <div className="flex justify-between text-[11px] text-text-muted font-mono mt-1">
-                <span>UGX {loanMinimum.toLocaleString()}</span>
-                 <span>{str('Max', 'Ekkano')}: UGX {maxLimit.toLocaleString('en-US')}</span>
-              </div>
-            </div>
-
-            {/* Term Options */}
-            <div>
-               <span className="text-xs font-semibold text-text-muted block mb-1.5">{str('Repayment term', 'Obudde bwo okusasula')}</span>
-              <div className="grid grid-cols-3 gap-2 text-xs font-bold">
-                {[
-                   { id: '1 month', label: str('1 Month', 'Mwezi 1'), rate: `${loanRateForTerm('1 month', loanRates)}% (UGX ${Math.round(requestedAmount * loanRateForTerm('1 month', loanRates) / 100).toLocaleString('en-US')})` },
-                   { id: '2 months', label: str('2 Months', 'Mwezi 2'), rate: `${loanRateForTerm('2 months', loanRates)}% (UGX ${Math.round(requestedAmount * loanRateForTerm('2 months', loanRates) / 100).toLocaleString('en-US')})` },
-                   { id: '3 months', label: str('3 Months', 'Mwezi 3'), rate: `${loanRateForTerm('3 months', loanRates)}% (UGX ${Math.round(requestedAmount * loanRateForTerm('3 months', loanRates) / 100).toLocaleString('en-US')})` },
-                ].map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setTerm(t.id)}
-                    className={`p-2 rounded-lg border text-center transition ${
-                      term === t.id
-                        ? 'bg-primary-container text-white border-primary-container shadow-sm'
-                        : 'bg-canvas-bg text-on-surface border-border-line hover:border-border-strong'
-                    }`}
-                  >
-                    <span className="block">{t.label}</span>
-                    <span className="text-[10px] font-normal opacity-90 block mt-0.5">{t.rate}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Purpose */}
-            <div>
-               <span className="text-xs font-semibold text-text-muted block mb-1">{str('Loan purpose', 'Ensonga y’ekyewolo')}</span>
-              <input
-                type="text"
-                 value={purpose}
-                 onChange={(e) => setPurpose(e.target.value)}
-                 placeholder={str('What will you use the loan for?', 'Okwagenda ki?')}
-                 className="w-full py-2 px-3 bg-canvas-bg border border-border-strong rounded-lg text-xs text-primary font-medium"
-               />
-               {secretaryPhone && (
-                 <div className="mt-2 border-t border-border-line pt-2">
-                   <p className="text-[11px] font-bold text-primary">{str('Need to ask by phone?', 'Tulina okubuuliza essimu?')}</p>
-                   <div className="grid grid-cols-2 gap-1.5 mt-1">
-                     <a href={smsHref(secretaryPhone, phoneRequestText)} className="min-h-[40px] rounded-lg bg-primary-container text-white text-[11px] font-bold flex items-center justify-center gap-1">SMS secretary</a>
-                     <a href={waHref(secretaryPhone, phoneRequestText)} target="_blank" rel="noreferrer" className="min-h-[40px] rounded-lg bg-secondary text-white text-[11px] font-bold flex items-center justify-center gap-1">WhatsApp</a>
-                   </div>
-                   <p className="text-[10px] text-text-muted mt-1">Open the message, check it, then send it to {secretaryName}.</p>
-                 </div>
-               )}
-             </div>
-           </section>
-
-          <section className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1">
-                <span className="material-symbols-outlined text-sm text-secondary">verified_user</span>
-                 {str('Confirmers', 'Abakkiriza')}
-              </h3>
-              <span className={`text-xs font-bold px-2 py-0.5 rounded ${guarantorsReady ? 'bg-status-ok-bg text-status-ok-tx' : 'bg-status-warn-bg text-status-warn-tx'}`}>
-                {guarantorNos.length}/{requiredGuarantors}
-              </span>
-            </div>
-            {requiredGuarantors === 0 ? (
-               <p className="text-xs text-text-muted">{str('This group does not require confirmers for a loan.', 'Ekibiina kino tekiganda abakkiriza eri kigendererwa.')}</p>
-            ) : (
-              <>
-                 <p className="text-[11px] text-text-muted">{str('Choose real members who agree to confirm this loan.', 'Londa abakiise abakwawa okukkiriza ekyewolo kino.')}</p>
-                <div className="grid grid-cols-2 gap-2">
-                  {roster.filter((m) => m.no !== fullMember.no).map((m) => {
-                    const selected = guarantorNos.includes(m.no);
-                    return (
-                      <button
-                        key={m.no}
-                        type="button"
-                        onClick={() => setGuarantorNos((current) => selected ? current.filter((no) => no !== m.no) : [...current, m.no])}
-                        className={`p-2 rounded-lg border text-left ${selected ? 'bg-primary-container text-white border-primary-container' : 'bg-canvas-bg border-border-line'}`}
-                      >
-                        <span className="font-bold block text-xs">#{m.no} {m.name.split(' ')[0]}</span>
-                         <span className="text-[10px] opacity-80">UGX {m.sharesTotal.toLocaleString()} {str('saved', 'ziteredwa')}</span>
-                      </button>
-                    );
-                  })}
+            </section>
+          ) : (
+            <>
+              <section className={card}>
+                <h2 className={question}>{str('How much?', 'Ssente mmeka?')}</h2>
+                <div className="flex items-center gap-2">
+                  <button type="button" onClick={less} aria-label={str('Less', 'Kendeeza')} className="w-14 h-14 shrink-0 rounded-full bg-surface-container text-primary text-3xl font-bold">−</button>
+                  <input
+                    inputMode="numeric"
+                    aria-label={str('Amount in shillings', 'Omuwendo gwa ssente')}
+                    value={requestedAmount ? requestedAmount.toLocaleString('en-US') : ''}
+                    placeholder="0"
+                    onChange={(e) => setRequestedAmount(Number(e.target.value.replace(/\D/g, '').slice(0, 9)))}
+                    className="flex-1 min-w-0 min-h-[64px] rounded-xl border-2 border-primary bg-surface-card text-center font-mono text-2xl font-bold text-primary"
+                  />
+                  <button type="button" onClick={more} aria-label={str('More', 'Yongera')} className="w-14 h-14 shrink-0 rounded-full bg-primary text-white text-3xl font-bold">+</button>
                 </div>
-              </>
-            )}
-          </section>
+                <p className={`text-sm font-bold text-center ${overLimit ? 'text-red-800' : 'text-text-muted'}`}>
+                  {overLimit
+                    ? missing
+                    : str(`You can ask up to ${money(maxLimit)}`, `Osobola okusaba okutuuka ku ${money(maxLimit)}`)}
+                </p>
+              </section>
 
-          {/* Summary Box */}
-          <section className="bg-canvas-bg border border-border-line rounded-xl p-3.5 space-y-1.5 text-xs">
-            <div className="flex justify-between text-text-muted">
-               <span>{str('Principal', 'Madda')}:</span>
-              <span className="font-mono font-semibold text-primary">UGX {requestedAmount.toLocaleString('en-US')}</span>
-            </div>
-            <div className="flex justify-between text-text-muted">
-               <span>{str('Service fee', 'Omuwendo ogw\'ekikola')} ({term}):</span>
-              <span className="font-mono font-semibold text-primary">UGX {interestFee.toLocaleString('en-US')}</span>
-            </div>
-            <div className="flex justify-between font-bold text-primary pt-1.5 border-t border-border-line text-sm">
-               <span>{str('Total repayable', 'Zonna ezikusoboka okusasula')}:</span>
-              <span className="font-mono text-secondary">UGX {totalRepayable.toLocaleString('en-US')}</span>
-            </div>
-          </section>
+              <section className={card}>
+                <h2 className={question}>{str('What for?', 'Za kukola ki?')}</h2>
+                <div className="grid grid-cols-3 gap-2">
+                  {reasons.map((r) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      aria-pressed={choice === r.id}
+                      onClick={() => setChoice(r.id)}
+                      className={`min-h-[76px] rounded-xl border-2 flex flex-col items-center justify-center gap-1 ${choice === r.id ? 'border-secondary bg-status-ok-bg' : 'border-border-line bg-canvas-bg'}`}
+                    >
+                      <span className="material-symbols-outlined text-primary" style={{ fontSize: 28 }}>{r.icon}</span>
+                      <span className="text-xs font-bold text-primary">{r.label}</span>
+                    </button>
+                  ))}
+                </div>
+                {choice === 'other' && (
+                  <input
+                    type="text"
+                    value={otherPurpose}
+                    onChange={(e) => setOtherPurpose(e.target.value)}
+                    placeholder={str('Write it here', 'Wandiika wano')}
+                    className="w-full min-h-[52px] px-3 rounded-xl border border-border-strong bg-canvas-bg text-base text-primary"
+                  />
+                )}
+              </section>
 
-          {/* Submit CTA */}
-          <button
-            type="submit"
-            disabled={!eligible}
-             title={blockReason || str('Submit loan request', 'Weereza okusaba kw’ekyewolo')}
-            className={`w-full min-h-[52px] font-bold rounded-xl shadow-md flex items-center justify-center gap-2 text-sm active:scale-[0.99] transition ${eligible ? 'bg-secondary hover:bg-primary-container text-white' : 'bg-gray-200 text-gray-500 cursor-not-allowed'}`}
-          >
-            <span className="material-symbols-outlined text-xl">send</span>
-             <span>{eligible ? str('Submit loan request', 'Weereza okusaba kw’ekyewolo') : str('Blocked — see the checks above', 'Kikwene — kukebera ebiri wansi')}</span>
-          </button>
+              <section className={card}>
+                <h2 className={question}>{str('Pay back in', 'Onoosasula mu')}</h2>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { id: '1 month', label: str('1 month', 'Mwezi 1') },
+                    { id: '2 months', label: str('2 months', 'Myezi 2') },
+                    { id: '3 months', label: str('3 months', 'Myezi 3') },
+                  ].map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      aria-pressed={term === t.id}
+                      onClick={() => setTerm(t.id)}
+                      className={`min-h-[56px] rounded-xl border-2 text-sm font-bold text-primary ${term === t.id ? 'border-secondary bg-status-ok-bg' : 'border-border-line bg-canvas-bg'}`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+                {requestedAmount > 0 && (
+                  <div className="bg-canvas-bg rounded-xl p-3 text-center">
+                    <p className="text-sm text-text-muted">{str('You will pay back', 'Ojja kuzzaayo')}</p>
+                    <p className="font-mono text-2xl font-bold text-primary">{money(totalRepayable)}</p>
+                    <p className="text-xs text-text-muted">{str(`${money(interestFee)} is the charge`, `${money(interestFee)} ze zisasulirwa ebbanja`)}</p>
+                  </div>
+                )}
+              </section>
+
+              {requiredGuarantors > 0 && (
+                <section className={card}>
+                  <h2 className={question}>
+                    {str('Who confirms?', 'Ani akakasa?')} <span className="font-mono text-sm text-text-muted">{guarantorNos.length}/{requiredGuarantors}</span>
+                  </h2>
+                  <div className="grid grid-cols-3 gap-2">
+                    {roster.filter((m) => m.no !== fullMember.no).map((m) => {
+                      const selected = guarantorNos.includes(m.no);
+                      return (
+                        <button
+                          key={m.no}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => setGuarantorNos((current) => selected ? current.filter((no) => no !== m.no) : [...current, m.no])}
+                          className={`min-h-[76px] rounded-xl border-2 p-1.5 flex flex-col items-center justify-center gap-1 ${selected ? 'border-secondary bg-status-ok-bg' : 'border-border-line bg-canvas-bg'}`}
+                        >
+                          <MemberAvatar name={m.name} initials={m.initials} photoUrl={m.photoUrl} sizeClass="w-9 h-9 text-xs" />
+                          <span className="text-xs font-bold text-primary leading-tight text-center line-clamp-2">{m.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {tried && missing && (
+                <p role="alert" className="text-sm font-bold text-red-800 bg-red-50 border border-red-200 rounded-xl p-3 text-center">{missing}</p>
+              )}
+
+              <button type="submit" className="w-full min-h-[64px] rounded-2xl bg-secondary text-white text-lg font-bold flex items-center justify-center gap-2 active:scale-[0.99]">
+                <span className="material-symbols-outlined">send</span>
+                {str('Send', 'Weereza')}
+              </button>
+
+              {secretaryPhone && !underMin && !overLimit && purposeReady && (
+                <details className={card}>
+                  <summary className="text-sm font-bold text-primary cursor-pointer">{str('Ask by phone instead', 'Saba ng’okozesa essimu')}</summary>
+                  <div className="grid grid-cols-2 gap-2">
+                    <a href={smsHref(secretaryPhone, phoneRequestText)} className="min-h-[48px] rounded-xl bg-primary-container text-white text-sm font-bold flex items-center justify-center">SMS</a>
+                    <a href={waHref(secretaryPhone, phoneRequestText)} target="_blank" rel="noreferrer" className="min-h-[48px] rounded-xl bg-secondary text-white text-sm font-bold flex items-center justify-center">WhatsApp</a>
+                  </div>
+                  <p className="text-xs text-text-muted">{str(`Goes to ${secretaryName}.`, `Kigenda eri ${secretaryName}.`)}</p>
+                </details>
+              )}
+            </>
+          )}
         </form>
       )}
     </main>

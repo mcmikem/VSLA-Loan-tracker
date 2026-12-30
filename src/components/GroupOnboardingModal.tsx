@@ -478,7 +478,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                     </div>
 
                     <div className="space-y-1">
-                       <label className="text-xs font-bold text-on-surface">{str('Monthly Welfare (UGX)', 'Obuyambi bw\'Mwezi (UGX)')}</label>
+                       <label className="text-xs font-bold text-on-surface">{str('Welfare / meeting (UGX)', 'Obuyambi / lukuŋŋaana (UGX)')}</label>
                       <select
                         value={regForm.welfareMonthly}
                         onChange={(e) => setRegForm({ ...regForm, welfareMonthly: Number(e.target.value) })}

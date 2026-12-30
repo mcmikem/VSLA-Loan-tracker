@@ -90,7 +90,7 @@ import {
   verifyOfficerKey,
 } from './utils/dualApproval';
 import { mergePhotosIntoRestored, stripPhotosForSnapshot } from './utils/photo';
-import { isDefaultPin, migratePlaintextPins } from './utils/pin';
+import { isDefaultPin, migratePlaintextPins, keepKnownPins } from './utils/pin';
 import { clearJournal, journalCommit, recoverUnfinishedCommit } from './utils/journal';
 import { hasUnsynced, markSynced, markUnsynced } from './utils/unsynced';
 import { hasPermission, permissionRefusal } from './utils/permissions';
@@ -210,7 +210,13 @@ export function App() {
     // A commit that was journalled but never finished is newer than what we
     // were handed: the phone died between the two writes. Take the journal's.
     const { state: recovered } = recoverUnfinishedCommit(currentGroupId, incoming);
-    return asSignedInUser(upgradePins(recovered), getSessionToken());
+    let stored: VSLAState | null = null;
+    try {
+      stored = JSON.parse(localStorage.getItem('bakwata_vsla_state') || 'null');
+    } catch {
+      /* unreadable — nothing to carry over */
+    }
+    return asSignedInUser(keepKnownPins(upgradePins(recovered), stored), getSessionToken());
   }, [currentGroupId]);
 
   const upgradePins = useCallback((incoming: VSLAState): VSLAState => {
@@ -2934,7 +2940,7 @@ export function App() {
     vslaState.members.find((m) => m.no === currentUser.memberNo) ||
     selectedMember;
   const myRequests = myMember
-    ? vslaState.approvals.filter((a) => a.memberNo === myMember.no).slice().reverse()
+    ? vslaState.approvals.filter((a) => a.memberNo === myMember.no)
     : [];
   const memberBusinesses = (vslaState.products || []).filter((p) => p.sellerType === 'member');
   const funds = fundBalances(vslaState);
@@ -2988,7 +2994,8 @@ export function App() {
     );
   }
 
-  const showLocalOnlyBanner = storageDriver !== null && storageShared === false;
+  // Members can do nothing about this, so only officers are told.
+  const showLocalOnlyBanner = storageDriver !== null && storageShared === false && currentUser.role !== 'member';
   const t = getTranslations(language);
 
   // Sell-ready gate: on production-grade backends no SIGNED-IN default PIN
@@ -3054,7 +3061,9 @@ export function App() {
       )}
       {showLocalOnlyBanner && (
         <div className="bg-surface-container border-b border-border-line text-text-muted text-[11px] font-bold px-4 py-1.5 text-center">
-          Records stay on this phone only — connect the shared database (DATABASE_URL) so all officers see the same ledger.
+          {language === 'LU'
+            ? 'Ebiwandiiko biri ku ssimu eno yokka.'
+            : 'Records are on this phone only. Other phones cannot see them.'}
         </div>
       )}
       {currentUser.pin === '1234' && (

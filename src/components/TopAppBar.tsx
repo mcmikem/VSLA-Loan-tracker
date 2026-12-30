@@ -127,14 +127,14 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
           <div className="flex flex-col min-w-0">
             <div className="flex items-center gap-1.5">
               <h1 className={`font-bold text-primary tracking-tight ${singleGroup ? 'text-sm leading-tight line-clamp-2' : 'text-headline-sm font-headline-sm truncate'}`}>
-                {singleGroup ? selectedBox : t.topBar.appName}
+                {singleGroup ? displayGroupName : t.topBar.appName}
               </h1>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-primary text-white tracking-wide uppercase">
                 {currentUser?.role || 'Executive'}
               </span>
-              <span className="hidden min-[430px]:inline text-[10px] text-text-muted font-medium truncate">
+              <span className="hidden min-[360px]:inline text-[10px] text-text-muted font-medium truncate">
                 {roleSubtitle || t.topBar.tagline}
               </span>
             </div>
@@ -144,48 +144,20 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
         {/* Trailing actions: who is signed in, alerts, and one Menu. WhatsApp-style:
             the header stays quiet and every setting lives behind the menu. */}
         <div className="flex items-center gap-1 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenAccountModal}
-            title={`Logged in as ${currentUser?.name || 'Group officer'} (${currentUser?.roleTitle || 'Executive'}). Click to switch account.`}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 bg-surface-container hover:bg-surface-container-high rounded-full border border-border-strong text-primary transition active:scale-95 cursor-pointer shadow-xs"
-          >
-            <div
-              className={`w-6 h-6 rounded-full ${currentUser?.avatarBg || 'bg-emerald-700'} text-white flex items-center justify-center font-bold text-[10px]`}
-            >
-              {currentUser?.avatarInitials || '?'}
-            </div>
-            <span className="hidden min-[430px]:inline font-bold text-xs max-w-[80px] truncate">
-              {currentUser?.name.split(' ')[0] || t.topBar.activeAccount}
-            </span>
-            <span className="material-symbols-outlined text-[14px] text-text-muted">
-              arrow_drop_down
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenNotifications}
-            aria-label={t.a11y.notifications}
-            className="relative min-h-[48px] min-w-[48px] flex items-center justify-center text-primary hover:bg-surface-container rounded-lg transition-colors active:scale-95"
-          >
-            <span className="material-symbols-outlined text-[22px]">notifications</span>
-            {badgeCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 flex items-center justify-center min-w-4 h-4 px-0.5 rounded-full bg-error text-white font-bold text-[10px]">
-                {badgeCount}
-              </span>
-            )}
-          </button>
-
           <div className="relative">
             <button
               type="button"
               aria-label={t.a11y.menu}
               aria-expanded={showOverflow}
               onClick={() => setShowOverflow(!showOverflow)}
-              className="min-h-[48px] min-w-[48px] flex items-center justify-center text-primary hover:bg-surface-container rounded-lg transition-colors active:scale-95"
+              className="relative min-h-[48px] min-w-[48px] flex items-center justify-center text-primary hover:bg-surface-container rounded-lg transition-colors active:scale-95"
             >
               <span className="material-symbols-outlined text-[24px]">menu</span>
+              {badgeCount > 0 && (
+                <span className="absolute top-1.5 right-1.5 flex items-center justify-center min-w-4 h-4 px-0.5 rounded-full bg-error text-white font-bold text-[10px]">
+                  {badgeCount}
+                </span>
+              )}
             </button>
             {showOverflow && (
               <>
@@ -198,7 +170,50 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
                     <p className="text-xs text-text-muted truncate">{displayGroupName}</p>
                   </div>
 
-                  <div className="max-h-[70vh] overflow-y-auto py-1.5">
+                  <div className="max-h-[60vh] overflow-y-auto py-1.5">
+                    <div className="px-3.5 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wide text-text-muted">
+                      {t.a11y.language}
+                    </div>
+                    <div className="flex gap-2 px-3.5 pb-2">
+                      {LANGUAGE_OPTIONS.map((opt) => {
+                        const isSelected = opt.code === language;
+                        return (
+                          <button
+                            key={opt.code}
+                            type="button"
+                            onClick={() => {
+                              if (onSelectLanguage) onSelectLanguage(opt.code);
+                              else if (opt.code !== language) onToggleLanguage();
+                            }}
+                            aria-pressed={isSelected}
+                            className={`flex-1 flex items-center justify-center gap-1.5 min-h-[44px] rounded-xl border text-sm font-bold ${
+                              isSelected
+                                ? 'bg-primary text-white border-primary'
+                                : 'bg-surface-card text-primary border-border-strong'
+                            }`}
+                          >
+                            <span className="text-base">{opt.flag}</span>
+                            {opt.nativeLabel}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {[
+                      { icon: 'notifications', label: t.a11y.notifications, run: onOpenNotifications, badge: badgeCount },
+                      { icon: 'switch_account', label: str('Switch account', 'Kyusa Akawunti'), run: onOpenAccountModal, badge: 0 },
+                    ].map((item) => item.run && (
+                      <button
+                        key={item.icon}
+                        type="button"
+                        onClick={() => { setShowOverflow(false); item.run?.(); }}
+                        className="w-full flex items-center gap-3 px-3.5 py-2.5 min-h-[52px] text-left hover:bg-surface-container active:scale-[0.99]"
+                      >
+                        <span className="material-symbols-outlined text-[22px] text-primary shrink-0">{item.icon}</span>
+                        <span className="text-sm font-bold text-primary flex-1">{item.label}</span>
+                        {item.badge > 0 && <span className="min-w-5 h-5 px-1 rounded-full bg-error text-white font-bold text-[11px] flex items-center justify-center">{item.badge}</span>}
+                        <span className="material-symbols-outlined text-[20px] text-text-muted shrink-0">chevron_right</span>
+                      </button>
+                    ))}
                     {onOpenHelp && (
                       <button
                         type="button"
@@ -271,33 +286,6 @@ export const TopAppBar: React.FC<TopAppBarProps> = ({
                       </button>
                     ))}
 
-                    <div className="mt-1.5 px-3.5 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wide text-text-muted border-t border-border-line">
-                      {t.a11y.language}
-                    </div>
-                    <div className="flex gap-2 px-3.5 pb-2">
-                      {LANGUAGE_OPTIONS.map((opt) => {
-                        const isSelected = opt.code === language;
-                        return (
-                          <button
-                            key={opt.code}
-                            type="button"
-                            onClick={() => {
-                              if (onSelectLanguage) onSelectLanguage(opt.code);
-                              else if (opt.code !== language) onToggleLanguage();
-                            }}
-                            aria-pressed={isSelected}
-                            className={`flex-1 flex items-center justify-center gap-1.5 min-h-[44px] rounded-xl border text-sm font-bold ${
-                              isSelected
-                                ? 'bg-primary text-white border-primary'
-                                : 'bg-surface-card text-primary border-border-strong'
-                            }`}
-                          >
-                            <span className="text-base">{opt.flag}</span>
-                            {opt.nativeLabel}
-                          </button>
-                        );
-                      })}
-                    </div>
                   </div>
                 </div>
               </>

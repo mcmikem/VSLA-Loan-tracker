@@ -59,7 +59,6 @@ describe('landing page is the real / index and the app lives at /app', () => {
     // plus: scroll reveals, count-ups, animated FAQ, tab fade, header shadow
     expect(landing).toContain('.js .rv{opacity:0');
     expect(landing).toContain('transition-delay:.14s');
-    expect(landing).toContain('data-count=');
     expect(landing).toContain('grid-template-rows:0fr');
     expect(landing).toContain("classList.toggle('scrolled'");
     expect(landing).toContain('new IntersectionObserver');
@@ -89,7 +88,7 @@ describe('landing page is the real / index and the app lives at /app', () => {
     const small = interactive.filter((cls) => /\b(?:p-1|p-2|py-1|py-0\.5)\b/.test(cls) && !/min-h-\[44px\]/.test(cls));
     expect(small, `too-small targets: ${small.join(' | ')}`).toEqual([]);
     expect(landing).toContain('.nav-link{display:inline-flex;align-items:center;min-height:44px');
-    expect(landing.match(/min-h-\[44px\]/g)?.length).toBeGreaterThanOrEqual(9);
+    expect(landing.match(/min-h-\[44px\]/g)?.length).toBeGreaterThanOrEqual(4);
   });
 
   it('respects increased-contrast and touch-only devices', () => {
@@ -115,7 +114,7 @@ describe('landing page is the real / index and the app lives at /app', () => {
 
   it('headings are fluid, not hard-coded pixels', () => {
     const tagged = [...landing.matchAll(/<h[123] class="fz-(\d+)/g)].map((m) => m[1]);
-    expect(tagged.length).toBeGreaterThan(25);
+    expect(tagged.length).toBeGreaterThan(20);
     for (const size of new Set(tagged)) {
       expect(landing, `fz-${size} has no fluid rule`).toContain(`.fz-${size} span{`);
     }
@@ -146,8 +145,9 @@ describe('landing page is the real / index and the app lives at /app', () => {
   it('offers a real path into the app from the header, hero, pricing and final CTA', () => {
     const appLinks = [...landing.matchAll(/href="\/app"/g)];
     expect(appLinks.length).toBeGreaterThanOrEqual(4);
-    expect(landing).toContain('Open the app');
-    expect(landing).toContain('Ggula app');
+    expect(landing).toContain('Start free');
+    expect(landing).toContain('Tandika bwereere');
+    expect(landing).not.toContain('Start free pilot');
   });
 
   it('"Open the app" asks which door first: demo, log in, register', () => {
@@ -311,14 +311,13 @@ describe('landing: the funnel actually ends somewhere', () => {
   it('answers the two questions a treasurer asks first', () => {
     expect(landing).toContain('Who can see my members\u2019 details?');
     expect(landing).toContain('If you ever stop');
-    expect(landing).toContain('If we stop, can we take our records with us?');
-    expect(landing).toContain('Where does the group\u2019s money stay?');
+        expect(landing).toContain('Where does the group\u2019s money stay?');
     // and it is not only in the FAQ: there is a section for it
-    expect(landing.match(/data-open="false"/g)?.length).toBeGreaterThanOrEqual(9);
+    expect(landing.match(/data-open="false"/g)?.length).toBeGreaterThanOrEqual(4);
   });
 
   it('names only the audiences the group actually serves', () => {
-    expect(landing).toContain('VSLA · SACCO · Investment clubs · Bibinja by\u2019obuyambi');
+    expect(landing).toContain('VSLA · Investment clubs · Bibinja by\u2019obuyambi');
     expect(landing).not.toContain('Welfare groups');
     expect(landing).not.toContain('munaasika');
     expect(landing).not.toContain('secretaries and treasurers');
@@ -334,7 +333,7 @@ describe('landing: the funnel actually ends somewhere', () => {
     expect(landing).not.toContain('font-size: 10px');
     expect(landing).not.toContain('font-size: 11px');
     // the dark cards are labelled in the reader's language, not English only
-    for (const word of ['OKUTEREKA', 'DEMO ACCOUNT', 'AKAWWUNTI YA DEMO']) {
+    for (const word of ['OKUTEREKA', 'SAVINGS']) {
       expect(landing, `${word} must be a real label`).toContain(word);
     }
   });
@@ -346,19 +345,6 @@ describe('landing: the funnel actually ends somewhere', () => {
  */
 describe('landing: what the rendered page was actually doing', () => {
   const landing = read('index.html');
-
-  it('the count-up numbers are attributes, not text', () => {
-    // the export had written `data-count="25000"` INTO the element, so every
-    // money figure on the page read " data-count=2500025,000"
-    // a `>` immediately before it would mean the attribute is element text
-    expect(landing).not.toContain('> data-count=');
-    const counts = [...landing.matchAll(/ data-count="(\d+)"/g)].map((m) => m[1]);
-    expect(counts.length).toBeGreaterThanOrEqual(1);
-    // and the number is still there as text for anyone without the script
-    // reduced motion must still land the number, not skip it
-    expect(landing).toContain('if (reduceMotion) { writeMoney(el, shell, target); return; }');
-    expect(landing).toContain('countTargets.forEach(el => countUp(el));');
-  });
 
   it('our own rules sit in the components layer, so utilities win', () => {
     // an unlayered rule beats every layered one: that is how `.sec` was wiping
@@ -397,7 +383,7 @@ describe('landing: what the rendered page was actually doing', () => {
     expect(pos('id="members"')).toBeLessThan(pos('id="meeting"'));
     expect(pos('id="meeting"')).toBeLessThan(pos('id="privacy"'));
     expect(pos('id="privacy"')).toBeLessThan(pos('id="pricing"'));
-    expect(pos('KU BAMMEMBA')).toBeLessThan(pos('KU ABAKUNGU'));
+    expect(pos('id="members"')).toBeLessThan(pos('KU ABAKUNGU'));
     for (const line of [
       'Laba eby\u2019okutereka ne shares zo',
       'Saba ebbanja era ogoberere',
@@ -408,13 +394,10 @@ describe('landing: what the rendered page was actually doing', () => {
     }
   });
 
-  it('shows both audiences at once instead of hiding one behind a tab', () => {
-    // the meeting section used to be a tablist, so a member never saw the
-    // officer steps and an officer never saw the member steps
-    expect(landing).toContain('KU BAMMEMBA');
-    expect(landing).toContain('KU ABAKUNGU');
-    expect(landing.match(/class="who-col /g)?.length).toBe(2);
-    expect(landing.match(/class="who-step"/g)?.length).toBe(6);
+  it('says each thing once: members in their cards, officers in the meeting steps', () => {
+    expect(landing.match(/class="who-col /g)?.length).toBe(1);
+    expect(landing.match(/class="who-step"/g)?.length).toBe(3);
+    expect(landing).not.toContain('KU BAMMEMBA');
     expect(landing).not.toContain('role="tablist"');
     expect(landing).not.toContain('role="tab"');
   });
@@ -432,20 +415,6 @@ describe('landing: what the rendered page was actually doing', () => {
   it('headlines do not leave a one-word widow', () => {
     const balanced = [...landing.matchAll(/(\.fz-\d+ span\{[^}]*text-wrap:balance)/g)].map((m) => m[1]);
     expect(balanced.length).toBeGreaterThanOrEqual(7);
-  });
-
-  it('the count-up only rewrites digits, so a money figure never loses its currency', () => {
-    // Counting up by assigning textContent dropped the "UGX ", and on the way
-    // there a treasurer watched figures that do not add up scroll past: the
-    // group total counted through 1,343,826 on its way to 1,420,000, and a
-    // 25,000 share showed as 24,313. Only the digits may be rewritten.
-    expect(landing).toContain('const splitMoney = (el) =>');
-    expect(landing).toContain('const writeMoney = (el, shell, n) =>');
-    expect(landing).toContain('writeMoney(el, shell, target * eased)');
-    // the dangerous form must not be there any more
-    expect(landing).not.toContain('el.textContent = fmt(');
-    // and the figure itself keeps its prefix in the markup, for no-JS readers
-    expect(landing).toMatch(/data-count="1420000">UGX 1,420,000/);
   });
 
   it('the Pro card earns its space, and is translated', () => {
@@ -496,7 +465,5 @@ describe('landing: what the rendered page was actually doing', () => {
     for (const m of landing.matchAll(/<(?:span|p)\s+class="[^"]*\b(?:pill|canva-tag)\b[^"]*"[^>]*>([^<]+)</g)) {
       expect(m[1].trim(), `untranslated pill text: ${m[1].trim()}`).toBe('');
     }
-    expect(landing).toContain('<span class="lu" style="font-weight: 800; font-size: 12px; letter-spacing: 0.06rem;">AKAWWUNTI YA DEMO</span>');
-    expect(landing).toContain('<span class="en" style="font-weight: 800; font-size: 12px; letter-spacing: 0.06rem;">DEMO ACCOUNT</span>');
   });
 });

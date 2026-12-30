@@ -10,7 +10,7 @@
  */
 import { getSeedForGroup, resolveGroupId } from '../lib/_seed.js';
 import { cors, rateLimit } from '../lib/_lib.js';
-import { actorName, requireGroup, requireRole } from '../lib/_auth.js';
+import { actorName, keepStoredPins, requireGroup, requireRole } from '../lib/_auth.js';
 import { loadGroup, saveGroup } from '../lib/_db.js';
 
 /** Exports never carry secrets — strip account PINs (hashes included). */
@@ -79,7 +79,8 @@ async function handleRestore(req, res) {
     return res.status(400).json({ error: 'Invalid backup structure: missing members array' });
   }
   restoredData.groupId = groupId;
-  const saved = await saveGroup(groupId, restoredData);
+  const current = await loadGroup(groupId).catch(() => null);
+  const saved = await saveGroup(groupId, keepStoredPins(restoredData, current));
   res.setHeader('x-vsla-actor', actorName(req, session));
   return res.status(200).json({
     success: true, groupId,

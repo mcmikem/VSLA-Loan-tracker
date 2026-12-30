@@ -215,3 +215,17 @@ export function migratePlaintextPins<T extends PinAccount>(accounts: T[]): { acc
   });
   return { accounts: next, migrated };
 }
+
+/**
+ * The server blanks other people's PINs on a member's phone. On a phone the
+ * group shares, officers' PINs already stored there must survive that, or
+ * nobody could sign in as an officer without a network.
+ */
+export function keepKnownPins<T extends { groupId?: string; availableAccounts?: PinAccount[] }>(incoming: T, previous: T | null): T {
+  if (!previous || previous.groupId !== incoming?.groupId || !incoming?.availableAccounts) return incoming;
+  const known = new Map((previous.availableAccounts || []).map((a) => [a.id, a.pin]));
+  return {
+    ...incoming,
+    availableAccounts: incoming.availableAccounts.map((a) => (!a.pin && known.get(a.id) ? { ...a, pin: known.get(a.id) } : a)),
+  };
+}
