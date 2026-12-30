@@ -19,7 +19,7 @@ export interface ApprovalCodeResult {
 interface ApprovalsQueueViewProps {
   approvals: ApprovalItem[];
   /** Returns an error message, or null when the key turned. */
-  onApprove: (id: string, payoutMethod?: string, key?: { officerId: string; pin: string }) => string | null;
+  onApprove: (id: string, payoutMethod?: string, key?: { officerId: string; pin: string }) => string | null | Promise<string | null>;
   onRequestApprovalCode: (id: string, officerId: string) => Promise<ApprovalCodeResult | null>;
   onApproveWithCode: (id: string, code: string, payoutMethod?: string) => Promise<string | null>;
   onConfirmPayout: (id: string, method?: string) => string | null;
@@ -67,8 +67,11 @@ export const ApprovalsQueueView: React.FC<ApprovalsQueueViewProps> = ({
   const [codeBusyId, setCodeBusyId] = useState<string | null>(null);
   const [payoutError, setPayoutError] = useState<string | null>(null);
 
+  // Most groups hold their money in the box, so offer mobile money only when
+  // the mobile-money balance can actually cover the payment.
   const payoutFor = (item: ApprovalItem) =>
-    payoutMethods[item.id] || item.provider || (item.type === 'welfare_grant' ? 'Cash' : 'MTN');
+    payoutMethods[item.id] ||
+    (momoBalance >= item.amount ? item.provider || (item.type === 'welfare_grant' ? 'Cash' : 'MTN') : 'Cash');
   const welfareAvailabilityLabel = (item: ApprovalItem) =>
     (item.welfareAvailable ?? welfareFundBalance) >= item.amount
       ? str('Available', 'Ziri')
@@ -138,11 +141,11 @@ export const ApprovalsQueueView: React.FC<ApprovalsQueueViewProps> = ({
   const keyTarget = approvals.find((a) => a.id === keyTargetId) || null;
   const codeTarget = approvals.find((a) => a.id === codeTargetId) || null;
 
-  const handleKeyConfirm = (officerId: string, pin: string): string | null => {
+  const handleKeyConfirm = async (officerId: string, pin: string): Promise<string | null> => {
     if (!keyTarget) return str('Request expired. Close it and try again.', 'Olusaba lwadde. Ggalawo era gezaako.');
     const method = payoutFor(keyTarget);
     const wasSecondKey = !!keyTarget.firstApprovedBy;
-    const err = onApprove(keyTarget.id, method, { officerId, pin });
+    const err = await onApprove(keyTarget.id, method, { officerId, pin });
     if (err) return err;
     setKeyTargetId(null);
     showToast(
@@ -448,6 +451,7 @@ export const ApprovalsQueueView: React.FC<ApprovalsQueueViewProps> = ({
                       </div>
                      </details>
 
+                     {!dualAuth && (
                      <div className="rounded-lg border border-border-line bg-canvas-bg p-2.5 space-y-2">
                        <div className="flex items-center justify-between gap-2">
                          <span className="text-[11px] font-bold text-primary">{str('Approve from another phone', 'Kkiriza okuva ku ssimu enda')}</span>
@@ -484,6 +488,7 @@ export const ApprovalsQueueView: React.FC<ApprovalsQueueViewProps> = ({
                          </div>
                        )}
                      </div>
+                     )}
                      <KeyStepper firstBy={item.firstApprovedBy} language={language} />
                     {currentUserName && item.firstApprovedBy && isSameOfficer(item, currentUserName) && (
                       <p className="text-[11px] text-status-bad-tx bg-status-bad-bg border border-red-200 rounded-lg p-2">

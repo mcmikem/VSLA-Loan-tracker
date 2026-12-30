@@ -1,7 +1,7 @@
 import { createHash, randomInt } from 'node:crypto';
 import { resolveGroupId } from '../lib/_seed.js';
 import { cors, memberCap, planOf, rateLimit, stateSchema, validate } from '../lib/_lib.js';
-import { actorName, forViewer, keepStoredPins, requireGroup, requireRole } from '../lib/_auth.js';
+import { actorName, forViewer, keepStoredPins, keepUnseenApprovals, requireGroup, requireRole } from '../lib/_auth.js';
 import { groupExists, loadGroup, saveGroup, storageInfo } from '../lib/_db.js';
 
 function isAdmin(req) {
@@ -303,7 +303,11 @@ export default async function handler(req, res) {
 
    if (req.method === 'POST') {
      const payload = req.body || {};
-     const action = String(payload.action || '').toLowerCase();
+     // The app names a loan request in the address, not the body. The two
+     // approval-code actions stay body-only: they hand the code back to
+     // whoever asked, so the app must not offer them.
+     const fromAddress = req.query?.action === 'create-loan' ? 'create-loan' : '';
+     const action = String(payload.action || fromAddress).toLowerCase();
      if (action === 'create-loan') return handleLoanRequestAction(req, res, groupId);
      if (action === 'request-code' || action === 'approve-code') {
        return handleApprovalAction(req, res, groupId, action);
@@ -350,7 +354,7 @@ export default async function handler(req, res) {
       });
     }
 
-     const saved = await saveGroup(groupId, keepStoredPins(nextState, prev));
+     const saved = await saveGroup(groupId, keepUnseenApprovals(keepStoredPins(nextState, prev), prev));
      res.setHeader('x-vsla-actor', actorName(req, session));
      return res.status(200).json({ success: true, groupId, state: publicState(saved) });
   }

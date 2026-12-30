@@ -32,6 +32,8 @@ interface CycleShareOutViewProps {
   onRecordResolution?: (resolution: SurplusResolution) => void;
   onNavigate: (screen: ScreenId) => void;
   onExecuteShareOut?: (result: ShareOutResult, key?: { officerId: string; pin: string }) => ShareOutKeyResult;
+  /** Same, but asks the server first when this phone cannot check the PIN. */
+  onShareOutKey?: (result: ShareOutResult, key: { officerId: string; pin: string }) => Promise<ShareOutKeyResult>;
   language?: Language;
 }
 
@@ -49,6 +51,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
   onRecordResolution,
   onNavigate,
   onExecuteShareOut,
+  onShareOutKey,
   language = 'EN',
 }) => {
   const [disbursalMode, setDisbursalMode] = useState<'cash' | 'momo'>('cash');
@@ -121,9 +124,11 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
   const keysPossible = twoKeyPossible(officers);
   const keyOfficers = officers.filter((o) => o.permissions?.canApproveLoans);
 
-  const handleKeyConfirm = (officerId: string, pin: string): string | null => {
+  const handleKeyConfirm = async (officerId: string, pin: string): Promise<string | null> => {
     if (!onExecuteShareOut) return 'This group cannot pay out right now.';
-    const outcome = onExecuteShareOut(result, { officerId, pin });
+    const outcome = onShareOutKey
+      ? await onShareOutKey(result, { officerId, pin })
+      : onExecuteShareOut(result, { officerId, pin });
     if (outcome.error) {
       setKeyError(outcome.error);
       return outcome.error;

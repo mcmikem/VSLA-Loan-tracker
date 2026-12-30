@@ -98,6 +98,19 @@ export function twoKeyPossible(accounts: UserAccount[] | undefined): boolean {
 
 // ---------- verifying the officer actually holding the phone ----------
 
+/** What an officer typed, and whether the server has already vouched for it. */
+export interface OfficerKey {
+  officerId: string;
+  pin: string;
+  serverVerified?: boolean;
+}
+
+/** True when this phone holds nothing it can check the PIN against. */
+export function needsServerPinCheck(account?: UserAccount): boolean {
+  const stored = String(account?.pin || '');
+  return Boolean(account) && (!stored || stored.startsWith('hash:'));
+}
+
 export type OfficerKeyCode = 'unknown' | 'secure' | 'wrong' | 'default' | 'not-approved';
 
 /**
@@ -119,7 +132,7 @@ export function verifyOfficerKey(
   accounts: UserAccount[] | undefined,
   officerId: string,
   pin: string,
-  options: { requireApprover?: boolean; language?: Language } = {}
+  options: { requireApprover?: boolean; language?: Language; serverVerified?: boolean } = {}
 ): OfficerKeyResult {
   const language = options.language || 'EN';
   const account = (accounts || []).find((a) => a.id === officerId);
@@ -131,6 +144,8 @@ export function verifyOfficerKey(
     error: officerKeyErrorMessage(code, name, language),
   });
   if (options.requireApprover && !account.permissions?.canApproveLoans) return fail('not-approved');
+  // The server already checked a PIN this phone cannot check itself.
+  if (options.serverVerified) return { ok: true, name };
   // The server's scrypt format cannot be checked in the browser, so an account
   // that signs in securely must be approved from the signed-in session.
   if (String(account.pin || '').startsWith('hash:')) return fail('secure');

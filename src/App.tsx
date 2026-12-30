@@ -64,6 +64,8 @@ import {
   applyPending,
   buildPending,
   canManageOfficers,
+  soloOfficerAdd,
+  approverCount,
   checkOfficerChange,
   pendingStillValid,
 } from './utils/officers';
@@ -88,6 +90,8 @@ import {
   shareOutForCycle,
   twoKeyPossible,
   verifyOfficerKey,
+  needsServerPinCheck,
+  OfficerKey,
 } from './utils/dualApproval';
 import { mergePhotosIntoRestored, stripPhotosForSnapshot } from './utils/photo';
 import { isDefaultPin, migratePlaintextPins, keepKnownPins } from './utils/pin';
@@ -402,6 +406,13 @@ export function App() {
     }
   }, [currentGroupId]);
 
+  // Members ask for loans from their own phones: look again whenever an
+  // officer opens the screens that show waiting requests.
+  useEffect(() => {
+    if (!getSessionToken()) return;
+    if (currentScreen === 'approvals' || currentScreen === 'home') void fetchStateFromServer();
+  }, [currentScreen, fetchStateFromServer]);
+
   // Persist to Server and LocalStorage
   const persistState = useCallback(async (rawState: VSLAState) => {
     // Write-ahead: the journal is written BEFORE the state key, so a phone
@@ -513,11 +524,11 @@ export function App() {
       const data = await res.json();
       if (res.ok && data.success) {
         await fetchGroupsList();
-        if (data.state) applyState({ ...data.state, pendingSync: false }, data.groupId);
         // Sessionless (welcome gate): sign straight in with the PIN just set.
         if (!getSessionToken() && data.account?.id) {
           await loginWithCredentials(data.groupId, data.account.id, payload.adminPin, data.group?.name);
         }
+        if (data.state) applyState({ ...data.state, pendingSync: false }, data.groupId);
         return { success: true, group: data.group, inviteCode: data.group?.inviteCode };
       } else {
         return { success: false, error: data.error || 'Failed to create savings group' };
@@ -582,18 +593,19 @@ export function App() {
       const data = await res.json();
       if (res.ok && data.success) {
         await fetchGroupsList();
-        if (data.state) {
-          setVslaState(data.state);
-          setCurrentGroupId(data.groupId);
-          setSelectedBox(`${data.state.groupName} • ${data.state.boxIdentifier}`);
-          try {
-            localStorage.setItem('bakwata_vsla_state', JSON.stringify(data.state));
-            localStorage.setItem('bakwata_active_group_id', data.groupId);
-          } catch (e) {}
-        }
         // Sessionless (welcome gate): sign straight in with the PIN just set.
         if (!getSessionToken() && data.account?.id) {
           await loginWithCredentials(data.groupId, data.account.id, payload.pin, data.groupName);
+        }
+        if (data.state) {
+          const joined = adoptState(data.state);
+          setVslaState(joined);
+          setCurrentGroupId(data.groupId);
+          setSelectedBox(`${joined.groupName} • ${joined.boxIdentifier}`);
+          try {
+            localStorage.setItem('bakwata_vsla_state', JSON.stringify(joined));
+            localStorage.setItem('bakwata_active_group_id', data.groupId);
+          } catch (e) {}
         }
         return { success: true, groupName: data.groupName, memberNo: data.memberNo };
       } else {
@@ -700,13 +712,40 @@ export function App() {
   };
 
   /**
+   * Signed-in groups hold no checkable PIN for officers on this phone, so the
+   * server checks it. The token it returns is ignored: handing over the phone
+   * for a key must not switch who is signed in.
+   */
+  const checkKeyWithServer = async (key: OfficerKey): Promise<{ key: OfficerKey; error?: string }> => {
+    const account = (vslaState.availableAccounts || []).find((a) => a.id === key.officerId);
+    if (isPractice || !needsServerPinCheck(account)) return { key };
+    try {
+      const res = await apiFetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ groupId: currentGroupId, accountId: key.officerId, pin: key.pin }),
+      });
+      if (res.ok) {
+        if (key.pin === '1234') {
+          return { key, error: language === 'LU' ? 'Kyusa PIN 1234 esooke.' : 'Change the default PIN 1234 first.' };
+        }
+        return { key: { ...key, serverVerified: true } };
+      }
+      const data = await res.json().catch(() => ({}));
+      return { key, error: data.error || (language === 'LU' ? 'PIN si ntuufu.' : 'Wrong PIN.') };
+    } catch {
+      return { key, error: language === 'LU' ? 'Yunga ku yintaneeti okukebera PIN eno.' : 'Connect to the internet to check this PIN.' };
+    }
+  };
+
+  /**
    * Changing who may move money is a two-key decision: whoever can add a
    * keyholder can otherwise turn both keys on a share-out alone. Key 1 freezes
    * the exact change; key 2 from a different officer writes it.
    */
   const handleOfficerKey = (
     request: OfficerChangeRequest,
-    key: { officerId: string; pin: string }
+    key: OfficerKey
   ): string | null => {
     if (!canManageOfficers(currentUser)) {
       return language === 'LU' ? 'Abali ku kizibu naba soma okukyendereza abakozesa.' : 'Only an officer can change the officers.';
@@ -714,6 +753,7 @@ export function App() {
     const check = verifyOfficerKey(vslaState.availableAccounts, key.officerId, key.pin, {
       requireApprover: true,
       language,
+      serverVerified: key.serverVerified,
     });
     if (!check.ok) return check.error || 'Unknown officer.';
     const nowIso = new Date().toISOString();
@@ -727,6 +767,35 @@ export function App() {
       nowIso,
       id
     );
+    if (soloOfficerAdd(request.kind, vslaState.availableAccounts)) {
+      persistState(
+        withAudit(
+          {
+            ...vslaState,
+            availableAccounts: applyPending(vslaState.availableAccounts || [], pending),
+            officerChanges: [
+              ...(vslaState.officerChanges || []),
+              {
+                id,
+                at: nowIso,
+                kind: pending.kind,
+                officerId: pending.targetId,
+                officerName: pending.targetName,
+                summary: pending.summary,
+                firstKeyBy: check.name,
+                firstKeyAt: nowIso,
+                solo: true,
+              },
+            ],
+          },
+          check.name,
+          `${pending.summary} (one key)`,
+          `${check.name} was the only officer able to approve`,
+          undefined
+        )
+      );
+      return null;
+    }
     persistState(
       withAudit(
         { ...vslaState, pendingOfficerChange: pending },
@@ -739,12 +808,13 @@ export function App() {
     return null;
   };
 
-  const handlePendingOfficerKey = (key: { officerId: string; pin: string }): string | null => {
+  const handlePendingOfficerKey = (key: OfficerKey): string | null => {
     const pending = vslaState.pendingOfficerChange;
     if (!pending) return language === 'LU' ? 'Teri kintu kirindirira.' : 'There is nothing waiting for a second key.';
     const check = verifyOfficerKey(vslaState.availableAccounts, key.officerId, key.pin, {
       requireApprover: true,
       language,
+      serverVerified: key.serverVerified,
     });
     if (!check.ok) return check.error || 'Unknown officer.';
     if (sameName(pending.firstKeyBy, check.name)) {
@@ -1212,7 +1282,7 @@ export function App() {
    const handleApproveItem = (
     id: string,
     payoutMethod?: string,
-    key?: { officerId: string; pin: string }
+    key?: OfficerKey
   ): string | null => {
     if (currentUser.role === 'member') return 'Members cannot approve group requests.';
     const targetItem = vslaState.approvals.find((a) => a.id === id);
@@ -1231,7 +1301,7 @@ export function App() {
     // Verify the officer holding the phone — not whoever is logged in.
     let officerName = currentUser.name;
     if (key) {
-      const check = verifyOfficerKey(vslaState.availableAccounts, key.officerId, key.pin, { language });
+      const check = verifyOfficerKey(vslaState.availableAccounts, key.officerId, key.pin, { language, serverVerified: key.serverVerified });
       if (!check.ok) return check.error || 'Unknown officer.';
       officerName = check.name;
     } else if (isDefaultPin(currentUser.pin)) {
@@ -1931,9 +2001,11 @@ export function App() {
           provider: newApproval.provider === 'Airtel' ? 'Airtel' : 'MTN',
         }).then((remote) => {
           if (remote.ok) {
-            setVslaState(remote.result.state);
+            // The server's copy names whoever last saved as the current user.
+            const adopted = adoptState(remote.result.state);
+            setVslaState(adopted);
             try {
-              localStorage.setItem('bakwata_vsla_state', JSON.stringify(remote.result.state));
+              localStorage.setItem('bakwata_vsla_state', JSON.stringify(adopted));
             } catch {}
             setIsServerConnected(true);
           }
@@ -2100,7 +2172,7 @@ export function App() {
       if (res.ok) {
         const json = await res.json();
         if (json.state) {
-          setVslaState(json.state);
+          setVslaState(adoptState(json.state));
           return;
         }
       }
@@ -2151,8 +2223,9 @@ export function App() {
       if (res.ok) {
         const json = await res.json();
         if (json.state) {
-          setVslaState(json.state);
-          localStorage.setItem('bakwata_vsla_state', JSON.stringify(json.state));
+          const adopted = adoptState(json.state);
+          setVslaState(adopted);
+          localStorage.setItem('bakwata_vsla_state', JSON.stringify(adopted));
           return;
         }
       }
@@ -2189,7 +2262,7 @@ export function App() {
    */
   const handleExecuteShareOut = (
     result: ShareOutResult,
-    key?: { officerId: string; pin: string }
+    key?: OfficerKey
   ): ShareOutKeyResult => {
     if (currentUser.role === 'member') {
       return { error: language === 'LU' ? 'Abakiise tebafuna okugaba emigabo.' : 'Members cannot run a share-out.' };
@@ -2222,6 +2295,7 @@ export function App() {
     const check = verifyOfficerKey(vslaState.availableAccounts, key.officerId, key.pin, {
       requireApprover: true,
       language,
+      serverVerified: key.serverVerified,
     });
     if (!check.ok) return { error: check.error || 'Unknown officer.' };
 
@@ -3178,6 +3252,7 @@ export function App() {
             isOnline={isServerConnected}
             showLocalOnly={showLocalOnlyBanner}
             hasMembers={vslaState.members.length > 1}
+            hasSecondOfficer={approverCount(vslaState.availableAccounts) >= 2}
             hasMet={vslaState.recentMeetingsCount > 0}
             hasBackup={(vslaState.snapshots || []).length > 0}
           />
@@ -3270,8 +3345,14 @@ export function App() {
             currentUser={currentUser}
             pending={vslaState.pendingOfficerChange}
             changeLog={vslaState.officerChanges || []}
-            onOfficerKey={handleOfficerKey}
-            onPendingOfficerKey={handlePendingOfficerKey}
+            onOfficerKey={async (request, key) => {
+              const checked = await checkKeyWithServer(key);
+              return checked.error || handleOfficerKey(request, checked.key);
+            }}
+            onPendingOfficerKey={async (key) => {
+              const checked = await checkKeyWithServer(key);
+              return checked.error || handlePendingOfficerKey(checked.key);
+            }}
             currentUserId={currentUser.id}
             authEnforced={authEnforced}
             onSwitchAccount={handleSwitchAccount}
@@ -3387,7 +3468,11 @@ export function App() {
          {currentScreen === 'approvals' && currentUser.role !== 'member' && (
           <ApprovalsQueueView
              approvals={vslaState.approvals}
-             onApprove={handleApproveItem}
+             onApprove={async (id, method, key) => {
+               if (!key) return handleApproveItem(id, method);
+               const checked = await checkKeyWithServer(key);
+               return checked.error || handleApproveItem(id, method, checked.key);
+             }}
              onRequestApprovalCode={handleRequestApprovalCode}
              onApproveWithCode={handleApproveWithCode}
              onConfirmPayout={handleConfirmPayout}
@@ -3498,6 +3583,10 @@ export function App() {
             shareOutApproval={vslaState.shareOutApproval}
             onRecordResolution={handleRecordSurplusResolution}
             onExecuteShareOut={handleExecuteShareOut}
+            onShareOutKey={async (result, key) => {
+              const checked = await checkKeyWithServer(key);
+              return checked.error ? { error: checked.error } : handleExecuteShareOut(result, checked.key);
+            }}
           />
         )}
 

@@ -191,6 +191,13 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
 
   useEffect(() => {
     try {
+      // A closed meeting is not a draft: keeping it would reopen the result
+      // screen and hide the next meeting.
+      if (draft.completed) {
+        localStorage.removeItem(draftKey(groupId));
+        window.scrollTo(0, 0);
+        return;
+      }
       localStorage.setItem(draftKey(groupId), JSON.stringify(draft));
     } catch {
       /* offline */
@@ -389,6 +396,54 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
       {label}
     </button>
   );
+
+  if (draft.completed) {
+    return (
+      <main className="w-full max-w-lg mx-auto px-4 pt-4 pb-14 flex-1">
+              <div className="bg-[#DCFCE7] border border-secondary rounded-xl p-4 text-center space-y-2">
+            <p className="font-bold text-[#166534] text-sm">{str(`Meeting #${meetingNo - 1} closed!`, 'Olukuŋŋaana luggaddwa!')}</p>
+            <p className="text-[11px] text-[#166534] leading-relaxed">
+              {str(
+                'Paper still counts: stamp the paper passbooks, then keep the downloaded backup + recovery sheet INSIDE the metal box.',
+                'Ekitabo ky’empapula kikyalina amakulu: temamu sitampu, oteeke fayiro ekoppebwa mu Ebokisi.'
+              )}
+            </p>
+            {!backupDone && (
+              <>
+                <p className="text-[11px] font-bold text-[#92400E]">
+                  {str('The backup file did not download. The books live on this phone only until you save a copy.', 'Fayiro tekoppebwa. Kozesa wansi.')}
+                </p>
+                {stepBtn(str('Download backup file (required)', 'Koppa fayiro (kyetaagisa)'), () => {
+                  if (lastSealed) {
+                    try {
+                      onDownloadBackup(lastSealed);
+                      setBackupDone(true);
+                    } catch {
+                      /* retry */
+                    }
+                  }
+                })}
+              </>
+            )}
+            {stepBtn(
+              backupDone ? str('Back to Home', 'Ddayo awaka') : str('Back to Home (download backup first)', 'Ddayo awaka (sooka okoppe)'),
+              () => { if (backupDone) onNavigate('home'); },
+              true,
+              !backupDone
+            )}
+            {backupDone && (
+              <button
+                type="button"
+                onClick={() => onNavigate('audio_broadcast')}
+                className="w-full min-h-[48px] rounded-lg font-bold text-sm bg-white border border-secondary text-secondary active:scale-[0.99]"
+              >
+                {str('Send SMS reminders to debtors →', 'Weereza SMS eri abeebbanja →')}
+              </button>
+            )}
+          </div>
+      </main>
+    );
+  }
 
   return (
     <main className="w-full max-w-lg mx-auto px-4 pt-4 pb-14 flex-1 space-y-4">
@@ -948,51 +1003,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               </div>
             );
           })()}
-          {draft.completed
-            ? (
-              <div className="bg-[#DCFCE7] border border-secondary rounded-xl p-4 text-center space-y-2">
-                <p className="font-bold text-[#166534] text-sm">{str(`Meeting #${meetingNo - 1} closed!`, 'Olukuŋŋaana luggaddwa!')}</p>
-                <p className="text-[11px] text-[#166534] leading-relaxed">
-                  {str(
-                    'Paper still counts: stamp the paper passbooks, then keep the downloaded backup + recovery sheet INSIDE the metal box.',
-                    'Ekitabo ky’empapula kikyalina amakulu: temamu sitampu, oteeke fayiro ekoppebwa mu Ebokisi.'
-                  )}
-                </p>
-                {!backupDone && (
-                  <>
-                    <p className="text-[11px] font-bold text-[#92400E]">
-                      {str('The backup file did not download. The books live on this phone only until you save a copy.', 'Fayiro tekoppebwa. Kozesa wansi.')}
-                    </p>
-                    {stepBtn(str('Download backup file (required)', 'Koppa fayiro (kyetaagisa)'), () => {
-                      if (lastSealed) {
-                        try {
-                          onDownloadBackup(lastSealed);
-                          setBackupDone(true);
-                        } catch {
-                          /* retry */
-                        }
-                      }
-                    })}
-                  </>
-                )}
-                {stepBtn(
-                  backupDone ? str('Back to Home', 'Ddayo awaka') : str('Back to Home (download backup first)', 'Ddayo awaka (sooka okoppe)'),
-                  () => { if (backupDone) onNavigate('home'); },
-                  true,
-                  !backupDone
-                )}
-                {backupDone && (
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('audio_broadcast')}
-                    className="w-full min-h-[48px] rounded-lg font-bold text-sm bg-white border border-secondary text-secondary active:scale-[0.99]"
-                  >
-                    {str('Send SMS reminders to debtors →', 'Weereza SMS eri abeebbanja →')}
-                  </button>
-                )}
-              </div>
-            )
-            : stepBtn(
+          {stepBtn(
               draft.gapFirstBy && difference !== 0 && gapNeedsSecondKey(Math.abs(difference))
                 ? str(`Second officer: close`, `Omukulu ow'okubiri: ggalawo`)
                 : str('Close meeting', 'Ggalawo olukuŋŋaana'),
@@ -1004,7 +1015,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
       )}
 
       {/* Footer nav */}
-      {draft.step > 0 && !draft.completed && (
+      {draft.step > 0 && (
         <button type="button" onClick={() => patch({ step: draft.step - 1 })} className="w-full text-xs font-bold text-text-muted underline">
           ← {str('Back', 'Ddayo')}
         </button>

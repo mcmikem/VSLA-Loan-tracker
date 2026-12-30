@@ -12,6 +12,7 @@ import {
   OfficerChangeRequest,
   describeOfficerChangeKeys,
   approverCount,
+  soloOfficerAdd,
   canManageOfficers,
   checkOfficerChange,
 } from '../utils/officers';
@@ -29,11 +30,11 @@ interface UsersViewProps {
   /** The signed-in account — only officers may change the roster. */
   currentUser?: UserAccount;
   /** Turns key 1. Returns an error message, or null. */
-  onOfficerKey?: (request: OfficerChangeRequest, key: { officerId: string; pin: string }) => string | null;
+  onOfficerKey?: (request: OfficerChangeRequest, key: { officerId: string; pin: string }) => string | null | Promise<string | null>;
   /** An authority change waiting for its second key. */
   pending?: PendingOfficerChange;
   /** Turns key 2. Returns an error message, or null. */
-  onPendingOfficerKey?: (key: { officerId: string; pin: string }) => string | null;
+  onPendingOfficerKey?: (key: { officerId: string; pin: string }) => string | null | Promise<string | null>;
   /** Every completed authority change, newest last. */
   changeLog?: OfficerChangeRecord[];
 }
@@ -90,7 +91,9 @@ const AuthorityCheck: React.FC<{
       className="w-full min-h-[48px] rounded-lg bg-primary-container text-white font-bold text-xs flex items-center justify-center gap-1.5"
     >
       <span className="material-symbols-outlined text-base">key</span>
-      {`Two keys to ${check.summary.toLowerCase()}`}
+      {soloOfficerAdd(request.kind, request.accounts)
+        ? str('Add this officer', 'Yongera omukozesa')
+        : `Two keys to ${check.summary.toLowerCase()}`}
     </button>
   );
 };
@@ -434,7 +437,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
                           </button>
                         </div>
                       </div>
-                      {(!a.phone || a.pin === '1234' || String(a.pin).startsWith('hash:')) && (
+                      {(!a.phone || a.pin === '1234') && (
                         <button
                           type="button"
                           onClick={() => startEdit(a)}
@@ -577,9 +580,9 @@ export const UsersView: React.FC<UsersViewProps> = ({
         officers={accounts.filter((a) => a.role !== 'member' && (!pending || a.name !== pending.firstKeyBy))}
         excludeName={pending?.firstKeyBy}
         onCancel={() => setSecondKeyOpen(false)}
-        onConfirm={(officerId, pin) => {
+        onConfirm={async (officerId, pin) => {
           if (!onPendingOfficerKey) return 'This group cannot change the officers right now.';
-          const err = onPendingOfficerKey({ officerId, pin });
+          const err = await onPendingOfficerKey({ officerId, pin });
           if (err) {
             setKeyError(err);
             return err;
@@ -594,7 +597,9 @@ export const UsersView: React.FC<UsersViewProps> = ({
       <ApprovalsKeyModal
         isOpen={!!keyRequest}
         language={language}
-        keyLabel={str('Key 1/2 — change the officers', 'Kisumuluzo 1/2 — kikyendereza abakozesa')}
+        keyLabel={keyRequest && soloOfficerAdd(keyRequest.kind, accounts)
+          ? str('Your PIN — add the officer', 'PIN yo — yongera omukozesa')
+          : str('Key 1/2 — change the officers', 'Kisumuluzo 1/2 — kikyendereza abakozesa')}
         memberLine={checkOfficerChange(keyRequest || { kind: 'add', actor: currentUser as UserAccount, accounts }).summary}
         amountText={str('AUTHORITY', 'OBUWALE')}
         officers={(checkOfficerChange(keyRequest || { kind: 'add', actor: currentUser as UserAccount, accounts }).secondKeyOptions.length
@@ -604,14 +609,16 @@ export const UsersView: React.FC<UsersViewProps> = ({
           setKeyRequest(null);
           setKeyError(null);
         }}
-        onConfirm={(officerId, pin) => {
+        onConfirm={async (officerId, pin) => {
           if (!keyRequest) return 'Nothing to approve.';
-          const err = onOfficerKey(keyRequest, { officerId, pin });
+          const err = await onOfficerKey(keyRequest, { officerId, pin });
           if (err) {
             setKeyError(err);
             return err;
           }
-          setNotice(checkOfficerChange(keyRequest).summary + ' — ' + str('done', 'ekikiddwe'));
+          setNotice(checkOfficerChange(keyRequest).summary + ' — ' + (soloOfficerAdd(keyRequest.kind, keyRequest.accounts)
+            ? str('done', 'ekikiddwe')
+            : str('key 1 of 2. A different officer must now turn key 2.', 'kisumuluzo 1 ku 2. Omukulu omulala ayoole ekyokubiri.')));
           setKeyError(null);
           setKeyRequest(null);
           setEditingId(null);

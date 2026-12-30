@@ -318,6 +318,8 @@ export interface OfficerChangeRecord {
   firstKeyAt: string;
   secondKeyBy?: string;
   secondKeyAt?: string;
+  /** Recorded on one key because there was no second approver to ask. */
+  solo?: boolean;
 }
 
 /** Two-key record for a share-out: who turned key 1, who released the money. */

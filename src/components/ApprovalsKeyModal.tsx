@@ -13,7 +13,7 @@ interface ApprovalsKeyModalProps {
   excludeName?: string;
   onCancel: () => void;
   /** Returns an error message, or null when the key turned. */
-  onConfirm: (officerId: string, pin: string) => string | null;
+  onConfirm: (officerId: string, pin: string) => string | null | Promise<string | null>;
 }
 
 /**
@@ -40,12 +40,14 @@ export const ApprovalsKeyModal: React.FC<ApprovalsKeyModalProps> = ({
   );
   const [pin, setPin] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const str = (en: string, lu: string) => language === 'LU' ? lu : en;
 
   if (!isOpen) return null;
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy) return;
     if (!officerId) {
       setError('Pick the officer holding the phone.');
       return;
@@ -54,7 +56,9 @@ export const ApprovalsKeyModal: React.FC<ApprovalsKeyModalProps> = ({
       setError('Enter that officer’s 4–8 digit PIN.');
       return;
     }
-    const err = onConfirm(officerId, pin);
+    setBusy(true);
+    const err = await onConfirm(officerId, pin);
+    setBusy(false);
     if (err) {
       setError(err);
       setPin('');
@@ -153,6 +157,7 @@ export const ApprovalsKeyModal: React.FC<ApprovalsKeyModalProps> = ({
           </button>
           <button
             type="submit"
+            disabled={busy}
             className="flex-[2] py-3 bg-secondary text-white text-sm font-bold rounded-xl shadow"
           >
             Confirm — turn {keyLabel.split('—')[0].trim()}

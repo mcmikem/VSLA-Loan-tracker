@@ -66,6 +66,7 @@ interface HomeViewProps {
   showLocalOnly?: boolean;
   /** First-run checklist progress (officer home only). */
   hasMembers?: boolean;
+  hasSecondOfficer?: boolean;
   hasMet?: boolean;
   hasBackup?: boolean;
 }
@@ -109,6 +110,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   isOnline = true,
   showLocalOnly = false,
   hasMembers = false,
+  hasSecondOfficer = true,
   hasMet = false,
   hasBackup = false,
 }) => {
@@ -152,6 +154,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     })();
     const checklist = [
       { done: hasMembers, label: str('Add members', 'Yongera omukiise'), screen: 'member_passbook' as ScreenId },
+      { done: hasSecondOfficer, label: str('Add a second officer (needed for loans)', 'Yongera omukulu ow’okubiri (ku byewolo)'), screen: 'users' as ScreenId },
       { done: hasMet, label: str('Run the first meeting', 'Kola olukuŋŋaana olusooka'), screen: 'meeting_wizard' as ScreenId },
       { done: hasBackup, label: str('Save a backup', 'Tereka kkopi y’ebitabo'), screen: 'backup' as ScreenId },
     ];

@@ -31,6 +31,8 @@ export interface OfficerChange {
   firstKeyAt: string;
   secondKeyBy?: string;
   secondKeyAt?: string;
+  /** Recorded on one key because there was no second approver to ask. */
+  solo?: boolean;
 }
 
 export const OFFICER_ROLES: { id: UserAccount['role']; label: string; labelLu: string }[] = [
@@ -84,6 +86,15 @@ export const EMPTY_OFFICER: NewOfficerDraft = {
   canDisburseWelfare: false,
   canManageBackups: false,
 };
+
+/**
+ * With fewer than two approvers there is nobody to turn a second key, so the
+ * one officer adds the next on their own PIN. Without this a new group could
+ * never reach two, and so never approve a loan.
+ */
+export function soloOfficerAdd(kind: OfficerChangeKind, accounts: UserAccount[] | undefined): boolean {
+  return kind === 'add' && approverCount(accounts) < 2;
+}
 
 /**
  * How many officers could still turn a key once a change is written. The
@@ -155,7 +166,7 @@ export function checkOfficerChange(request: OfficerChangeRequest): OfficerChange
   if (!otherOfficers.length && kind !== 'add') {
     problems.push('There is no other officer to turn the second key.');
   }
-  if (request.firstKeyBy && !otherOfficers.some((o) => !sameName(o.name, request.firstKeyBy))) {
+  if (request.firstKeyBy && !soloOfficerAdd(kind, accounts) && !otherOfficers.some((o) => !sameName(o.name, request.firstKeyBy))) {
     problems.push('The second key must come from an officer other than the one who turned key 1.');
   }
 
@@ -264,7 +275,9 @@ export function applyOfficerChange(
 }
 
 export const describeOfficerChangeKeys = (change: OfficerChange): string =>
-  change.secondKeyBy
+  change.solo
+    ? `1 key — ${change.firstKeyBy} was the only officer able to approve`
+    : change.secondKeyBy
     ? `2/2 — ${change.firstKeyBy} then ${change.secondKeyBy}`
     : `1/2 — ${change.firstKeyBy} is waiting for a different officer`;
 
