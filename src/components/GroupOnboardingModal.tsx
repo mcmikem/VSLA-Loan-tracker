@@ -48,7 +48,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
     name: '',
     boxIdentifier: '',
     location: '',
-     meetingDay: language === 'LU' ? 'Buli lwa kukya 4:00 PM' : 'Every Friday 4:00 PM',
+     meetingDay: language === 'LU' ? 'Buli Lwakutaano 4:00 PM' : 'Every Friday 4:00 PM',
     sharePrice: 10000,
     welfareMonthly: 5000,
     cycleDurationMonths: 10,
@@ -84,15 +84,15 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
     e.preventDefault();
     setFeedbackError(null);
     if (!regForm.name.trim()) {
-      setFeedbackError(str('Please provide a savings group or association name.', 'Londa erinnya ly\'ekibiina ky\'ensimbi kwa mukwayama.'));
+      setFeedbackError(str('Please provide a savings group or association name.', 'Wandiika erinnya ly’ekibiina.'));
       return;
     }
     if (!regForm.adminName.trim() || regForm.adminPhone.trim().length < 8) {
-      setFeedbackError(str('Please provide the General Secretary / Admin name and phone number.', 'Londa erinnya n\'enamba y\'essimu y\'Omuwandiisi / Admin.'));
+      setFeedbackError(str('Please provide the General Secretary / Admin name and phone number.', 'Wandiika erinnya n’ennamba y’essimu by’Omuwandiisi.'));
       return;
     }
     if (!/^\d{4}$/.test(regForm.adminPin) || regForm.adminPin === '1234') {
-      setFeedbackError(str('Choose a private 4-digit PIN that is not 1234.', 'Londa PIN ekyekuuka, ebirimu mannya 4, era tebweza 1234.'));
+      setFeedbackError(str('Choose a private 4-digit PIN that is not 1234.', 'Londa PIN ey’ekyama ya nnamba 4, etali 1234.'));
       return;
     }
 
@@ -108,10 +108,10 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
           offline: res.offline,
         });
       } else {
-        setFeedbackError(res.error || str('Failed to register group. Please check parameters.', 'Kikikwaze okwandiisa ekibiina. Kebera ebisobozesebwa.'));
+        setFeedbackError(res.error || str('Failed to register group. Please check parameters.', 'Ekibiina tekisobodde kuwandiikibwa. Kebera by’owandiise.'));
       }
     } catch (err: any) {
-      setFeedbackError(err.message || str('An unexpected error occurred during group registration.', 'Waliwo ekikyamu ekasikiriza nga kandiisa ekibiina.'));
+      setFeedbackError(err.message || str('An unexpected error occurred during group registration.', 'Waliwo ekikyamu nga tuwandiika ekibiina.'));
     } finally {
       setIsSubmitting(false);
     }
@@ -121,15 +121,15 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
     e.preventDefault();
     setFeedbackError(null);
     if (!joinForm.inviteCode.trim()) {
-      setFeedbackError(str('Please enter the group invite code from your secretary.', 'Yingiza koodi y\'ekibiina oyikoleetse Omuwandiisi.'));
+      setFeedbackError(str('Please enter the group invite code from your secretary.', 'Yingiza koodi y’ekibiina Omuwandiisi gye yakuwa.'));
       return;
     }
     if (!joinForm.memberName.trim() || joinForm.phone.trim().length < 8) {
-      setFeedbackError(str('Please enter your full name and mobile phone number.', 'Yingiza erinnya lyo eggwanga era enamba y\'essimu y\'omukozzi.'));
+      setFeedbackError(str('Please enter your full name and mobile phone number.', 'Wandiika amannya go gonna n’ennamba y’essimu yo.'));
       return;
     }
     if (!/^\d{4}$/.test(joinForm.pin) || joinForm.pin === '1234') {
-      setFeedbackError(str('Choose a private 4-digit PIN that is not 1234.', 'Londa PIN ekyekuuka, ebirimu mannya 4, era tebweza 1234.'));
+      setFeedbackError(str('Choose a private 4-digit PIN that is not 1234.', 'Londa PIN ey’ekyama ya nnamba 4, etali 1234.'));
       return;
     }
 
@@ -144,10 +144,10 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
           memberNo: res.memberNo || '01',
         });
       } else {
-        setFeedbackError(res.error || str('Could not join group. Verify the invite code with your secretary.', 'Tewali bubweru okuyingira mu kibiina. Kebera koodi n\'Omuwandiisi.'));
+        setFeedbackError(res.error || str('Could not join group. Verify the invite code with your secretary.', 'Tekisobose kwegatta ku kibiina. Kakasa koodi n’Omuwandiisi wo.'));
       }
     } catch (err: any) {
-      setFeedbackError(err.message || str('An error occurred while joining the savings group.', 'Waliwo ekikyamu nga yingira mu kibiina ky\'ensimbi.'));
+      setFeedbackError(err.message || str('An error occurred while joining the savings group.', 'Waliwo ekikyamu nga weegatta ku kibiina.'));
     } finally {
       setIsSubmitting(false);
     }
@@ -167,12 +167,12 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
             </div>
             <div>
                <h2 className="text-title-md font-bold leading-tight">{str('VSLA UG Groups', 'Ebibiina bya VSLA UG')}</h2>
-               <p className="text-[11px] text-white/80">{str('Start a group or join yours', 'Tandika ekibiina oba wegatte ku kyo')}</p>
+               <p className="text-[11px] text-white/80">{str('Start a group or join yours', 'Tandika ekibiina oba weegatte ku kyo')}</p>
             </div>
           </div>
            <button
              type="button"
-             aria-label={str('Close group onboarding', 'Ggalawo okuyingiza ekibiina')}
+             aria-label={str('Close group onboarding', 'Ggalawo awawandiikirwa ebibiina')}
              onClick={onClose}
              className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition"
           >
@@ -191,16 +191,16 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
 
             <div className="space-y-1">
               <h3 className="text-title-lg font-bold text-primary">
-                 {successInfo.type === 'created' ? str('Group Successfully Registered!', 'Ekibiina kimaze okwandiiswa!') : str('Successfully Joined Group!', 'Womuzeyo okuyingira mu kibiina!')}
+                 {successInfo.type === 'created' ? str('Group Successfully Registered!', 'Ekibiina kiwandiikiddwa!') : str('Successfully Joined Group!', 'Weegasse ku kibiina!')}
               </h3>
               <p className="text-xs text-text-muted max-w-sm">
                 {successInfo.type === 'created'
-                   ? str(`Your digital savings box for "${successInfo.groupName}" is live and ready for Meeting #1.`, `Sanduuko yo yasegula y\'ekibiina "${successInfo.groupName}" ekikola era tekibwa ku Lukuŋŋaana #1.`)
-                   : str(`You are officially registered as Member #${successInfo.memberNo} in "${successInfo.groupName}".`, `Wawandiiswa bulungi nga Omukiise #${successInfo.memberNo} mu "${successInfo.groupName}".`)}
+                   ? str(`Your digital savings box for "${successInfo.groupName}" is live and ready for Meeting #1.`, `Ebokisi y’ekibiina "${successInfo.groupName}" eri ku ssimu era yeetegekedde olukiiko olusooka.`)
+                   : str(`You are officially registered as Member #${successInfo.memberNo} in "${successInfo.groupName}".`, `Owandiikiddwa nga Mmemba #${successInfo.memberNo} mu "${successInfo.groupName}".`)}
               </p>
               {successInfo.offline && (
                 <p className="text-[11px] font-bold text-blue-900 bg-blue-50 border border-blue-200 rounded-lg p-2.5 max-w-sm">
-                   {str('No network — saved on this phone only. It will sync automatically when you\'re back online. Don\'t uninstall the app or clear its data.', 'Tewali mutimbagano — byefererwa ku ssimu eno. Bwe uzoke mulaba n\'entimbagano, bisinkana nga bwe munene. Toyoonya ku kugyako app oba okufuna ebisobozesebwa byaayo.')}
+                   {str('No network — saved on this phone only. It will sync automatically when you\'re back online. Don\'t uninstall the app or clear its data.', 'Tewali mutimbagano — kiterekeddwa ku ssimu eno yokka. Kijja kuweerezebwa nga yintaneeti ekomyewo. Toggyako App era tosangula ebigirimu.')}
                 </p>
               )}
             </div>
@@ -209,10 +209,10 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
             <div className="w-full bg-canvas-bg border border-border-strong rounded-xl p-4 space-y-2 text-left">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">
-                   {str('Group Member Invite Code', 'Koodi y\'Okuyingiza Abakiise')}
+                   {str('Group Member Invite Code', 'Koodi bammemba gye bakozesa okwegatta')}
                 </span>
                 <span className="text-[10px] text-secondary font-bold px-1.5 py-0.5 bg-secondary/10 rounded">
-                   {str('Active', 'Ekikola')}
+                   {str('Active', 'Ekozesebwa')}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2 bg-surface-card p-3 rounded-lg border border-border-line">
@@ -227,11 +227,11 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                   <span className="material-symbols-outlined text-[16px]">
                     {copiedCode ? 'done' : 'content_copy'}
                   </span>
-                   <span>{copiedCode ? str('Copied', 'Kikoppolwedde') : str('Copy', 'Koppa')}</span>
+                   <span>{copiedCode ? str('Copied', 'Ekoppeddwa') : str('Copy', 'Koppa')}</span>
                 </button>
               </div>
               <p className="text-[11px] text-text-muted">
-                 {str('Share this code with members via SMS or WhatsApp so they can join and view their passbook.', 'Gabana koodi eno eri abakiise ku SMS oba WhatsApp bayeyanga okuyingira nokulaba ppaasibuku zaabwe.')}
+                 {str('Share this code with members via SMS or WhatsApp so they can join and view their passbook.', 'Weereza bammemba koodi eno ku SMS oba WhatsApp beegatte balabe obutabo bwabwe.')}
               </p>
             </div>
 
@@ -240,7 +240,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(
                   language === 'LU'
-                   ? `*Yingira mu kibiina kyaffe ky\'ensimbi "${successInfo.groupName}"*\nKoodi y\'Ekibiina: *${successInfo.inviteCode}*\nLaba ppaasibuku ya VSLA n\'ebitabo by\'olukuŋŋaana online oba offline.`
+                   ? `*Weegatte ku kibiina kyaffe "${successInfo.groupName}"*\nKoodi y’ekibiina: *${successInfo.inviteCode}*\nLaba akatabo ko n’ebiwandiiko bya buli wiiki, ne bwe wataba yintaneeti`
                    : `*Join our savings group "${successInfo.groupName}"*\nGroup Code: *${successInfo.inviteCode}*\nAccess your digital VSLA passbook and weekly records online or offline.`
                 )}`}
                 target="_blank"
@@ -248,7 +248,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                 className="flex-1 py-2.5 px-4 bg-[#25D366] text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-xs hover:brightness-105 transition"
               >
                 <span className="material-symbols-outlined text-[18px]">share</span>
-                 {str('Share to WhatsApp', 'Gabana ku WhatsApp')}
+                 {str('Share to WhatsApp', 'Weereza ku WhatsApp')}
               </a>
               <button
                 type="button"
@@ -259,7 +259,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                 className="flex-1 py-2.5 px-4 bg-primary text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 hover:bg-primary/90 transition"
               >
                 <span className="material-symbols-outlined text-[18px]">dashboard</span>
-                 {str('Open Group Dashboard', 'Ggulawo dashboard y\'ekibiina')}
+                 {str('Open Group Dashboard', 'Ggulawo ekibiina')}
               </button>
             </div>
           </div>
@@ -297,7 +297,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                 }`}
               >
                 <span className="material-symbols-outlined text-[16px]">add_circle</span>
-                 <span>{str('Register New Group', 'Wandiisa Ekibiina Kipya')}</span>
+                 <span>{str('Register New Group', 'Wandiika ekibiina ekipya')}</span>
               </button>
               <button
                 type="button"
@@ -312,7 +312,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                 }`}
               >
                 <span className="material-symbols-outlined text-[16px]">key</span>
-                 <span>{str('Join with Code', 'Yingira ku Koodi')}</span>
+                 <span>{str('Join with Code', 'Weegatte ne koodi')}</span>
               </button>
             </div>
 
@@ -329,7 +329,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
               <div className="p-4 overflow-y-auto space-y-3 flex-1">
                 <div className="flex items-center justify-between pb-1">
                   <p className="text-xs text-text-muted">
-                     {str('Switch seamlessly between your registered community savings groups:', 'Kyusa nga obulungi mu bibiina by\'ensimbi by\'ekizibu ebiriwo mu mbutukiro:')}
+                     {str('Switch seamlessly between your registered community savings groups:', 'Kyusa mu bibiina byo ebiwandiikiddwa:')}
                   </p>
                 </div>
 
@@ -356,7 +356,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                             </span>
                           </div>
                           <div className="flex items-center gap-3 text-xs text-text-muted flex-wrap">
-                             <span>{grp.membersCount} {str('Members', 'Abakiise')}</span>
+                             <span>{grp.membersCount} {str('Members', 'Bammemba')}</span>
                           </div>
                         </div>
 
@@ -364,7 +364,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                           {isCurrent ? (
                             <span className="px-3 py-1.5 bg-secondary text-white rounded-lg text-xs font-bold flex items-center gap-1 shadow-xs">
                               <span className="material-symbols-outlined text-[16px]">check_circle</span>
-                               {str('Active Group', 'Ekibiina Ekikola')}
+                               {str('Active Group', 'Ekibiina ky’oliko kati')}
                             </span>
                           ) : (
                             <button
@@ -395,7 +395,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                     className="w-full py-2.5 border-2 border-dashed border-primary/30 hover:border-primary text-primary rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition bg-primary/5 hover:bg-primary/10"
                   >
                     <span className="material-symbols-outlined text-[18px]">add</span>
-                     {str('Onboard Another Savings Group', 'Yingiza Ekibiina Kinga ky\'Ensimbi')}
+                     {str('Onboard Another Savings Group', 'Wandiika ekibiina ekirala')}
                   </button>
                 </div>
               </div>
@@ -408,15 +408,15 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                 <div className="space-y-3">
                   <div className="flex items-center gap-1.5 border-b border-border-line pb-1.5">
                     <span className="material-symbols-outlined text-primary text-[18px]">groups</span>
-                     <h4 className="text-xs font-bold uppercase tracking-wider text-primary">{str('1. Association Details', '1. Ebisingawo by\'ekibiina')}</h4>
+                     <h4 className="text-xs font-bold uppercase tracking-wider text-primary">{str('1. Association Details', '1. Ebikwata ku kibiina')}</h4>
                   </div>
 
                   <div className="space-y-1">
-                     <label className="text-xs font-bold text-on-surface">{str('Group / Association Name *', 'Erinnya ly\'Ekibiina / Mukwayama *')}</label>
+                     <label className="text-xs font-bold text-on-surface">{str('Group / Association Name *', 'Erinnya ly’ekibiina *')}</label>
                     <input
                       type="text"
                       required
-                       placeholder={str('e.g. Kampala Boda Boda Savings Association', 'okulagala: Kampala Boda Boda Savings Association')}
+                       placeholder={str('e.g. Kampala Boda Boda Savings Association', 'okugeza: Kampala Boda Boda Savings Association')}
                       value={regForm.name}
                       onChange={(e) => {
                         const name = e.target.value;
@@ -433,20 +433,20 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div className="space-y-1">
-                       <label className="text-xs font-bold text-on-surface">{str('Location / Market District', 'Ebbaliwo / Disitrikiti y\'Katale')}</label>
+                       <label className="text-xs font-bold text-on-surface">{str('Location / Market District', 'Ekitundu / Disitulikiti y’akatale')}</label>
                       <input
                         type="text"
-                         placeholder={str('e.g. Wandegeya Market, Kawempe', 'okulagala: Wandegeya Market, Kawempe')}
+                         placeholder={str('e.g. Wandegeya Market, Kawempe', 'okugeza: Wandegeya Market, Kawempe')}
                         value={regForm.location}
                         onChange={(e) => setRegForm({ ...regForm, location: e.target.value })}
                         className="w-full px-3 py-2 text-xs border border-border-strong rounded-lg bg-canvas-bg focus:border-primary focus:outline-hidden"
                       />
                     </div>
                     <div className="space-y-1">
-                       <label className="text-xs font-bold text-on-surface">{str('Meeting Schedule', 'Olukuŋŋaana Olw\'okukyata')}</label>
+                       <label className="text-xs font-bold text-on-surface">{str('Meeting Schedule', 'Olunaku lw’olukiiko')}</label>
                       <input
                         type="text"
-                         placeholder={str('e.g. Every Friday 4:00 PM', 'okulagala: Buli lwa kukya 4:00 PM')}
+                         placeholder={str('e.g. Every Friday 4:00 PM', 'okugeza: Buli Lwakutaano 4:00 PM')}
                         value={regForm.meetingDay}
                         onChange={(e) => setRegForm({ ...regForm, meetingDay: e.target.value })}
                         className="w-full px-3 py-2 text-xs border border-border-strong rounded-lg bg-canvas-bg focus:border-primary focus:outline-hidden"
@@ -459,47 +459,47 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                 <div className="space-y-3">
                   <div className="flex items-center gap-1.5 border-b border-border-line pb-1.5">
                     <span className="material-symbols-outlined text-primary text-[18px]">savings</span>
-                     <h4 className="text-xs font-bold uppercase tracking-wider text-primary">{str('2. Financial Bylaws', '2. Amateeka g\'Ebikwato')}</h4>
+                     <h4 className="text-xs font-bold uppercase tracking-wider text-primary">{str('2. Financial Bylaws', '2. Amateeka g’ensimbi')}</h4>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div className="space-y-1">
-                       <label className="text-xs font-bold text-on-surface">{str('Share Value (UGX)', 'Omuwendo w\'Emigabo (UGX)')}</label>
+                       <label className="text-xs font-bold text-on-surface">{str('Share Value (UGX)', 'Omuwendo gw’omugabo (UGX)')}</label>
                       <select
                         value={regForm.sharePrice}
                         onChange={(e) => setRegForm({ ...regForm, sharePrice: Number(e.target.value) })}
                         className="w-full px-2.5 py-2 text-xs border border-border-strong rounded-lg bg-canvas-bg focus:border-primary focus:outline-hidden"
                       >
                         <option value={5000}>UGX 5,000</option>
-                         <option value={10000}>UGX 10,000 ({str('Standard', 'Nsuma')})</option>
+                         <option value={10000}>UGX 10,000 ({str('Standard', 'Ogwa bulijjo')})</option>
                         <option value={20000}>UGX 20,000</option>
                         <option value={50000}>UGX 50,000</option>
                       </select>
                     </div>
 
                     <div className="space-y-1">
-                       <label className="text-xs font-bold text-on-surface">{str('Welfare / meeting (UGX)', 'Obuyambi / lukuŋŋaana (UGX)')}</label>
+                       <label className="text-xs font-bold text-on-surface">{str('Welfare / meeting (UGX)', 'Obuyambi / buli lukiiko (UGX)')}</label>
                       <select
                         value={regForm.welfareMonthly}
                         onChange={(e) => setRegForm({ ...regForm, welfareMonthly: Number(e.target.value) })}
                         className="w-full px-2.5 py-2 text-xs border border-border-strong rounded-lg bg-canvas-bg focus:border-primary focus:outline-hidden"
                       >
                         <option value={2000}>UGX 2,000</option>
-                         <option value={5000}>UGX 5,000 ({str('Standard', 'Nsuma')})</option>
+                         <option value={5000}>UGX 5,000 ({str('Standard', 'Ogwa bulijjo')})</option>
                         <option value={10000}>UGX 10,000</option>
                       </select>
                     </div>
 
                     <div className="space-y-1">
-                       <label className="text-xs font-bold text-on-surface">{str('Cycle Length', 'Obudde bw\'Enziringana')}</label>
+                       <label className="text-xs font-bold text-on-surface">{str('Cycle Length', 'Obuwanvu bw’enziringana')}</label>
                       <select
                         value={regForm.cycleDurationMonths}
                         onChange={(e) => setRegForm({ ...regForm, cycleDurationMonths: Number(e.target.value) })}
                         className="w-full px-2.5 py-2 text-xs border border-border-strong rounded-lg bg-canvas-bg focus:border-primary focus:outline-hidden"
                       >
-                         <option value={9}>9 {str('Months', 'Mwezi')}</option>
-                         <option value={10}>10 {str('Months (Standard)', 'Mwezi (Nsuma)')}</option>
-                         <option value={12}>12 {str('Months (Full Year)', 'Mwezi (Mwaka Igw\'emu)')}</option>
+                         <option value={9}>9 {str('Months', 'Emyezi')}</option>
+                         <option value={10}>10 {str('Months (Standard)', 'Emyezi (ogwa bulijjo)')}</option>
+                         <option value={12}>12 {str('Months (Full Year)', 'Emyezi (omwaka mulamba)')}</option>
                       </select>
                     </div>
                   </div>
@@ -509,23 +509,23 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                 <div className="space-y-3">
                   <div className="flex items-center gap-1.5 border-b border-border-line pb-1.5">
                     <span className="material-symbols-outlined text-primary text-[18px]">badge</span>
-                     <h4 className="text-xs font-bold uppercase tracking-wider text-primary">{str('3. Secretary / Administrator', '3. Omuwandiisi / Admin')}</h4>
+                     <h4 className="text-xs font-bold uppercase tracking-wider text-primary">{str('3. Secretary / Administrator', '3. Omuwandiisi')}</h4>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div className="space-y-1">
-                       <label className="text-xs font-bold text-on-surface">{str('Admin Full Name *', 'Erinnya ly\'Admin *')}</label>
+                       <label className="text-xs font-bold text-on-surface">{str('Admin Full Name *', 'Amannya g’Omuwandiisi gonna *')}</label>
                       <input
                         type="text"
                         required
-                         placeholder={str('e.g. Mark Michael Kato', 'okulagala: Mark Michael Kato')}
+                         placeholder={str('e.g. Mark Michael Kato', 'okugeza: Mark Michael Kato')}
                         value={regForm.adminName}
                         onChange={(e) => setRegForm({ ...regForm, adminName: e.target.value })}
                         className="w-full px-3 py-2 text-xs border border-border-strong rounded-lg bg-canvas-bg focus:border-primary focus:outline-hidden"
                       />
                     </div>
                     <div className="space-y-1">
-                       <label className="text-xs font-bold text-on-surface">{str('Admin Mobile Phone *', 'Essimu y\'Admin *')}</label>
+                       <label className="text-xs font-bold text-on-surface">{str('Admin Mobile Phone *', 'Essimu y’Omuwandiisi *')}</label>
                       <input
                         type="text"
                         required
@@ -539,7 +539,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
 
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="space-y-1">
-                       <label className="text-xs font-bold text-on-surface">{str('Network Provider', 'Omulabi wa Network')}</label>
+                       <label className="text-xs font-bold text-on-surface">{str('Network Provider', 'Kkampuni y’essimu')}</label>
                       <select
                         value={regForm.adminProvider}
                         onChange={(e) => setRegForm({ ...regForm, adminProvider: e.target.value as 'MTN' | 'Airtel' })}
@@ -550,7 +550,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                       </select>
                     </div>
                     <div className="space-y-1">
-                       <label className="text-xs font-bold text-on-surface">{str('Admin Box PIN (4-Digits)', 'PIN ya Admin y\'Sanduuko (Amannya 4)')}</label>
+                       <label className="text-xs font-bold text-on-surface">{str('Admin Box PIN (4-Digits)', 'PIN y’ebokisi y’Omuwandiisi (nnamba 4)')}</label>
                       <input
                         type="password"
                         maxLength={4}
@@ -573,12 +573,12 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                     {isSubmitting ? (
                       <>
                         <span className="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
-                         <span>{str('Provisioning Multi-Tenant Group...', 'Buzibu ekibiina...')}</span>
+                         <span>{str('Provisioning Multi-Tenant Group...', 'Ekibiina kitegekebwa...')}</span>
                       </>
                     ) : (
                       <>
                         <span className="material-symbols-outlined text-[18px]">rocket_launch</span>
-                         <span>{str('Launch & Register Savings Group', 'Gala n\'wandiisa ekibiina ky\'ensimbi')}</span>
+                         <span>{str('Launch & Register Savings Group', 'Wandiika ekibiina')}</span>
                       </>
                     )}
                   </button>
@@ -592,16 +592,16 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                 <div className="p-3 bg-primary/5 rounded-xl border border-primary/20 flex items-start gap-2.5 text-xs text-text-muted">
                   <span className="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">info</span>
                    <p>
-                     {str('Enter the 6-character Group Invite Code provided by your savings group secretary or chairperson to access your digital passbook.', 'Yingiza Koodi y\'Ekibiina e\'ebiri ey\'olukalu 6 oyikoleetse Omuwandiisi kama Ssabataka okujja mu ppaasibuku yo yasegula.')}
+                     {str('Enter the 6-character Group Invite Code provided by your savings group secretary or chairperson to access your digital passbook.', 'Yingiza koodi y’ekibiina ey’ennukuta 6 Omuwandiisi oba Ssentebe gye yakuwa, olabe akatabo ko.')}
                    </p>
                 </div>
 
                 <div className="space-y-1">
-                   <label className="text-xs font-bold text-on-surface">{str('Group Invite Code *', 'Koodi y\'Ekibiina *')}</label>
+                   <label className="text-xs font-bold text-on-surface">{str('Group Invite Code *', 'Koodi y’ekibiina *')}</label>
                   <input
                     type="text"
                     required
-                     placeholder={str('e.g. BAK-4290 or KIB-8821', 'okulagala: BAK-4290 oba KIB-8821')}
+                     placeholder={str('e.g. BAK-4290 or KIB-8821', 'okugeza: BAK-4290 oba KIB-8821')}
                     value={joinForm.inviteCode}
                     onChange={(e) => setJoinForm({ ...joinForm, inviteCode: e.target.value.toUpperCase() })}
                     className="w-full px-3 py-2.5 text-sm font-mono tracking-widest uppercase border border-border-strong rounded-lg bg-canvas-bg focus:border-primary focus:outline-hidden font-bold text-primary"
@@ -610,7 +610,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div className="space-y-1">
-                     <label className="text-xs font-bold text-on-surface">{str('Your Full Name *', 'Erinnya lyo *')}</label>
+                     <label className="text-xs font-bold text-on-surface">{str('Your Full Name *', 'Amannya go gonna *')}</label>
                     <input
                       type="text"
                       required
@@ -635,7 +635,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="space-y-1">
-                     <label className="text-xs font-bold text-on-surface">{str('Network', 'Muwuk')}</label>
+                     <label className="text-xs font-bold text-on-surface">{str('Network', 'Kkampuni')}</label>
                     <select
                       value={joinForm.provider}
                       onChange={(e) => setJoinForm({ ...joinForm, provider: e.target.value as 'MTN' | 'Airtel' })}
@@ -646,7 +646,7 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                     </select>
                   </div>
                   <div className="space-y-1">
-                     <label className="text-xs font-bold text-on-surface">{str('Set 4-Digit Passbook PIN', 'Londa PIN y\'ppaasibuku ebirimu mannya 4')}</label>
+                     <label className="text-xs font-bold text-on-surface">{str('Set 4-Digit Passbook PIN', 'Londa PIN y’akatabo ko (nnamba 4)')}</label>
                     <input
                       type="password"
                       maxLength={4}
@@ -667,12 +667,12 @@ export const GroupOnboardingModal: React.FC<GroupOnboardingModalProps> = ({
                     {isSubmitting ? (
                       <>
                         <span className="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
-                         <span>{str('Enrolling Member...', 'Buyinja omukiise...')}</span>
+                         <span>{str('Enrolling Member...', 'Mmemba awandiikibwa...')}</span>
                       </>
                     ) : (
                       <>
                         <span className="material-symbols-outlined text-[18px]">how_to_reg</span>
-                         <span>{str('Join Group & Open Passbook', 'Yingira mu kibiina era ggulawo ppaasibuku')}</span>
+                         <span>{str('Join Group & Open Passbook', 'Weegatte ogguleewo akatabo ko')}</span>
                       </>
                     )}
                   </button>

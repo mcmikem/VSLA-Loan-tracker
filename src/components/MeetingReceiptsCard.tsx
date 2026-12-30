@@ -41,11 +41,11 @@ export const MeetingReceiptsCard: React.FC<MeetingReceiptsCardProps> = ({
       <section className="bg-surface-card border border-border-strong rounded-xl p-3 space-y-1.5 text-left">
         <h3 className="text-xs font-bold text-primary flex items-center gap-1.5">
           <span className="material-symbols-outlined text-[18px]">sms</span>
-          {lu ? 'Sindika SMS' : 'Send receipts by SMS'}
+          {lu ? 'Weereza lisiiti ku SMS' : 'Send receipts by SMS'}
         </h3>
         <p className="text-[11px] text-text-muted">
           {lu
-            ? 'Tewali kizimbe ekyoobiddwa. Won\'eza oluyimirizako ku nsi oluyimirizako?'
+            ? 'Tewali mmemba alina nnamba ya ssimu. Zigattemu mu Bammemba, buli mmemba afune lisiiti ye.'
             : 'No member has a phone number saved yet. Add them in Members so every member gets their own receipt.'}
         </p>
       </section>
@@ -71,15 +71,15 @@ export const MeetingReceiptsCard: React.FC<MeetingReceiptsCardProps> = ({
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-xs font-bold text-primary flex items-center gap-1.5">
           <span className="material-symbols-outlined text-[18px]">sms</span>
-          {lu ? 'Sindika SMS' : 'Send receipts by SMS'}
+          {lu ? 'Weereza lisiiti ku SMS' : 'Send receipts by SMS'}
         </h3>
         <span className="text-[11px] font-bold text-text-muted">
-          {sentCount}/{withPhone.length} {lu ? 'tumiddwa' : 'sent'}
+          {sentCount}/{withPhone.length} {lu ? 'ziweerezeddwa' : 'sent'}
         </span>
       </div>
       <p className="text-[11px] text-text-muted">
         {lu
-          ? 'Buli omu akaseka. Omusango ugenda, oyimiriza omuwandiisi okuteekeka buli omu n\'aba.'
+          ? 'Nyiga omulundi gumu ku buli mmemba, SMS egguke ng’ennamba ye yawandiikiddwamu dda. Omuwandiisi asigala n’essimu.'
           : 'One tap per member opens SMS with their numbers already written. The secretary keeps the phone.'}
       </p>
 
@@ -103,7 +103,7 @@ export const MeetingReceiptsCard: React.FC<MeetingReceiptsCardProps> = ({
                 }`}
               >
                 <span className="material-symbols-outlined text-[16px]">{isSent ? 'check_circle' : 'sms'}</span>
-                {isSent ? (lu ? 'Yatumiddwa' : 'Sent') : 'SMS'}
+                {isSent ? (lu ? 'Eweerezeddwa' : 'Sent') : 'SMS'}
               </a>
               <a
                 href={waHref(m.phone, body)}
@@ -132,22 +132,22 @@ export const MeetingReceiptsCard: React.FC<MeetingReceiptsCardProps> = ({
             if (result.ok) {
               setSent(Object.fromEntries(withPhone.map((m) => [m.id, true])));
               setBulkNote(
-                lu ? `${result.sent} tumiddwa.` : `Sent to ${result.sent || 0} member(s) by SMS.`
+                lu ? `SMS ziweerezeddwa eri bammemba ${result.sent || 0}.` : `Sent to ${result.sent || 0} member(s) by SMS.`
               );
             } else if (result.notConfigured) {
               setBulkNote(
                 lu
-                  ? 'Tewali SMS gateway. Kansa SMS ku nsi oluza ku buli omu.'
+                  ? 'Seeva eno terina nkola eweereza SMS — kozesa bbaatuni ya SMS wansi wa buli mmemba, omu ku omu.'
                   : 'No SMS gateway on this server — use the SMS button under each member, one at a time.'
               );
             } else {
-              setBulkNote(result.error || (lu ? 'Kikozese buli.' : 'Could not send. Try again.'));
+              setBulkNote(result.error || (lu ? 'Tekisobose kuweereza. Gezaako nate.' : 'Could not send. Try again.'));
             }
           }}
           className="flex-1 min-h-[52px] rounded-lg bg-secondary text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.99] disabled:opacity-60"
         >
           <span className="material-symbols-outlined text-[18px]">{busy ? 'progress_activity' : 'send'}</span>
-          {busy ? (lu ? 'Kitumira…' : 'Sending…') : lu ? 'Sindika SMS bonna' : 'Send all by SMS'}
+          {busy ? (lu ? 'Kiweereza…' : 'Sending…') : lu ? 'Weereza bonna SMS' : 'Send all by SMS'}
         </button>
         <button
           type="button"
@@ -164,14 +164,14 @@ export const MeetingReceiptsCard: React.FC<MeetingReceiptsCardProps> = ({
           className="min-h-[52px] px-3 rounded-lg bg-surface-container text-primary border border-border-strong font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.99]"
         >
           <span className="material-symbols-outlined text-[18px]">{copied ? 'check' : 'content_copy'}</span>
-          {copied ? (lu ? 'Kikiri ku disimu' : 'Copied') : lu ? 'Kikira bonna' : 'Copy all'}
+          {copied ? (lu ? 'Kikoppeddwa' : 'Copied') : lu ? 'Koppa byonna' : 'Copy all'}
         </button>
         <button
           type="button"
           onClick={() => setSent(Object.fromEntries(withPhone.map((m) => [m.id, true])))}
           className="min-h-[52px] px-3 rounded-lg bg-surface-card text-primary border border-border-strong font-bold text-xs active:scale-[0.99]"
         >
-          {lu ? 'Bonna okumalidde' : 'Mark all done'}
+          {lu ? 'Byonna biteekeko nti biwedde' : 'Mark all done'}
         </button>
       </div>
 
@@ -186,7 +186,7 @@ export const MeetingReceiptsCard: React.FC<MeetingReceiptsCardProps> = ({
       {withoutPhone > 0 && (
         <p className="text-[11px] font-bold text-status-warn-tx">
           {lu
-            ? `${withoutPhone} tebali kizimbe. Bateekke ku Members.`
+            ? `Bammemba ${withoutPhone} tebalina nnamba ya ssimu — zigattemu mu Bammemba.`
             : `${withoutPhone} member(s) have no phone saved — add it in Members.`}
         </p>
       )}

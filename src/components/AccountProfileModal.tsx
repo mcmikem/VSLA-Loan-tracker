@@ -82,11 +82,11 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
     e.preventDefault();
     if (pinBusy || !onChangePin) return;
     if (!/^\d{4}$/.test(newPin)) {
-       setPinMsg({ ok: false, text: str('New PIN must be exactly 4 digits.', "PIN empya eriragana n'obunaku 4.") });
+       setPinMsg({ ok: false, text: str('New PIN must be exactly 4 digits.', "PIN empya erina kuba ya nnamba 4 zokka.") });
       return;
     }
     if (newPin !== confirmPin) {
-      setPinMsg({ ok: false, text: str('New PIN and confirmation do not match.', 'PIN empya n\'okukyonnyosa tebikwatagana.') });
+      setPinMsg({ ok: false, text: str('New PIN and confirmation do not match.', 'PIN empya n’eyo gy’oddamu tezifaanagana.') });
       return;
     }
     setPinBusy(true);
@@ -101,15 +101,15 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
           body: JSON.stringify({ accountId: currentUser.id, pin: currentPinInput, groupId }),
         });
         if (!res.ok) {
-          setPinMsg({ ok: false, text: str('Current PIN is wrong.', 'PIN yo esooka si mungi.') });
+          setPinMsg({ ok: false, text: str('Current PIN is wrong.', 'PIN gy’okozesa kati si ntuufu.') });
           return;
         }
       } else if (currentPinInput !== stored) {
-        setPinMsg({ ok: false, text: str('Current PIN is wrong.', 'PIN yo esooka si mungi.') });
+        setPinMsg({ ok: false, text: str('Current PIN is wrong.', 'PIN gy’okozesa kati si ntuufu.') });
         return;
       }
       if (newPin === currentPinInput && !stored.startsWith('hash:')) {
-        setPinMsg({ ok: false, text: str('Pick a PIN different from the current one.', 'Londa PIN eyali n\'eyo esooka.') });
+        setPinMsg({ ok: false, text: str('Pick a PIN different from the current one.', 'Londa PIN ey’enjawulo ku gy’obadde okozesa.') });
         return;
       }
       const err = await onChangePin(newPin, currentPinInput);
@@ -120,7 +120,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
       setCurrentPinInput('');
       setNewPin('');
       setConfirmPin('');
-      setPinMsg({ ok: true, text: str('PIN changed. Use the new PIN next sign-in.', 'PIN ekyaliziddwa. Mozesa PIN empya okuyingira kabonako.') });
+      setPinMsg({ ok: true, text: str('PIN changed. Use the new PIN next sign-in.', 'PIN ekyusiddwa. Kozesa PIN empya omulundi oguddako ng’oyingira.') });
     } finally {
       setPinBusy(false);
     }
@@ -140,12 +140,12 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-primary text-2xl">account_circle</span>
             <div>
-               <h2 className="font-bold text-primary text-base">{str('Actual User Account', 'Akawunti y\'Omukulu')}</h2>
-               <p className="text-[11px] text-text-muted">{str('VSLA UG Authentication & Identity', 'VSLA UG — Kuyimiriza n\'Okutandika')}</p>
+               <h2 className="font-bold text-primary text-base">{str('Actual User Account', 'Akawunti y’omukozesa')}</h2>
+               <p className="text-[11px] text-text-muted">{str('VSLA UG Authentication & Identity', 'VSLA UG — Okuyingira n’ebikukwatako')}</p>
             </div>
           </div>
            <button
-             aria-label={str('Close account profile', 'Ggalawo peesa y\'omukulu')}
+             aria-label={str('Close account profile', 'Ggalawo ebikwata ku akawunti')}
              onClick={onClose}
              className="w-8 h-8 rounded-full bg-surface-card border border-border-strong flex items-center justify-center text-text-muted hover:text-primary transition"
             type="button"
@@ -166,7 +166,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
             type="button"
           >
             <span className="material-symbols-outlined text-sm">badge</span>
-             {str('Current Profile', 'Peesa y\'omuliro')}
+             {str('Current Profile', 'Ebikukwatako')}
           </button>
           <button
             onClick={() => setActiveTab('switcher')}
@@ -178,7 +178,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
             type="button"
           >
             <span className="material-symbols-outlined text-sm">switch_account</span>
-             {str(`Switch Account (${availableAccounts.length})`, `Kyusa Akawunti (${availableAccounts.length})`)}
+             {str(`Switch Account (${availableAccounts.length})`, `Kyusa akawunti (${availableAccounts.length})`)}
           </button>
           {showDevTools && (
           <button
@@ -191,7 +191,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
             type="button"
           >
             <span className="material-symbols-outlined text-sm">tune</span>
-             {str('Seed Presets', 'Mfano okulonda')}
+             {str('Seed Presets', 'Akawunti ez’okugezesa')}
           </button>
           )}
         </div>
@@ -215,7 +215,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                         {currentUser.role === 'keyholder' && (
                           <span
                             className="material-symbols-outlined text-amber-300 text-sm"
-                             title={str('Padlock Key Custodian', 'Omukwasi wa Kisumuluzo')}
+                             title={str('Padlock Key Custodian', 'Omukwasi w’ekisumuluzo')}
                           >
                             key
                           </span>
@@ -227,20 +227,20 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                     </div>
                   </div>
                   <span className="px-2 py-0.5 rounded bg-white/20 text-[10px] font-mono uppercase font-bold text-white">
-                    {currentUser.memberNo ? `#${currentUser.memberNo}` : str('OFFICIAL', 'KASEKA')}
+                    {currentUser.memberNo ? `#${currentUser.memberNo}` : str('OFFICIAL', 'MUKUNGU')}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px]">
                   <div>
-                     <span className="text-[#c0c8c3] block text-[10px]">{str('Mobile Contact', 'Ssimu y\'okutambula')}</span>
+                     <span className="text-[#c0c8c3] block text-[10px]">{str('Mobile Contact', 'Ennamba y’essimu')}</span>
                     <span className="font-mono font-bold">{currentUser.phone}</span>
                     <span className="text-[9px] text-primary-fixed block">
                       {currentUser.provider} Mobile Money
                     </span>
                   </div>
                   <div>
-                     <span className="text-[#c0c8c3] block text-[10px]">{str('Location / Zone', 'Ebbaliwo / Zone')}</span>
+                     <span className="text-[#c0c8c3] block text-[10px]">{str('Location / Zone', 'Ekifo / Zooni')}</span>
                     <span className="font-medium text-white truncate block">{currentUser.zone}</span>
                     <span className="text-[9px] text-[#c0c8c3] font-mono">
                       NIN: {currentUser.nationalId || 'CM84029103KL9'}
@@ -255,31 +255,31 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-primary text-xs uppercase tracking-wider flex items-center gap-1">
                       <span className="material-symbols-outlined text-sm text-secondary">wallet</span>
-                       {str('Personal VSLA Balances', 'Ebikwata ku VSLA by\'omukiise')}
+                       {str('Personal VSLA Balances', 'Eby’ensimbi byo mu VSLA')}
                     </span>
                     <button
                       onClick={handleOpenMyPassbook}
                       className="text-xs text-secondary font-bold hover:underline flex items-center gap-0.5"
                       type="button"
                     >
-                       <span>{str('Passbook', 'Ppaasibuku')}</span>
+                       <span>{str('Passbook', 'Akatabo')}</span>
                       <span className="material-symbols-outlined text-xs">arrow_forward</span>
                     </button>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div className="p-2 bg-white rounded-lg border border-border-line">
-                       <span className="text-[10px] text-text-muted block">{str('Shares Saved', 'Emigabo eseridde')}</span>
+                       <span className="text-[10px] text-text-muted block">{str('Shares Saved', 'Emigabo gy’oguze')}</span>
                       <span className="font-mono font-bold text-primary text-xs block">
                         UGX {linkedMember.sharesTotal.toLocaleString('en-US')}
                       </span>
                       <span className="text-[9px] text-secondary font-semibold">
-                         {linkedMember.sharesCount} {str('Stamps', 'Sitamu')}
+                         {linkedMember.sharesCount} {str('Stamps', 'Sitampu')}
                       </span>
                     </div>
 
                     <div className="p-2 bg-white rounded-lg border border-border-line">
-                       <span className="text-[10px] text-text-muted block">{str('Active Loan', 'Ekyewolo ekikola')}</span>
+                       <span className="text-[10px] text-text-muted block">{str('Active Loan', 'Ebbanja eritannaggwa')}</span>
                       <span
                         className={`font-mono font-bold text-xs block ${
                           linkedMember.loanBalance > 0 ? 'text-status-bad-tx' : 'text-status-ok-tx'
@@ -288,24 +288,24 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                         UGX {linkedMember.loanBalance.toLocaleString('en-US')}
                       </span>
                       <span className="text-[9px] text-text-muted">
-                         {linkedMember.loanBalance > 0 ? str('Due 14 Oct', 'Tusiza 14 Oct') : str('No Debt', 'Tewali bbanja')}
+                         {linkedMember.loanBalance > 0 ? str('Due 14 Oct', 'Lisasulwe 14 Oct') : str('No Debt', 'Tewali bbanja')}
                       </span>
                     </div>
 
                     <div className="p-2 bg-white rounded-lg border border-border-line">
-                       <span className="text-[10px] text-text-muted block">{str('3x Max Limit', 'Ekkano ekikulu 3x')}</span>
+                       <span className="text-[10px] text-text-muted block">{str('3x Max Limit', 'Ekkomo: emirundi 3')}</span>
                       <span className="font-mono font-bold text-secondary text-xs block">
                         UGX {linkedMember.maxBorrowLimit.toLocaleString('en-US')}
                       </span>
-                       <span className="text-[9px] text-text-muted">{str('Eligible', 'Kiriziddwa')}</span>
+                       <span className="text-[9px] text-text-muted">{str('Eligible', 'Asaanira')}</span>
                     </div>
                   </div>
                 </div>
               ) : (
                 <div className="bg-canvas-bg rounded-xl border border-border-strong p-3 text-center space-y-1">
-                   <span className="font-bold text-primary block text-xs">{str('Executive Box Admin Account', 'Akawunti y\'omusajja wa Sanduuko')}</span>
+                   <span className="font-bold text-primary block text-xs">{str('Executive Box Admin Account', 'Akawunti y’omukulu w’ebokisi')}</span>
                    <p className="text-[11px] text-text-muted">
-                     {str('Logged in as General Secretary. You have full custody over group ledgers, meeting minutes, and the strongbox audit trail.', 'Wayingira ng\'Omuwandiisi. Obeerera ku bitabo by\'ekibiina, ebikwata by\'olukuŋŋaana n\'amateeka ga sanduuko.')}
+                     {str('Logged in as General Secretary. You have full custody over group ledgers, meeting minutes, and the strongbox audit trail.', 'Oyingidde ng’Omuwandiisi. Olina obuyinza bwonna ku bitabo by’ekibiina, ebiwandiiko by’enkiiko n’ebikolebwa ku bokisi.')}
                    </p>
                 </div>
               )}
@@ -313,7 +313,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
               {/* Role Authority & Permissions */}
               <div className="bg-surface-card rounded-xl border border-border-strong p-3.5 space-y-2">
                 <span className="font-bold text-primary uppercase text-[11px] tracking-wider block">
-                   {str('Permissions & Governance Authority', 'Kibali n\'Obubali bw\'Obubali')}
+                   {str('Permissions & Governance Authority', 'Obuyinza')}
                 </span>
                 <div className="grid grid-cols-2 gap-2 text-[11px]">
                   <div className="flex items-center gap-1.5 text-on-surface">
@@ -324,7 +324,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                     >
                       {currentUser.permissions.canLockBox ? 'check_circle' : 'cancel'}
                     </span>
-                     <span>{str('Padlock Witness / Lock', 'Muji wa Padlock / Funga')}</span>
+                     <span>{str('Padlock Witness / Lock', 'Omujulizi wa kkufulu / Siba')}</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 text-on-surface">
@@ -335,7 +335,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                     >
                       {currentUser.permissions.canApproveLoans ? 'check_circle' : 'cancel'}
                     </span>
-                     <span>{str('Approve Loan Requests', 'Kkiriza Ebisaba By\'Ebyewolo')}</span>
+                     <span>{str('Approve Loan Requests', 'Kkiriza okusaba amabanja')}</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 text-on-surface">
@@ -346,7 +346,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                     >
                       {currentUser.permissions.canRecordShares ? 'check_circle' : 'cancel'}
                     </span>
-                     <span>{str('Stamp Shares & Cards', 'Teeka Emigabo n\'Kaadi')}</span>
+                     <span>{str('Stamp Shares & Cards', 'Kuba sitampu ku migabo ne kkaadi')}</span>
                   </div>
 
                   <div className="flex items-center gap-1.5 text-on-surface">
@@ -359,7 +359,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                     >
                       {currentUser.permissions.canDisburseWelfare ? 'check_circle' : 'cancel'}
                     </span>
-                     <span>{str('Welfare Grants Sign-off', 'Kikasa Enkoba y\'Obuyambi')}</span>
+                     <span>{str('Welfare Grants Sign-off', 'Kkiriza obuyambi')}</span>
                   </div>
                 </div>
               </div>
@@ -368,11 +368,11 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
               {isDefaultPin && (
                 <div className="bg-red-50 border border-red-300 rounded-xl p-3 text-xs font-bold text-red-800 flex items-center gap-2">
                   <span className="material-symbols-outlined text-base">warning</span>
-                   <span>{str('You still use the default PIN 1234. Anyone who knows it can sign in as you — change it below.', 'Omulandala atoodde PIN endala 1234. Oyo amazzi ki ayanga okuyingira nga ggwe — kikyuuse ku nsi.')}</span>
+                   <span>{str('You still use the default PIN 1234. Anyone who knows it can sign in as you — change it below.', 'Okyakozesa PIN eyakuweebwa eya 1234. Buli agimanyi asobola okuyingira mu linnya lyo — gikyuse wansi.')}</span>
                 </div>
               )}
               <form onSubmit={submitPinChange} className="bg-surface-container rounded-xl p-3 border border-border-line space-y-2">
-                 <span className="font-bold text-primary block text-xs">{str('Change sign-in PIN', 'Kyuusa PIN okuyingira')}</span>
+                 <span className="font-bold text-primary block text-xs">{str('Change sign-in PIN', 'Kyusa PIN y’okuyingira')}</span>
                 <div className="grid grid-cols-3 gap-2">
                   <input
                     type="password"
@@ -380,8 +380,8 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                     maxLength={8}
                     value={currentPinInput}
                     onChange={(e) => setCurrentPinInput(e.target.value.replace(/\D/g, ''))}
-                     placeholder={str('Current', 'Kati')}
-                     aria-label={str('Current PIN', 'PIN yo kati')}
+                     placeholder={str('Current', 'Ekozesebwa')}
+                     aria-label={str('Current PIN', 'PIN gy’okozesa kati')}
                     className="min-h-[44px] bg-white border border-border-strong rounded-lg px-2 text-center font-mono font-bold text-primary"
                   />
                   <input
@@ -390,7 +390,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                     maxLength={4}
                     value={newPin}
                     onChange={(e) => setNewPin(e.target.value.replace(/\D/g, ''))}
-                     placeholder={str('New 4-digit', 'Namba 4 empya')}
+                     placeholder={str('New 4-digit', 'Nnamba 4 empya')}
                      aria-label={str('New PIN', 'PIN empya')}
                     className="min-h-[44px] bg-white border border-border-strong rounded-lg px-2 text-center font-mono font-bold text-primary"
                   />
@@ -401,7 +401,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                     value={confirmPin}
                     onChange={(e) => setConfirmPin(e.target.value.replace(/\D/g, ''))}
                      placeholder={str('Confirm', 'Kakasa')}
-                     aria-label={str('Confirm new PIN', 'Kakasa PIN empya')}
+                     aria-label={str('Confirm new PIN', 'Ddamu owandiike PIN empya')}
                     className="min-h-[44px] bg-white border border-border-strong rounded-lg px-2 text-center font-mono font-bold text-primary"
                   />
                 </div>
@@ -413,7 +413,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                   disabled={pinBusy || !onChangePin}
                   className="w-full py-2.5 bg-primary text-white rounded-lg font-bold text-xs disabled:opacity-60"
                 >
-                   {pinBusy ? str('Checking…', 'Kukebera…') : str('Change PIN', 'Kyuusa PIN')}
+                   {pinBusy ? str('Checking…', 'Kikebera…') : str('Change PIN', 'Kyusa PIN')}
                 </button>
               </form>
 
@@ -424,7 +424,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                 className="w-full py-2.5 bg-primary text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow"
               >
                 <span className="material-symbols-outlined text-base">swap_horiz</span>
-                 <span>{str('Switch to Another Seeded Account', 'Kyusa ku Akawundi Ak\'ekaliro')}</span>
+                 <span>{str('Switch to Another Seeded Account', 'Kyusa ku akawunti endala ey’okugezesa')}</span>
               </button>
             </div>
           )}
@@ -433,8 +433,8 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
             <div className="space-y-3">
               <p className="text-text-muted text-[11px]">
                  {authEnforced
-                   ? str('Pick an account, then enter its PIN on the sign-in screen:', 'Londa akawunti, olw\'emu ozikyalamu ku lusiko lw\'okuyingira:')
-                   : str('Select any seeded account below to test real app permissions and user views:', 'Londa akawunti y\'okulondola w\'oku wa kikolo n\'endabikwa za muntu:')}
+                   ? str('Pick an account, then enter its PIN on the sign-in screen:', 'Londa akawunti, olwo oyingize PIN yaayo ku lupapula lw’okuyingira:')
+                   : str('Select any seeded account below to test real app permissions and user views:', 'Londa akawunti ey’okugezesa olabe ebyo buli mukozesa by’asobola okulaba n’okukola:')}
               </p>
 
               <div className="space-y-2">
@@ -497,7 +497,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
           {activeTab === 'presets' && showDevTools && (
             <div className="space-y-3">
               <p className="text-text-muted text-[11px]">
-                 {str('Load structured test scenarios to instantly evaluate specific VSLA workflows:', 'Kikiza mirango egikwata ku kukebera VSLA:')}
+                 {str('Load structured test scenarios to instantly evaluate specific VSLA workflows:', 'Teekamu ebyokugezesa olabe enkola za VSLA ez’enjawulo:')}
               </p>
 
               <div className="space-y-2.5">
@@ -522,7 +522,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                       className="w-full py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center justify-center gap-1 hover:bg-primary transition"
                     >
                       <span className="material-symbols-outlined text-sm">play_arrow</span>
-                       {str('Load & Test This Scenario', 'Kikiza n\'ukebera mirango eno')}
+                       {str('Load & Test This Scenario', 'Teekamu ogezese kino')}
                     </button>
                   </div>
                 ))}
@@ -535,14 +535,14 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                   className="w-full py-2 bg-white border border-border-strong text-status-bad-tx hover:bg-rose-50 rounded-lg font-bold text-xs flex items-center justify-center gap-1 transition"
                 >
                   <span className="material-symbols-outlined text-sm">restart_alt</span>
-                     {str('Reset Entire Database to Seed Baseline', 'Zziza ebitabo byonna ku misinga ya seed')}
+                     {str('Reset Entire Database to Seed Baseline', 'Zzaawo ebyokugezesa byonna nga bwe byali ku ntandikwa')}
                 </button>
               </div>
               <ConfirmDialog
                 isOpen={showResetConfirm}
-                 title={str('Reset everything?', 'Zziza byonna?')}
-                 body={str('This resets practice/demo data only. Real group records require a protected backup and officer authorization.', 'Eno zzaaza ebizibu by\'ekizibu n\'okuzannya nga byokka. Ebizibu by\'ekibiina bisinga backup ebikwattiddwa n\'olukusa lw\'omukulu.')}
-                 confirmLabel={str('Yes, reset all', 'Yee, zzaaza byonna')}
+                 title={str('Reset everything?', 'Byonna bitandikibwe buto?')}
+                 body={str('This resets practice/demo data only. Real group records require a protected backup and officer authorization.', 'Kino kizza buto byokugezesa byokka. Ebiwandiiko by’ekibiina ebituufu byetaaga backup n’olukusa lw’omukungu.')}
+                 confirmLabel={str('Yes, reset all', 'Yee, byonna bitandikibwe buto')}
                  language={language}
                  danger
                 onConfirm={() => {
@@ -560,7 +560,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
         <div className="p-3 bg-surface-container-low border-t border-border-line flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-[11px] text-text-muted">
             <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-             <span>{authEnforced ? str('Signed-in session (24h)', 'Kiseera ky\'okuyingira (24h)') : str('Actual Account Mode Active', 'Enkola y\'Akawunti y\'omukulu ekikola')}</span>
+             <span>{authEnforced ? str('Signed-in session (24h)', 'Oyingidde (essaawa 24)') : str('Actual Account Mode Active', 'Okozesa akawunti yo')}</span>
           </div>
           <div className="flex items-center gap-2">
             {authEnforced && onLogout && (
@@ -569,7 +569,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
                 onClick={onLogout}
                 className="py-1.5 px-3 bg-white border border-red-300 font-bold text-xs text-status-bad-tx rounded-lg"
               >
-                 {str('Sign out', 'Fula ku mulyeko')}
+                 {str('Sign out', 'Fuluma')}
               </button>
             )}
             <button
@@ -577,7 +577,7 @@ export const AccountProfileModal: React.FC<AccountProfileModalProps> = ({
               onClick={onClose}
               className="py-1.5 px-4 bg-surface-card border border-border-strong font-bold text-xs text-primary rounded-lg hover:bg-surface-container"
             >
-               {str('Done', 'Kikira')}
+               {str('Done', 'Mmaze')}
             </button>
           </div>
         </div>

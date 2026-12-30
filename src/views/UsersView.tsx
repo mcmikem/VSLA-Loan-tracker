@@ -48,22 +48,22 @@ const ROLE_LABEL: Record<string, string> = {
 };
 
 const ROLE_LABEL_LU: Record<string, string> = {
-  secretary: 'Munaasiki',
-  treasurer: 'Mufunye nsimbi',
-  chairperson: 'Mukiizi w’ekibiina',
-  keyholder: 'Omukwasi w’ebisumuluzo',
-  member: 'Omukiise',
+  secretary: 'Muwandiisi',
+  treasurer: 'Muwanika',
+  chairperson: 'Ssentebe',
+  keyholder: 'Mukwasi w’ekisumuluzo',
+  member: 'Mmemba',
 };
 
 const ROLE_TITLE_LU: Record<string, string> = {
-  'General Secretary & Box Teller': 'Munaasiki Mukulu & Omuwandiisi wa Kasanduuko',
-  'Keyholder 1 (Padlock Key A)': 'Omukwasi 1 (Ebisumuluzo By’ekifulu A)',
-  'Group Treasurer & Keyholder 2 (Key B)': 'Mufunye nsimbi w’ekibiina & Omukwasi 2 (Ebisumuluzo B)',
-  'Keyholder 3 (Padlock Key C)': 'Omukwasi 3 (Ebisumuluzo By’ekifulu C)',
-  'Active Member (Bodaboda Stage)': 'Omukiise Ayakola (Bodaboda Stage)',
-  'Active Member (Market Tailor)': 'Omukiise Ayakola (Munyodo ku Market)',
-  'Active Member (Produce Cashier)': 'Omukiise Ayakola (Muwandiisi wa Bibuuziba)',
-  'Practice Secretary': 'Munaasiki w’Okukebera',
+  'General Secretary & Box Teller': 'Omuwandiisi Omukulu & Omubazi w’ebokisi',
+  'Keyholder 1 (Padlock Key A)': 'Omukwasi 1 (Ekisumuluzo A)',
+  'Group Treasurer & Keyholder 2 (Key B)': 'Omuwanika & Omukwasi 2 (Ekisumuluzo B)',
+  'Keyholder 3 (Padlock Key C)': 'Omukwasi 3 (Ekisumuluzo C)',
+  'Active Member (Bodaboda Stage)': 'Mmemba (siteegi ya bodaboda)',
+  'Active Member (Market Tailor)': 'Mmemba (omutunzi w’engoye mu katale)',
+  'Active Member (Produce Cashier)': 'Mmemba (akwata ssente z’ebirime)',
+  'Practice Secretary': 'Omuwandiisi w’okwegezaamu',
 };
 
 
@@ -92,7 +92,7 @@ const AuthorityCheck: React.FC<{
     >
       <span className="material-symbols-outlined text-base">key</span>
       {soloOfficerAdd(request.kind, request.accounts)
-        ? str('Add this officer', 'Yongera omukozesa')
+        ? str('Add this officer', 'Yongerako omukungu')
         : `Two keys to ${check.summary.toLowerCase()}`}
     </button>
   );
@@ -128,11 +128,11 @@ const AuthorityEditor: React.FC<{
     <div className="space-y-2 border border-border-line rounded-lg p-3 bg-canvas-bg">
       <p className="text-xs font-bold text-primary">
         {target?.name}
-        <span className="block text-[10px] font-normal text-text-muted">{str('Changing another officer — never yourself', 'Kyendereza omukozesa omulala — siwaako wekka')}</span>
+        <span className="block text-[10px] font-normal text-text-muted">{str('Changing another officer — never yourself', 'Okyusa mukungu mulala — si ggwe')}</span>
       </p>
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Role', 'Obunannyiriro')}</label>
+          <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Role', 'Ekifo')}</label>
           <select
             value={draft.role}
             onChange={(e) => setDraft({ ...draft, role: e.target.value as NewOfficerDraft['role'] })}
@@ -154,7 +154,7 @@ const AuthorityEditor: React.FC<{
         </div>
       </div>
       <div>
-        <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('New PIN (leave empty to keep)', 'PIN mpyya (sikiba kikulu nga tekisanyisa)')}</label>
+        <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('New PIN (leave empty to keep)', 'PIN empya (leka awo bw’oba toyagala kukyusa)')}</label>
         <input
           type="password"
           inputMode="numeric"
@@ -183,7 +183,7 @@ const AuthorityEditor: React.FC<{
       </div>
       {draft.pin === '1234' && (
         <p className="text-[11px] text-status-bad-tx bg-status-bad-bg rounded-lg p-2 font-bold">
-          {str('PIN 1234 is the default — choose a different one.', 'PIN 1234 ye eyanjudde — kawuka olunnakidde.')}
+          {str('PIN 1234 is the default — choose a different one.', 'PIN eya 1234 y’eweebwa bonna — londa endala.')}
         </p>
       )}
       <div className="flex gap-2">
@@ -283,10 +283,10 @@ export const UsersView: React.FC<UsersViewProps> = ({
           <span className="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
         </button>
         <div>
-          <h1 className="font-bold text-primary">{str('Users & Roles', 'Abakozesa n’Abakulembeza')}</h1>
+          <h1 className="font-bold text-primary">{str('Users & Roles', 'Abakozesa n’ebifo byabwe')}</h1>
           <p className="text-xs text-text-muted">
             {language === 'LU'
-              ? `${accounts.length} abakozesa · ${secretaries} munaasiki · ${treasurers} mufunye nsimbi · ${members} bakiise`
+              ? `abayingira ${accounts.length} · omuwandiisi ${secretaries} · muwanika ${treasurers} · bammemba ${members}`
               : `${accounts.length} logins · ${secretaries} secretary · ${treasurers} treasurer · ${members} member logins`}
           </p>
         </div>
@@ -300,8 +300,8 @@ export const UsersView: React.FC<UsersViewProps> = ({
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={str('Search name, member no, phone…', 'Sooka erinnya, namba y’omukiise, essimu…')}
-          aria-label={str('Search users', 'Sooka mu bakozesa')}
+          placeholder={str('Search name, member no, phone…', 'Noonya erinnya, nnamba ya mmemba, essimu…')}
+          aria-label={str('Search users', 'Noonya abakozesa')}
           className="w-full min-h-[42px] pl-9 pr-3 bg-surface-card border border-border-line rounded-lg text-sm"
         />
       </div>
@@ -331,7 +331,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
                       {(language === 'LU' ? ROLE_LABEL_LU[a.role] : ROLE_LABEL[a.role]) || a.role}{a.memberNo ? ` · #${a.memberNo}` : ''}
                     </span>
                     {isCurrent && (
-                      <span className="text-[10px] font-bold bg-secondary text-white px-1.5 py-0.5 rounded">{str('CURRENT', 'KIKOLO')}</span>
+                      <span className="text-[10px] font-bold bg-secondary text-white px-1.5 py-0.5 rounded">{str('CURRENT', 'KATI')}</span>
                     )}
                   </div>
                   <span className="text-[11px] text-text-muted block truncate">
@@ -340,14 +340,14 @@ export const UsersView: React.FC<UsersViewProps> = ({
                   <span className="text-[11px] text-text-muted font-mono block">{a.phone} · {a.provider}</span>
                   <span className="text-[10px] text-text-muted block">
                     {a.permissions.canApproveLoans
-                      ? `✓ ${str('approve', 'kukyikiza')}`
-                      : `– ${str('approve', 'kukyikiza')}`} ·{' '}
+                      ? `✓ ${str('approve', 'kukkiriza')}`
+                      : `– ${str('approve', 'kukkiriza')}`} ·{' '}
                     {a.permissions.canLockBox
-                      ? `✓ ${str('lock', 'kufumba')}`
-                      : `– ${str('lock', 'kufumba')}`} ·{' '}
+                      ? `✓ ${str('lock', 'kusiba')}`
+                      : `– ${str('lock', 'kusiba')}`} ·{' '}
                     {a.permissions.canDisburseWelfare
-                      ? `✓ ${str('welfare', 'obuyambi')}`
-                      : `– ${str('welfare', 'obuyambi')}`} ·{' '}
+                      ? `✓ ${str('welfare', 'buyambi')}`
+                      : `– ${str('welfare', 'buyambi')}`} ·{' '}
                     {a.permissions.canRecordShares
                       ? `✓ ${str('shares', 'emigabo')}`
                       : `– ${str('shares', 'emigabo')}`}
@@ -369,8 +369,8 @@ export const UsersView: React.FC<UsersViewProps> = ({
         {visible.length === 0 && (
           <p className="text-xs text-text-muted bg-surface-card border border-border-line rounded-xl p-4 text-center">
             {query
-              ? language === 'LU' ? `Tewali mukozesa alagana na “${query}”.` : `No users match “${query}”.`
-              : language === 'LU' ? 'Tewali bakozesa.' : 'No logins yet.'}
+              ? language === 'LU' ? `Tewali mukozesa akwatagana ne “${query}”.` : `No users match “${query}”.`
+              : language === 'LU' ? 'Tewannabaawo bayingira.' : 'No logins yet.'}
           </p>
         )}
       </div>
@@ -378,7 +378,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
       <p className="text-[11px] text-text-muted">
         {str(
           'New members registered from the passbook appear here automatically with a private member PIN.',
-          'Abakiise bakaŋŋulwa mu ppaasibuku bayooleka buli lwo here n’ekikomo eky’omukiise ekisisirizwa (PIN).'
+          'Bammemba abawandiikibwa mu katabo balabika wano butereevu nga balina PIN ey’ekyama.'
         )}
       </p>
 
@@ -388,10 +388,10 @@ export const UsersView: React.FC<UsersViewProps> = ({
         <section className="bg-surface-card border border-border-line rounded-xl p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
-              {str('Officers and authority', 'Abakozesa n’obuwale')}
+              {str('Officers and authority', 'Abakungu n’obuyinza')}
             </h3>
             <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${approverCount(accounts) >= 2 ? 'bg-status-ok-bg text-status-ok-tx' : 'bg-status-warn-bg text-status-warn-tx'}`}>
-              {approverCount(accounts)} {str('can approve', 'bafuna okukkiriza')}
+              {approverCount(accounts)} {str('can approve', 'asobola okukkiriza')}
             </span>
           </div>
 
@@ -399,7 +399,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
             <p className="text-[11px] text-status-warn-tx bg-status-warn-bg rounded-lg p-2.5 font-bold">
               {str(
                 'Fewer than two officers can approve payments, so the two-key rule cannot run. Add a second keyholder below.',
-                'Abakozesa b’okukkiriza abali basinga ba na biri, nga kino bisumuluzo bibiri tebikiwa. Yongera omukwasi omulala wansi wona.'
+                'Abasobola okukakasa okusasula tebawera babiri, kale etteeka ly’ebisumuluzo ebibiri terisobola kukola. Yongerako omukwasi w’ekisumuluzo ow’okubiri wansi.'
               )}
             </p>
           )}
@@ -415,7 +415,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
                         <div className="min-w-0">
                           <span className="font-bold text-xs text-primary block truncate">{a.name}</span>
                           <span className="text-[10px] text-text-muted">
-                            {language === 'LU' ? ROLE_LABEL_LU[a.role] : ROLE_LABEL[a.role]}{self ? ` · ${str('you', 'wowe')}` : ''}
+                            {language === 'LU' ? ROLE_LABEL_LU[a.role] : ROLE_LABEL[a.role]}{self ? ` · ${str('you', 'ggwe')}` : ''}
                           </span>
                         </div>
                         <div className="flex gap-1.5 shrink-0">
@@ -425,7 +425,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
                             onClick={() => startEdit(a)}
                             className="min-h-[40px] px-2.5 rounded-lg bg-surface-container border border-border-line text-primary text-[11px] font-bold disabled:opacity-40"
                           >
-                            {str('Change', 'Gikyendereza')}
+                            {str('Change', 'Kikyuse')}
                           </button>
                           <button
                             type="button"
@@ -433,7 +433,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
                             onClick={() => setKeyRequest({ kind: 'remove', actor: currentUser as UserAccount, accounts, targetId: a.id })}
                             className="min-h-[40px] px-2.5 rounded-lg bg-surface-container border border-border-line text-status-bad-tx text-[11px] font-bold disabled:opacity-40"
                           >
-                            {str('Remove', 'Gana')}
+                            {str('Remove', 'Ggyawo')}
                           </button>
                         </div>
                       </div>
@@ -443,7 +443,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
                           onClick={() => startEdit(a)}
                           className="w-full min-h-[40px] rounded-lg border border-status-warn-tx/40 bg-status-warn-bg text-status-warn-tx text-[11px] font-bold"
                         >
-                          {str('Set a real phone number and PIN', 'Teekatezza essimu n’ PIN ez’omwangwa')}
+                          {str('Set a real phone number and PIN', 'Teekamu ennamba y’essimu entuufu ne PIN')}
                         </button>
                       )}
                     </div>
@@ -454,11 +454,11 @@ export const UsersView: React.FC<UsersViewProps> = ({
               <details className="rounded-lg border border-border-line bg-canvas-bg p-3">
                 <summary className="min-h-[44px] flex items-center gap-2 font-bold text-xs text-primary cursor-pointer">
                   <span className="material-symbols-outlined text-[18px]">person_add</span>
-                  {str('Add an officer', 'Yongera omukozesa')}
+                  {str('Add an officer', 'Yongerako omukungu')}
                 </summary>
                 <div className="space-y-2 mt-2">
                   <div>
-                    <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Full name', 'Erinnya liggwanja')}</label>
+                    <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Full name', 'Amannya gonna')}</label>
                     <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} className={inputCls} />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
@@ -467,13 +467,13 @@ export const UsersView: React.FC<UsersViewProps> = ({
                       <input inputMode="tel" value={draft.phone} onChange={(e) => setDraft({ ...draft, phone: e.target.value })} placeholder="0772 000 000" className={inputCls} />
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('New PIN (4–8 digits)', 'PIN empya (4–8 digits)')}</label>
+                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('New PIN (4–8 digits)', 'PIN empya (nnamba 4–8)')}</label>
                       <input type="password" inputMode="numeric" value={draft.pin} onChange={(e) => setDraft({ ...draft, pin: e.target.value.replace(/\D/g, '').slice(0, 8) })} className={`${inputCls} font-mono`} />
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Role', 'Obunannyiriro')}</label>
+                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Role', 'Ekifo')}</label>
                       <select value={draft.role} onChange={(e) => setDraft({ ...draft, role: e.target.value as NewOfficerDraft['role'] })} className={`${inputCls} bg-white`}>
                         {OFFICER_ROLES.map((role) => (
                           <option key={role.id} value={role.id}>{language === 'LU' ? role.labelLu : role.label}</option>
@@ -481,7 +481,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
                       </select>
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Network', 'Ettwala')}</label>
+                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Network', 'Kkampuni y’essimu')}</label>
                       <select value={draft.provider} onChange={(e) => setDraft({ ...draft, provider: e.target.value as 'MTN' | 'Airtel' })} className={`${inputCls} bg-white`}>
                         <option value="MTN">MTN</option>
                         <option value="Airtel">Airtel</option>
@@ -490,11 +490,11 @@ export const UsersView: React.FC<UsersViewProps> = ({
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
                     {([
-                      ['canApproveLoans', str('Can approve payments', 'Asubiriza okukkiriza ssente')],
-                      ['canLockBox', str('Holds the box key', 'Alina kikwata kya ssanduku')],
-                      ['canRecordShares', str('Can record shares', 'Asubiriza okuwandiika emigabo')],
-                      ['canDisburseWelfare', str('Can pay welfare', 'Asubiriza obuyambi')],
-                      ['canManageBackups', str('Can back up', 'Asubiriza okutereka endandikwa')],
+                      ['canApproveLoans', str('Can approve payments', 'Asobola okukkiriza okusasula')],
+                      ['canLockBox', str('Holds the box key', 'Akwata ekisumuluzo ky’ebokisi')],
+                      ['canRecordShares', str('Can record shares', 'Asobola okuwandiika emigabo')],
+                      ['canDisburseWelfare', str('Can pay welfare', 'Asobola okusasula obuyambi')],
+                      ['canManageBackups', str('Can back up', 'Asobola okukola backup')],
                     ] as const).map(([key, label]) => (
                       <button
                         key={key}
@@ -530,11 +530,11 @@ export const UsersView: React.FC<UsersViewProps> = ({
           {pending && (
             <div className="rounded-lg border-2 border-status-warn-tx/40 bg-status-warn-bg p-3 space-y-2">
               <p className="text-[11px] font-bold text-status-warn-tx">
-                {str('Waiting for a second key', 'Lindiriza kisumuluzo 2/2')}
+                {str('Waiting for a second key', 'Tulinze ekisumuluzo eky’okubiri')}
               </p>
               <p className="text-xs font-bold text-primary">{pending.summary}</p>
               <p className="text-[11px] text-text-muted">
-                {str(`${pending.firstKeyBy} turned key 1/2. Nothing has changed yet.`, `${pending.firstKeyBy} yafula kisumuluzo 1/2. Tewali kintu kikakyukidde.`)}
+                {str(`${pending.firstKeyBy} turned key 1/2. Nothing has changed yet.`, `${pending.firstKeyBy} akozesezza ekisumuluzo 1/2. Tewali kinnakyuka.`)}
               </p>
               {onPendingOfficerKey && (
                 <button
@@ -543,7 +543,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
                   className="w-full min-h-[48px] rounded-lg bg-primary-container text-white font-bold text-xs flex items-center justify-center gap-1.5"
                 >
                   <span className="material-symbols-outlined text-base">key</span>
-                  {str('Turn key 2/2 to apply it', 'Yoola kisumuluzo 2/2 okukikola')}
+                  {str('Turn key 2/2 to apply it', 'Kozesa ekisumuluzo 2/2 okikakase')}
                 </button>
               )}
             </div>
@@ -552,7 +552,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
           {changeLog.length > 0 && (
             <div className="space-y-1.5">
               <p className="text-[10px] font-bold text-text-muted uppercase">
-                {str('Authority register', 'Kiseera ky’obuwale')}
+                {str('Authority register', 'Olukalala lw’obuyinza')}
               </p>
               {changeLog.slice(-5).reverse().map((change) => (
                 <div key={change.id} className="text-[11px] border-b border-border-line pb-1.5">
@@ -574,9 +574,9 @@ export const UsersView: React.FC<UsersViewProps> = ({
       <ApprovalsKeyModal
         isOpen={secondKeyOpen}
         language={language}
-        keyLabel={str('Key 2/2 — change the officers', 'Kisumuluzo 2/2 — kikyendereza abakozesa')}
+        keyLabel={str('Key 2/2 — change the officers', 'Ekisumuluzo 2/2 — kyusa abakungu')}
         memberLine={pending?.summary || ''}
-        amountText={str('AUTHORITY', 'OBUWALE')}
+        amountText={str('AUTHORITY', 'OBUYINZA')}
         officers={accounts.filter((a) => a.role !== 'member' && (!pending || a.name !== pending.firstKeyBy))}
         excludeName={pending?.firstKeyBy}
         onCancel={() => setSecondKeyOpen(false)}
@@ -589,7 +589,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
           }
           setKeyError(null);
           setSecondKeyOpen(false);
-          setNotice(str('The change is recorded and applied.', 'Ekikyendero kikikiddwe era kikozesebwa.'));
+          setNotice(str('The change is recorded and applied.', 'Enkyukakyuka ewandiikiddwa era etandise okukola.'));
           return null;
         }}
       />
@@ -598,10 +598,10 @@ export const UsersView: React.FC<UsersViewProps> = ({
         isOpen={!!keyRequest}
         language={language}
         keyLabel={keyRequest && soloOfficerAdd(keyRequest.kind, accounts)
-          ? str('Your PIN — add the officer', 'PIN yo — yongera omukozesa')
-          : str('Key 1/2 — change the officers', 'Kisumuluzo 1/2 — kikyendereza abakozesa')}
+          ? str('Your PIN — add the officer', 'PIN yo — yongerako omukungu')
+          : str('Key 1/2 — change the officers', 'Ekisumuluzo 1/2 — kyusa abakungu')}
         memberLine={checkOfficerChange(keyRequest || { kind: 'add', actor: currentUser as UserAccount, accounts }).summary}
-        amountText={str('AUTHORITY', 'OBUWALE')}
+        amountText={str('AUTHORITY', 'OBUYINZA')}
         officers={(checkOfficerChange(keyRequest || { kind: 'add', actor: currentUser as UserAccount, accounts }).secondKeyOptions.length
           ? checkOfficerChange(keyRequest || { kind: 'add', actor: currentUser as UserAccount, accounts }).secondKeyOptions
           : accounts.filter((a) => a.role !== 'member'))}
@@ -617,8 +617,8 @@ export const UsersView: React.FC<UsersViewProps> = ({
             return err;
           }
           setNotice(checkOfficerChange(keyRequest).summary + ' — ' + (soloOfficerAdd(keyRequest.kind, keyRequest.accounts)
-            ? str('done', 'ekikiddwe')
-            : str('key 1 of 2. A different officer must now turn key 2.', 'kisumuluzo 1 ku 2. Omukulu omulala ayoole ekyokubiri.')));
+            ? str('done', 'kiwedde')
+            : str('key 1 of 2. A different officer must now turn key 2.', 'ekisumuluzo 1 ku 2. Omukungu omulala y’alina okukozesa eky’okubiri.')));
           setKeyError(null);
           setKeyRequest(null);
           setEditingId(null);
@@ -633,7 +633,7 @@ export const UsersView: React.FC<UsersViewProps> = ({
           className="w-full min-h-[48px] bg-white border-2 border-border-strong text-status-bad-tx rounded-xl font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.99]"
         >
           <span className="material-symbols-outlined" aria-hidden="true">logout</span>
-          {str('Sign out (lock this phone)', 'Fuluma (fumba ssimu eno)')}
+          {str('Sign out (lock this phone)', 'Fuluma (siba essimu eno)')}
         </button>
       )}
     </main>

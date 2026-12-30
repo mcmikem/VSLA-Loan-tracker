@@ -139,7 +139,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
       setKeyMessage(
         str(
           'Key 1/2 recorded. Hand the phone to a different officer to turn key 2/2.',
-          'Kisumuluzo 1/2 kikisegajjiddwa. Muke ssimu eri omukulu omulala n’akayoola kisumuluzo 2/2.'
+          'Ekisumuluzo 1/2 kiwandiikiddwa. Essimu giwe omukungu omulala akozese ekisumuluzo 2/2.'
         )
       );
     }
@@ -177,19 +177,19 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
             onClick={() => onNavigate('home')}
             className="w-9 h-9 rounded-lg bg-surface-card border border-border-strong flex items-center justify-center text-primary"
             type="button"
-            aria-label={str('Back to dashboard', 'Ddayo ku monyeto')}
+            aria-label={str('Back to dashboard', 'Ddayo awaka')}
           >
             <span className="material-symbols-outlined text-lg">arrow_back</span>
           </button>
           <div>
             <h1 className="text-headline-md font-headline-md text-primary font-bold">
-              {str(`Cycle ${cycle} Share-Out`, `Okugaba Emigabo ku Nziringana #${cycle}`)}
+              {str(`Cycle ${cycle} Share-Out`, `Okugabana kw’enziringana ${cycle}`)}
             </h1>
             <p className="text-xs text-text-muted">{str('Dividends', 'Amagoba')}</p>
           </div>
         </div>
         <span className="px-2 py-0.5 rounded bg-status-ok-bg text-status-ok-tx text-xs font-bold font-mono">
-          {str('CYCLE MATURITY', 'NZIRINGANA EWA KIGENDANYWA')}
+          {str('CYCLE MATURITY', 'ENZIRINGANA ETUUSE')}
         </span>
       </div>
 
@@ -198,16 +198,16 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold uppercase tracking-wider text-primary-fixed">
             {policyActive
-              ? str('Paid to members', 'Ssente ezikusabidwa ku bakuli')
-              : str('Total Share-Out Pool', 'Omugatte w’okugaba emigabo')}
+              ? str('Paid to members', 'Ziweereddwa bammemba')
+              : str('Total Share-Out Pool', 'Ssente zonna ez’okugabana')}
           </span>
           <span className="text-xs bg-white/20 px-2 py-0.5 rounded text-white font-mono">
-            {str('Full Cycle Payout', 'Ssente ezikusabidwa ku enziringana yonna')}
+            {str('Full Cycle Payout', 'Okusasula kw’enziringana yonna')}
           </span>
         </div>
 
         <div>
-          <span className="text-xs text-[#c0c8c3] block mb-1">{str('Total Group Capital to Distribute', 'Omuwendo gw’ekibiina ogujaasanyukirizibwa')}</span>
+          <span className="text-xs text-[#c0c8c3] block mb-1">{str('Total Group Capital to Distribute', 'Ssente z’ekibiina zonna ez’okugabana')}</span>
           <div className="flex items-baseline gap-1.5">
             <span className="text-primary-fixed text-lg font-bold font-mono">UGX</span>
             <span className="font-mono text-[28px] font-bold text-white tracking-tight">
@@ -218,27 +218,27 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
 
         {result.withheld > 0 && (
           <p className="text-[11px] text-[#c0c8c3] border-t border-white/20 pt-2">
-            {str('Members are paid', 'Abakiise bagaba')}{' '}
+            {str('Members are paid', 'Bammemba basasulwa')}{' '}
             <span className="font-mono font-bold text-white">UGX {totalPool.toLocaleString('en-US')}</span>
-            {str('. The group keeps', '. Ekibiina kirabikira')}{' '}
+            {str('. The group keeps', '. Ekibiina kisigaza')}{' '}
             <span className="font-mono font-bold text-secondary-fixed">UGX {result.withheld.toLocaleString('en-US')}</span>
-            {str(' as reserve, education and operations.', 'mu kizimbeero, nkusoma n’abalimi.')}
+            {str(' as reserve, education and operations.', ' nga zitereke, za kusomesa na kuddukanya kibiina.')}
           </p>
         )}
 
         <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-white/20">
           <div className="bg-white/10 rounded-lg p-2.5">
-            <span className="text-[11px] text-[#c0c8c3] block">{str('Calculated Share Value', 'Omuwendo gw’omugabo olunokusedde')}</span>
+            <span className="text-[11px] text-[#c0c8c3] block">{str('Calculated Share Value', 'Omuwendo gw’omugabo ogubaliddwa')}</span>
             <span className="font-mono text-base font-bold text-white">
               UGX {valuePerShare.toLocaleString('en-US')}
             </span>
             <span className="text-[10px] text-secondary-fixed block mt-0.5 font-bold">
-              +{profitPercentage}% {str('Dividend Return', 'Kizibu ku mugabo')}
+              +{profitPercentage}% {str('Dividend Return', 'Amagoba')}
             </span>
           </div>
 
           <div className="bg-white/10 rounded-lg p-2.5">
-            <span className="text-[11px] text-[#c0c8c3] block">{str('Base Share Price', 'Omuwendo ow’omugabo w’olwali')}</span>
+            <span className="text-[11px] text-[#c0c8c3] block">{str('Base Share Price', 'Omuwendo gw’omugabo ogwasooka')}</span>
              <span className="font-mono text-base font-bold text-white">UGX {sharePrice.toLocaleString()}</span>
             <span className="text-[10px] text-[#c0c8c3] block mt-0.5">{totalSharesSold} {str('Total Shares', 'Emigabo gyonna')}</span>
           </div>
@@ -256,7 +256,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
           }`}
           type="button"
         >
-          {str('Profit Breakdown', 'Ebikozeseza by’amagoba')}
+          {str('Profit Breakdown', 'Amagoba gye gavudde')}
         </button>
         <button
           onClick={() => setActiveTab('roster')}
@@ -267,7 +267,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
           }`}
           type="button"
         >
-          {str('All Member Payouts', 'Ssente za’abakiise zonna')} ({members.length})
+          {str('All Member Payouts', 'Bammemba bonna bye bafuna')} ({members.length})
         </button>
       </div>
 
@@ -276,24 +276,24 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
           {/* Profit Breakdown */}
           <section className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-2.5">
             <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
-              {str('Profit Sources Breakdown', 'Ebikozeseza by’amagoba')}
+              {str('Profit Sources Breakdown', 'Amagoba gye gavudde')}
             </h3>
             <div className="space-y-2 text-xs font-mono">
               <div className="flex justify-between p-2 bg-canvas-bg rounded-lg border border-border-line">
-                <span className="text-on-surface font-sans">{str(`Member Savings Capital (${totalSharesSold} shares):`, `Ssente z’abakiise (${totalSharesSold} emigabo):`)}</span>
+                <span className="text-on-surface font-sans">{str(`Member Savings Capital (${totalSharesSold} shares):`, `Eby’okutereka bya bammemba (emigabo ${totalSharesSold}):`)}</span>
                 <span className="font-bold text-primary">UGX {totalShareCapital.toLocaleString('en-US')}</span>
               </div>
               <div className="flex justify-between p-2 bg-canvas-bg rounded-lg border border-border-line">
-                <span className="text-on-surface font-sans">{str(`Accumulated Loan Interest (${Math.round(result.interestRate * 100)}% share-out factor):`, `Amagoba g’ebyewolo galiwo (ekikolo ekya ${Math.round(result.interestRate * 100)}% ekiggyamu):`)}</span>
+                <span className="text-on-surface font-sans">{str(`Accumulated Loan Interest (${Math.round(result.interestRate * 100)}% share-out factor):`, `Amagoba g’amabanja (${Math.round(result.interestRate * 100)}% z’ezigabanibwa):`)}</span>
                 <span className="font-bold text-secondary">+UGX {interestEarned.toLocaleString('en-US')}</span>
               </div>
               <div className="flex justify-between p-2 bg-canvas-bg rounded-lg border border-border-line">
-                <span className="text-on-surface font-sans">{str('Constitutional Late Fines Collected:', 'Engassi ez’olukalu zikakasebwa:')}</span>
+                <span className="text-on-surface font-sans">{str('Constitutional Late Fines Collected:', 'Engassi z’obukeerewu ezikuŋŋaanyiziddwa:')}</span>
                 <span className="font-bold text-secondary">+UGX {finesCollected.toLocaleString('en-US')}</span>
               </div>
               {policyActive && (
                 <div className="flex justify-between p-2 bg-status-warn-bg rounded-lg border border-status-warn-tx/30">
-                  <span className="text-on-surface font-sans">{str('Kept for the group (reserve, education, operations):', 'Ebikuumuka ekibiina (kizimbeero, kusoma, abalimi):')}</span>
+                  <span className="text-on-surface font-sans">{str('Kept for the group (reserve, education, operations):', 'Ezisigaza ekibiina (entereka, okusomesa, okuddukanya):')}</span>
                   <span className="font-bold text-status-warn-tx">−UGX {result.withheld.toLocaleString('en-US')}</span>
                 </div>
               )}
@@ -304,32 +304,32 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
           {plan.surplus > 0 && (
             <section className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-2.5">
               <h3 className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
-                {str('Where the surplus goes', 'Genda ssali gyali')}
-                <InfoTip label={str('About the surplus split', 'Kikwata okugawanya ssali')}>
-                  {str('Loan interest belongs to the group. The reserve, education and operations shares are set aside; members are paid the rest, by the split your group recorded.', 'Ssali g’ebyewolo gye kikwata ekibiina. Ekizimbeero, ebisoma n’abalimi bisenezera ku bwanvu; abakiise bagaba ekisigala, nga kigendererwa ku nkya ekibiina kino.')}
+                {str('Where the surplus goes', 'Ssente ezisigaddewo gye zigenda')}
+                <InfoTip label={str('About the surplus split', 'Ebikwata ku kugabanya ssente ezisigaddewo')}>
+                  {str('Loan interest belongs to the group. The reserve, education and operations shares are set aside; members are paid the rest, by the split your group recorded.', 'Amagoba g’amabanja ga kibiina. Ez’entereka, ez’okusomesa n’ez’okuddukanya kibiina zisooka kuteekebwa bbali; ezisigaddewo bammemba bazigabana, nga bwe mwasalawo.')}
                 </InfoTip>
               </h3>
               <div className="space-y-2 text-xs font-mono">
                 {policyActive ? (
                   <>
                     <div className="flex justify-between p-2 bg-canvas-bg rounded-lg border border-line border-border-line">
-                      <span className="text-on-surface font-sans">{str(`To members (${plan.bonusPct}% dividend)`, `Ku bakuli (${plan.bonusPct}% ssali)`)}</span>
+                      <span className="text-on-surface font-sans">{str(`To members (${plan.bonusPct}% dividend)`, `Eri bammemba (${plan.bonusPct}% z’amagoba)`)}</span>
                       <span className="font-bold text-secondary">UGX {plan.bonus.toLocaleString('en-US')}</span>
                     </div>
                     <div className="flex justify-between p-2 bg-canvas-bg rounded-lg border border-border-line">
-                      <span className="text-on-surface font-sans">{str('To the statutory reserve', 'Ku kizimbeero')}</span>
+                      <span className="text-on-surface font-sans">{str('To the statutory reserve', 'Ezigenda mu ntereka y’ekibiina')}</span>
                       <span className="font-bold text-primary">UGX {plan.reserve.toLocaleString('en-US')}</span>
                     </div>
                     <div className="flex justify-between p-2 bg-canvas-bg rounded-lg border border-border-line">
-                      <span className="text-on-surface font-sans">{str('To the education fund', 'Ku ssali nkusoma')}</span>
+                      <span className="text-on-surface font-sans">{str('To the education fund', 'Ezigenda mu nsawo y’okusomesa')}</span>
                       <span className="font-bold text-primary">UGX {plan.education.toLocaleString('en-US')}</span>
                     </div>
                     <div className="flex justify-between p-2 bg-canvas-bg rounded-lg border border-border-line">
-                      <span className="text-on-surface font-sans">{str('To running costs', 'Ku abalimi')}</span>
+                      <span className="text-on-surface font-sans">{str('To running costs', 'Ez’okuddukanya ekibiina')}</span>
                       <span className="font-bold text-primary">UGX {plan.operations.toLocaleString('en-US')}</span>
                     </div>
                     <div className="flex justify-between px-2 pt-1 border-t border-border-line font-bold">
-                      <span>{str('Surplus this cycle', 'Ssali kizibu kino')}</span>
+                      <span>{str('Surplus this cycle', 'Ssente ezisigaddewo mu nziringana eno')}</span>
                       <span className="font-mono">UGX {plan.surplus.toLocaleString('en-US')}</span>
                     </div>
                     {!plan.usable && (
@@ -337,10 +337,10 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                     )}
                     {saccoFunds && (
                       <p className="text-[11px] text-text-muted font-sans">
-                        {str('In the funds now:', 'Mu ssali zino:')}{' '}
-                        <span className="font-mono">{str('reserve', 'kizimbeero')} UGX {saccoFunds.reserve.toLocaleString('en-US')}</span> ·{' '}
-                        <span className="font-mono">{str('education', 'kusoma')} UGX {saccoFunds.education.toLocaleString('en-US')}</span> ·{' '}
-                        <span className="font-mono">{str('operations', 'abalimi')} UGX {saccoFunds.operations.toLocaleString('en-US')}</span>
+                        {str('In the funds now:', 'Eziri mu nsawo kati:')}{' '}
+                        <span className="font-mono">{str('reserve', 'entereka')} UGX {saccoFunds.reserve.toLocaleString('en-US')}</span> ·{' '}
+                        <span className="font-mono">{str('education', 'okusomesa')} UGX {saccoFunds.education.toLocaleString('en-US')}</span> ·{' '}
+                        <span className="font-mono">{str('operations', 'okuddukanya')} UGX {saccoFunds.operations.toLocaleString('en-US')}</span>
                       </p>
                     )}
                   </>
@@ -348,7 +348,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                   <p className="text-[11px] text-text-muted font-sans">
                     {str(
                       `No surplus policy recorded, so all UGX ${plan.surplus.toLocaleString('en-US')} of loan interest and fines is paid to members. Record a split in Settings to build a reserve first.`,
-                      `Teri ssali y’okugawanya, nga kino ssali gonna g’ebyewolo n’engassi ziggibwa abakiise. Wawuka ekizimbeero mu nnanga nga okumala.`
+                      `Tewannabaawo nteeka ku ssente ezisigaddewo, kale UGX ${plan.surplus.toLocaleString('en-US')} zonna ez’amagoba n’engassi ziweebwa bammemba. Wandiika engabanya mu Nteekateeka otandike entereka.`
                     )}
                   </p>
                 )}
@@ -361,30 +361,30 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
             <section className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
-                  {str('Members’ resolution', 'Obujja bwa buli kiseeko')}
+                  {str('Members’ resolution', 'Ekyasalibwawo bammemba')}
                 </h3>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${resolutionOk ? 'bg-status-ok-bg text-status-ok-tx' : 'bg-status-warn-bg text-status-warn-tx'}`}>
-                  {resolutionOk ? str('APPROVED', 'WAKYUUKIRE') : str('NOT YET', 'TEEYUUKIRE')}
+                  {resolutionOk ? str('APPROVED', 'BAKKIRIZZA') : str('NOT YET', 'TEBANNAKKIRIZA')}
                 </span>
               </div>
 
               {staleApproval && (
                 <p className="text-[11px] text-status-bad-tx bg-status-bad-bg rounded-lg p-2 font-bold">
-                  {str('The split was changed after the members approved it. Record the resolution again.', 'Okugawanya kakyukizamu buli abakiise bekaakiriza. Yandike obujja muliro.')}
+                  {str('The split was changed after the members approved it. Record the resolution again.', 'Engabanya yakyuka nga bammemba bamaze okugikkiriza. Ddamu owandiike kye basazeewo.')}
                 </p>
               )}
 
               {recorded && !amending ? (
                 <div className="rounded-lg border border-status-ok-tx/30 bg-status-ok-bg p-3 space-y-1 text-[11px]">
                   <p className="font-bold text-status-ok-tx">
-                    {str('Approved by the members', 'Bakyuuikirizibwa n’abakiise')}
+                    {str('Approved by the members', 'Bammemba bagikkirizza')}
                   </p>
                   <p className="text-text-muted font-mono">
-                    {recorded.date} · {recorded.minutesRef || str('no minutes number', 'nagaba namba ya minansi')}
+                    {recorded.date} · {recorded.minutesRef || str('no minutes number', 'tewali nnamba ya biwandiiko')}
                   </p>
                   <p className="text-text-muted">
-                    {str(`${recorded.approvers.length} said yes`, `${recorded.approvers.length} balamutasanyukirizibwa`)} ·{' '}
-                    {str(`${recorded.attendees} present (needed ${recorded.quorumRequired})`, `${recorded.attendees} babali (bekalaba ${recorded.quorumRequired})`)}
+                    {str(`${recorded.approvers.length} said yes`, `${recorded.approvers.length} bagambye yee`)} ·{' '}
+                    {str(`${recorded.attendees} present (needed ${recorded.quorumRequired})`, `${recorded.attendees} baaliwo (beetaagisa ${recorded.quorumRequired})`)}
                   </p>
                   {recorded.note && <p className="text-text-muted italic">“{recorded.note}”</p>}
                   <button
@@ -392,34 +392,34 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                     onClick={() => setAmending(true)}
                     className="min-h-[40px] px-3 rounded-lg bg-surface-container border border-border-line text-primary text-[11px] font-bold"
                   >
-                    {str('Change it', 'Gikyendereza')}
+                    {str('Change it', 'Kikyuse')}
                   </button>
                 </div>
               ) : (
                 <>
                   <p className="text-[11px] text-text-muted">
-                    {str('The members met and agreed to this split. Write it in the minutes book before paying.', 'Abakiise baanaku byaba nga bakkiriza. Soma mu kitabo kya minansi nga okusaba ssente.')}
+                    {str('The members met and agreed to this split. Write it in the minutes book before paying.', 'Bammemba baatuula ne bakkiriza engabanya eno. Kiwandiike mu kitabo ky’olukiiko nga temunnasasula.')}
                   </p>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Date of meeting', 'Olunaku lw’ekizibu')}</label>
+                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Date of meeting', 'Olunaku lw’olukiiko')}</label>
                       <input type="date" value={resDate} onChange={(e) => setResDate(e.target.value)} className="w-full min-h-[44px] px-2 rounded-lg border border-border-line bg-canvas-bg text-xs font-mono" />
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Minutes number', 'Namba ya minansi')}</label>
-                      <input value={resMinutes} onChange={(e) => setResMinutes(e.target.value)} placeholder={str('e.g. Min 04/2026', 'ekikulu: Min 04/2026')} className="w-full min-h-[44px] px-2 rounded-lg border border-border-line bg-canvas-bg text-xs" />
+                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Minutes number', 'Nnamba y’ebiwandiiko')}</label>
+                      <input value={resMinutes} onChange={(e) => setResMinutes(e.target.value)} placeholder={str('e.g. Min 04/2026', 'okugeza: Min 04/2026')} className="w-full min-h-[44px] px-2 rounded-lg border border-border-line bg-canvas-bg text-xs" />
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Members present', 'Abakiise abaliwo')}</label>
+                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Members present', 'Bammemba abaaliwo')}</label>
                       <input type="number" min={0} value={resAttendees} onChange={(e) => setResAttendees(e.target.value)} className="w-full min-h-[44px] px-2 rounded-lg border border-border-line bg-canvas-bg text-xs font-mono" />
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Said no', 'Bateeyeezza')}</label>
+                      <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Said no', 'Abagambye nedda')}</label>
                       <input type="number" min={0} value={resAgainst} onChange={(e) => setResAgainst(e.target.value)} className="w-full min-h-[44px] px-2 rounded-lg border border-border-line bg-canvas-bg text-xs font-mono" />
                     </div>
                   </div>
                   <p className="text-[10px] font-bold text-text-muted uppercase">
-                    {str('Tap who said yes', 'Londa abali eyatendera')}
+                    {str('Tap who said yes', 'Nyiga abagambye yee')}
                   </p>
                   <div className="grid grid-cols-2 gap-1.5 max-h-[180px] overflow-y-auto pr-1">
                     {members.map((m) => {
@@ -437,13 +437,13 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                     })}
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Note (optional)', 'Obunaku (kintu kikene) ')}</label>
+                    <label className="text-[10px] font-bold text-text-muted uppercase block mb-1">{str('Note (optional)', 'Ebirala (si bya buwaze)')}</label>
                     <input value={resNote} onChange={(e) => setResNote(e.target.value)} className="w-full min-h-[44px] px-2 rounded-lg border border-border-line bg-canvas-bg text-xs" />
                   </div>
                   <div className={`rounded-lg p-2.5 text-[11px] ${check.ok ? 'bg-status-ok-bg text-status-ok-tx' : 'bg-status-warn-bg text-status-warn-tx'}`}>
                     {check.ok ? (
                       <span className="font-bold">
-                        {str(`Quorum met: ${check.approved} of ${check.present} present approved.`, `Abali batimera: ${check.approved} ku ${check.present} abali.`)}
+                        {str(`Quorum met: ${check.approved} of ${check.present} present approved.`, `Omuwendo ogwetaagisa gutuuse: ${check.approved} ku ${check.present} abaaliwo bakkirizza.`)}
                       </span>
                     ) : (
                       <ul className="space-y-0.5 font-sans">
@@ -460,7 +460,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                     className={`w-full min-h-[48px] rounded-lg font-bold text-xs flex items-center justify-center gap-1.5 ${check.ok && onRecordResolution ? 'bg-primary-container text-white' : 'bg-canvas-bg text-text-muted border border-border-line opacity-70'}`}
                   >
                     <span className="material-symbols-outlined text-base">how_to_vote</span>
-                    {recorded ? str('Record the change', 'Yandike ekikyendekezo') : str('Record the resolution', 'Yandike obujja')}
+                    {recorded ? str('Record the change', 'Wandiika enkyukakyuka') : str('Record the resolution', 'Wandiika ekyasaliddwawo')}
                   </button>
                 </>
               )}
@@ -470,7 +470,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
           {/* Disbursal Mode & Action */}
           <section className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-3">
             <h3 className="text-xs font-bold text-primary block uppercase tracking-wider">
-              {str('Share-Out Ceremony Protocol', 'Enkanisa y’okugaba emigabo')}
+              {str('Share-Out Ceremony Protocol', 'Emitendera gy’okugabana')}
             </h3>
             {keysPossible ? (
               <>
@@ -478,7 +478,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                 <p className="text-[11px] text-text-muted">
                   {str(
                     'This empties the box and the loan fund, so 2 different officers turn the keys — each with their own PIN. Hand the phone over.',
-                    'Kino kumula ssanduku n’ekizimbeero k’ebyewolo, nga kino abakulu abiri ABAALI BWE BAKUJAANIDDWA bayoola bisumuluzo — buli ng’ebikwate bye. Muke ssimu eri omukulu omulala.'
+                    'Kino kiggyamu ssente zonna mu ebokisi ne mu z’amabanja, kale abakungu 2 ab’enjawulo bakozesa ebisumuluzo — buli omu ne PIN ye. Essimu giwaayo.'
                   )}
                 </p>
               </>
@@ -486,7 +486,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
               <p className="text-[11px] text-status-warn-tx bg-status-warn-bg rounded-lg p-2.5 font-bold">
                 {str(
                   'Only one officer can approve payments, so the two-key rule cannot run. Anyone with the phone could empty the group — add a second officer in Users.',
-                  'Omukulu gumala n’omwe asobola okukkiriza, nga kino tebeka kikwata. Anyone ali n’ekisanyu kimwe asobola okumula ekibiina — yongera omukulu omulala mu Users.'
+                  'Omukungu omu yekka y’asobola okukakasa okusasula, kale etteeka ly’ebisumuluzo ebibiri terisobola kukola. Buli alina essimu asobola okumalawo ssente z’ekibiina — yongerako omukungu ow’okubiri mu Abakozesa.'
                 )}
               </p>
             )}
@@ -507,7 +507,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                 }`}
               >
                 <span className="material-symbols-outlined text-sm">payments</span>
-                <span>{str('Physical Cash Handover', 'Okuyisa ssente nkalu')}</span>
+                <span>{str('Physical Cash Handover', 'Okukwasa ssente enkalu')}</span>
               </button>
               <button
                 type="button"
@@ -515,19 +515,19 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                 className="p-2.5 rounded-lg border text-xs font-bold flex items-center justify-center gap-1.5 bg-canvas-bg text-text-muted border-border-line opacity-60"
               >
                 <span className="material-symbols-outlined text-sm">send_to_mobile</span>
-                <span>{str('MoMo setup needed', 'MoMo kimuli')}</span>
+                <span>{str('MoMo setup needed', 'MoMo yeetaaga okuteekateekebwa')}</span>
               </button>
             </div>
 
             {isSimulated ? (
               <div className="p-3 bg-status-ok-bg border border-secondary rounded-lg text-center space-y-2 animate-in zoom-in-95">
                 <span className="text-xs font-bold text-status-ok-tx block">
-                  {str('Share-Out Ceremony Prepared Successfully!', 'Enkanisa y’okugaba emigabo erakabiddwa bulungi!')}
+                  {str('Share-Out Ceremony Prepared Successfully!', 'Okugabana kuteeseteese bulungi!')}
                 </span>
                 <p className="text-[11px] text-emerald-800">
                   {str(
                     `Calculated payouts for all ${members.length} members with official passbook closing sign-offs.`,
-                    `Ssente ezikusabidwa za buli mukiise (${members.length}) ziri ku ppaasibuku era zaakafowolesa omukono.`
+                    `Bye buli mmemba ku ${members.length} by’afuna bibaliddwa, n’emikono mu butabo.`
                   )}
                 </p>
                 <button
@@ -536,7 +536,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                   type="button"
                 >
                   <span className="material-symbols-outlined text-sm">print</span>
-                  {str('Print Full Share-Out Audit Roster', 'Printa olutodde lw’okukebera kwonna')}
+                  {str('Print Full Share-Out Audit Roster', 'Kuba olukalala lwonna olw’okugabana')}
                 </button>
                 {onExecuteShareOut && !executed && !confirmExecute && resolutionOk && (
                   <button
@@ -547,9 +547,9 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                     <span className="material-symbols-outlined text-sm">payments</span>
                     {keysPossible
                       ? waitingSecondKey
-                        ? str('Confirm the payout (key 2/2)', 'Kakasa okuyisa (kisumuluzo 2/2)')
-                        : str('Execute Share-Out (key 1/2)', 'Kola okugaba emigabo (kisumuluzo 1/2)')
-                      : str('Execute Share-Out (post to passbooks)', 'Kola okugaba emigabo (yikize mu bitabo)')}
+                        ? str('Confirm the payout (key 2/2)', 'Kakasa okusasula (ekisumuluzo 2/2)')
+                        : str('Execute Share-Out (key 1/2)', 'Kola okugabana (ekisumuluzo 1/2)')
+                      : str('Execute Share-Out (post to passbooks)', 'Kola okugabana (wandiika mu butabo)')}
                   </button>
                 )}
                 {keyError && !keyModalOpen && (
@@ -560,7 +560,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                     <p className="text-xs font-bold text-primary">
                       {str(
                         `Pay UGX ${result.totalNetPayout.toLocaleString('en-US')} to ${members.length} members? UGX ${result.totalDeductedLoans.toLocaleString('en-US')} in loans will be deducted first. Shares reset for the new cycle. This cannot be undone — take a snapshot first.`,
-                        `Oloke UGX ${result.totalNetPayout.toLocaleString('en-US')} mu bakulu ${members.length}? UGX ${result.totalDeductedLoans.toLocaleString('en-US')} mu byewolo biggulwa okuba kk. Emigabo giba ku enziringana empya. Eki tekakwatibwa — tonda endandikwa esooka.`
+                        `Osasule UGX ${result.totalNetPayout.toLocaleString('en-US')} eri bammemba ${members.length}? UGX ${result.totalDeductedLoans.toLocaleString('en-US')} ez’amabanja zijja kusalibwako. Emigabo gijja kutandika buto mu nziringana empya. Kino tekisobola kuddizibwa mabega.`
                       )}
                     </p>
                     <div className="flex gap-2">
@@ -569,7 +569,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                         className="flex-1 py-2 bg-primary-container text-white font-bold text-xs rounded-lg"
                         type="button"
                       >
-                        {str('Confirm Payout', 'Kakasa okuyisa')}
+                        {str('Confirm Payout', 'Kakasa okusasula')}
                       </button>
                       <button
                         onClick={() => setConfirmExecute(false)}
@@ -584,13 +584,13 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                 {policyActive && !resolutionOk && !executed && (
                   <p className="text-[11px] text-status-warn-tx bg-status-warn-bg rounded-lg p-2.5 font-bold">
                     {staleApproval
-                      ? str('Record the resolution again — the split changed after it was approved.', 'Yandike obujja muliro — okugawanya kakyukizamu nga bwaali mumyango.')
-                      : str('Paying out is locked until the members approve this split. Record their resolution above first.', 'Okugaba kukakibwa nga abakiise tebakkiriza. Yandike obujja bwabo nga okumala.')}
+                      ? str('Record the resolution again — the split changed after it was approved.', 'Ddamu owandiike ekyasaliddwawo — engabanya yakyuka nga bamaze okugikkiriza.')
+                      : str('Paying out is locked until the members approve this split. Record their resolution above first.', 'Okusasula kusibiddwa okutuusa nga bammemba bakkirizza engabanya. Sooka owandiike kye basazeewo waggulu.')}
                   </p>
                 )}
                 {executed && (
                   <p className="text-xs font-bold text-status-ok-tx">
-                    {str('Share-out executed and posted to every passbook. A new cycle has started.', 'Okugaba emigabo kwakokolwa era kwatandikwa mu ppaasibuku buli kiseeko. Enziringana empya etandikiddwa.')}
+                    {str('Share-out executed and posted to every passbook. A new cycle has started.', 'Okugabana kukoleddwa era kuwandiikiddwa mu butabo bwonna. Enziringana empya etandise.')}
                   </p>
                 )}
               </div>
@@ -601,7 +601,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                 className="w-full min-h-[48px] bg-secondary hover:bg-emerald-700 text-white font-bold rounded-lg text-xs flex items-center justify-center gap-2 active:scale-95 transition shadow"
               >
                 <span className="material-symbols-outlined text-base">calculate</span>
-                <span>{str('Preview payout slips (no money is paid)', 'Laba empapula z’okugaba (tewali nsimbi zisasulwa)')}</span>
+                <span>{str('Preview payout slips (no money is paid)', 'Laba empapula z’okugabana (tewali ssente zisasulwa)')}</span>
               </button>
             )}
           </section>
@@ -613,10 +613,10 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
         language={language}
         keyLabel={
           waitingSecondKey
-            ? str('Key 2/2 — release the share-out', 'Kisumuluzo 2/2 — fumba okugaba emigabo')
-            : str('Key 1/2', 'Kisumuluzo 1/2')
+            ? str('Key 2/2 — release the share-out', 'Ekisumuluzo 2/2 — fulumya ssente z’okugabana')
+            : str('Key 1/2', 'Ekisumuluzo 1/2')
         }
-        memberLine={str(`Cycle ${cycle} share-out · ${members.length} members`, `Okugaba emigabo kizibu #${cycle} · ${members.length} abakiise`)}
+        memberLine={str(`Cycle ${cycle} share-out · ${members.length} members`, `Okugabana kw’enziringana ${cycle} · bammemba ${members.length}`)}
         amountText={`UGX ${result.totalNetPayout.toLocaleString('en-US')}`}
         officers={keyOfficers.length > 0 ? keyOfficers : officers}
         excludeName={liveApproval?.firstApprovedBy}
@@ -629,9 +629,9 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
-                {str('Member Payout Registry', 'Amatendekero g’essente za’abakiise')}
+                {str('Member Payout Registry', 'Olukalala lw’abasasulwa')}
               </h3>
-              <p className="text-[11px] text-text-muted">{str('Proportional to shares saved', 'Kigendererwa buli mugabo omuterekeze')}</p>
+              <p className="text-[11px] text-text-muted">{str('Proportional to shares saved', 'Kusinziira ku migabo gy’oterese')}</p>
             </div>
             <button
               onClick={handlePrintSlips}
@@ -639,7 +639,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
               type="button"
             >
               <span className="material-symbols-outlined text-sm">print</span>
-              {str('Print', 'Printa')}
+              {str('Print', 'Kuba ku lupapula')}
             </button>
           </div>
 
@@ -659,8 +659,8 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                       </span>
                     </div>
                     <span className="text-[11px] text-text-muted">
-                      {p.shares} {str('shares', 'emigabo')} · {str('Saved', 'Aterekedde')} UGX {p.saved.toLocaleString('en-US')}
-                      {p.deductedLoan > 0 && ` · ${str('Loan deducted', 'Ekyewolo kiggyulwa')} UGX ${p.deductedLoan.toLocaleString('en-US')}`}
+                      {p.shares} {str('shares', 'emigabo')} · {str('Saved', 'Aterese')} UGX {p.saved.toLocaleString('en-US')}
+                      {p.deductedLoan > 0 && ` · ${str('Loan deducted', 'Ebbanja erisaliddwako')} UGX ${p.deductedLoan.toLocaleString('en-US')}`}
                     </span>
                   </div>
                   <div className="text-right font-mono shrink-0">
@@ -668,7 +668,7 @@ export const CycleShareOutView: React.FC<CycleShareOutViewProps> = ({
                       UGX {p.netPayout.toLocaleString('en-US')}
                     </span>
                     <span className="text-[10px] text-status-ok-tx font-bold font-sans">
-                      +UGX {p.profit.toLocaleString('en-US')} {str('profit', 'magoba')}
+                      +UGX {p.profit.toLocaleString('en-US')} {str('profit', 'amagoba')}
                     </span>
                   </div>
                 </div>

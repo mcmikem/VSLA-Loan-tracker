@@ -119,14 +119,14 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                {language === 'LU' ? 'Akawunti kange' : 'My Account'}
+                {language === 'LU' ? 'Akawunti yange' : 'My Account'}
               </span>
               <span className="text-[11px] text-text-muted">
-                 {str('My savings, loans & businesses', 'Enterekanya yange, ebyewolo n’enteekateeka')}
+                 {str('My savings, loans & businesses', 'Eby’okutereka, amabanja ne bizinensi byange')}
               </span>
             </div>
           </button>
-          <p className="col-span-2 text-[11px] font-bold uppercase tracking-wider text-text-muted pt-1">{language === 'LU' ? 'Ensimbi' : 'Money'}</p>
+          <p className="col-span-2 text-[11px] font-bold uppercase tracking-wider text-text-muted pt-1">{language === 'LU' ? 'Ssente' : 'Money'}</p>
           <button
             onClick={() => handleSelectMoreOption('welfare_fund', 'more')}
             className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
@@ -139,7 +139,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                 {t.home.welfareFund}
               </span>
               <span className="text-[11px] text-text-muted">
-                 {str('Emergency fund', 'Enkoba y’obuyambi')}
+                 {str('Emergency fund', 'Obuyambi')}
               </span>
             </div>
           </button>
@@ -153,10 +153,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                 {str('Share-out', 'Okugaba emigabo')}
+                 {str('Share-out', 'Okugabana')}
               </span>
               <span className="text-[11px] text-text-muted">
-                 {str('Dividends & payouts', 'Amagoba n’ebikomo')}
+                 {str('Dividends & payouts', 'Amagoba n’okusasulwa')}
               </span>
             </div>
           </button>
@@ -170,7 +170,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                 {str('Send MoMo', 'Sindika MoMo')}
+                 {str('Send MoMo', 'Weereza MoMo')}
               </span>
                <span className="text-[11px] text-text-muted">{str('MTN & Airtel Money', 'MTN ne Airtel Money')}</span>
             </div>
@@ -184,10 +184,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                {language === 'LU' ? 'Kaduuka'  : 'Group Shop'}
+                {language === 'LU' ? 'Edduuka'  : 'Group Shop'}
               </span>
               <span className="text-[11px] text-text-muted">
-                {language === 'LU' ? 'Ebintu n\'amagoba'  : 'Stock, sales & profit'}
+                {language === 'LU' ? 'Ebintu, ebitundiddwa n’amagoba'  : 'Stock, sales & profit'}
               </span>
             </div>
           </button>
@@ -200,10 +200,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                {language === 'LU' ? 'Lipoota z\'Ensimbi'  : 'Financial Reports'}
+                {language === 'LU' ? 'Lipoota z’ensimbi'  : 'Financial Reports'}
               </span>
               <span className="text-[11px] text-text-muted">
-                 {str('Arrears, exports & health', 'Amabanja, exports n’ebilamu')}
+                 {str('Arrears, exports & health', 'Ebbanja erikeereye, lipoota n’embeera y’ekibiina')}
               </span>
             </div>
           </button>
@@ -218,10 +218,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                 {str('Constitution & fines', 'Ssemateeka n engenassi')}
+                 {str('Constitution & fines', 'Ssemateeka n’engassi')}
               </span>
               <span className="text-[11px] text-text-muted">
-                 {str('Rules & penalties', 'Amateeka n engenassi')}
+                 {str('Rules & penalties', 'Amateeka n’engassi')}
               </span>
             </div>
           </button>
@@ -236,10 +236,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                {language === 'LU' ? 'Ggalawo Ebokisi'  : 'Close Box'}
+                {language === 'LU' ? 'Ggalawo ebokisi'  : 'Close Box'}
               </span>
               <span className="text-[11px] text-text-muted">
-                {language === 'LU' ? 'Bala ensimbi'  : 'Reconcile & Padlock'}
+                {language === 'LU' ? 'Bala ssente osibe'  : 'Reconcile & Padlock'}
               </span>
             </div>
           </button>
@@ -253,10 +253,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                 {str('Audio broadcast', 'Amaloboozi')}
+                 {str('Audio broadcast', 'Okulanga mu ddoboozi')}
               </span>
               <span className="text-[11px] text-text-muted">
-                 {str('Voice summary', 'Amagambo mu ddoboozi')}
+                 {str('Voice summary', 'Obufunze mu ddoboozi')}
               </span>
             </div>
           </button>
@@ -288,10 +288,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                 {str('Group settings', 'Enteekateeka y’ekibiina')}
+                 {str('Group settings', 'Enteekateeka z’ekibiina')}
               </span>
               <span className="text-[11px] text-text-muted">
-                 {str('Name, shares, welfare', 'Erinya, emigabo n’enkoba')}
+                 {str('Name, shares, welfare', 'Erinnya, emigabo, obuyambi')}
               </span>
             </div>
           </button>
@@ -329,10 +329,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                {language === 'LU' ? 'Buyambi'  : 'Help & Support'}
+                {language === 'LU' ? 'Obuyambi n’okubuuza'  : 'Help & Support'}
               </span>
               <span className="text-[11px] text-text-muted">
-                {language === 'LU' ? 'Ebyokuddamu ne WhatsApp'  : 'FAQs & WhatsApp'}
+                {language === 'LU' ? 'Ebibuuzo ne WhatsApp'  : 'FAQs & WhatsApp'}
               </span>
             </div>
           </button>
@@ -348,7 +348,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                 {language === 'LU' ? 'Ebikwata ku App'  : 'About the App'}
               </span>
               <span className="text-[11px] text-text-muted">
-                 {str('What it does & install', 'Kiki app ekola n’okugisiza')}
+                 {str('What it does & install', 'Ky’ekola n’engeri y’okugiteeka ku ssimu')}
               </span>
             </div>
           </button>
@@ -361,10 +361,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
             <div>
               <span className="font-bold text-sm block text-primary">
-                {language === 'LU' ? 'Amateeka n’ebyama' : 'Terms & privacy'}
+                {language === 'LU' ? 'Amateeka n’eby’ekyama' : 'Terms & privacy'}
               </span>
               <span className="text-[11px] text-text-muted">
-                {language === 'LU' ? 'Amateeka n\'ebyama'  : 'Terms, privacy, bylaws'}
+                {language === 'LU' ? 'Amateeka, eby’ekyama ne ssemateeka'  : 'Terms, privacy, bylaws'}
               </span>
             </div>
           </button>
@@ -382,13 +382,13 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
       const lu = language === 'LU';
       return (
         <nav
-           aria-label={str('Main mobile navigation', 'Butambuliro bw\'ekikola') }
+           aria-label={str('Main mobile navigation', 'Menu y’essimu') }
           className="fixed bottom-0 left-0 w-full z-50 bg-surface-card border-t border-border-line shadow-[0px_-2px_10px_rgba(0,0,0,0.06)]"
         >
           <div className="max-w-lg mx-auto flex justify-around items-center px-1 py-1.5">
-            {tabBtn('members', 'member_home', 'account_circle', lu ? 'Akawunti kange' : 'My Account')}
-            {tabBtn('shop', 'shop', 'storefront', lu ? 'Kaduuka' : 'Shop')}
-            {tabBtn('loans', 'new_loan', 'add_card', lu ? 'Ebyewolo' : 'Loan')}
+            {tabBtn('members', 'member_home', 'account_circle', lu ? 'Akawunti yange' : 'My Account')}
+            {tabBtn('shop', 'shop', 'storefront', lu ? 'Edduuka' : 'Shop')}
+            {tabBtn('loans', 'new_loan', 'add_card', lu ? 'Amabanja' : 'Loan')}
             {tabBtn('more', 'help', 'help', lu ? 'Obuyambi' : 'Help')}
           </div>
         </nav>
@@ -547,7 +547,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
               storefront
             </span>
             <span className="text-label-sm font-label-sm font-semibold tracking-tight mt-0.5">
-              {language === 'LU' ? 'Kaduuka' : 'Shop'}
+              {language === 'LU' ? 'Edduuka' : 'Shop'}
             </span>
           </button>
 

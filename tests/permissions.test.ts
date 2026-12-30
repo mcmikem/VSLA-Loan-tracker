@@ -50,7 +50,7 @@ describe('a flag the app shows must be a flag the app keeps', () => {
     const en: Language = 'EN';
     const lu: Language = 'LU';
     expect(permissionRefusal(secretary, 'canDisburseWelfare', en)).toMatch(/officer who may pay welfare/);
-    expect(permissionRefusal(secretary, 'canDisburseWelfare', lu)).toMatch(/omukulu/);
+    expect(permissionRefusal(secretary, 'canDisburseWelfare', lu)).toMatch(/omukungu/);
     expect(permissionRefusal(secretary, 'canLockBox', en)).toMatch(/box key/);
     expect(permissionRefusal(member, 'canRecordShares', en)).toMatch(/not allowed to record shares/);
     for (const permission of ['canLockBox', 'canApproveLoans', 'canDisburseWelfare', 'canRecordShares', 'canRequestLoan', 'canManageBackups'] as const) {

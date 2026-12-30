@@ -163,7 +163,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
     });
     const msg =
       language === 'LU'
-        ? `Okusasula ssente enkalu kwa UGX ${applied.toLocaleString()} kuweereddwa ${member.name}!`
+        ? `Ssente enkalu UGX ${applied.toLocaleString()} eza ${member.name} ziwandiikiddwa ng’asasudde!`
          : `Cash repayment of UGX ${applied.toLocaleString()} recorded for ${member.name}!`;
     setFeedbackNotice(msg);
     setTimeout(() => setFeedbackNotice(null), 4000);
@@ -192,7 +192,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
     });
     const msg =
       language === 'LU'
-        ? `Emigabo ${sharesToBuy} mipya (UGX ${cost.toLocaleString()}) gisimbiddwa kyetemba kya ${member.name}!`
+        ? `Emigabo emipya ${sharesToBuy} (UGX ${cost.toLocaleString()}) giwandiikiddwa mu katabo ka ${member.name}!`
          : `Successfully stamped ${sharesToBuy} new shares (UGX ${cost.toLocaleString()}) for ${member.name}!`;
     setFeedbackNotice(msg);
     setTimeout(() => setFeedbackNotice(null), 4000);
@@ -207,11 +207,11 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
             <span className="w-2 h-2 rounded-full bg-leaf" />
             <span>
               {language === 'LU'
-                 ? 'KIKOLA AWATALI YINTANEETI · Ebizibu biri mu ssimu'
+                 ? 'KIKOLA AWATALI YINTANEETI · Biterekeddwa ku ssimu'
                  : 'OFFLINE READY · Phone Memory Active'}
             </span>
           </div>
-            <span className="text-[11px] opacity-80 font-mono">{str('Saved on this phone', 'Ebiri ku ssimu eno')}</span>
+            <span className="text-[11px] opacity-80 font-mono">{str('Saved on this phone', 'Kiterekeddwa ku ssimu eno')}</span>
         </div>
       </div>
 
@@ -292,7 +292,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
             </h2>
           </div>
           <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-surface-container-high text-primary">
-            {str('Cycle', 'Enziringana')} {cycle} · {str('Week', 'Wiiki')} {meetingNo}
+            {str('Cycle', 'Omuzingo')} {cycle} · {str('Week', 'Wiiki')} {meetingNo}
           </span>
         </div>
 
@@ -320,7 +320,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                     type="button"
                     onClick={() => photoRef.current?.click()}
                     disabled={photoBusy}
-                    title={language === 'LU' ? 'Kubya ekifaananyi' : 'Retake face photo'}
+                    title={language === 'LU' ? 'Ddamu okukuba ekifaananyi' : 'Retake face photo'}
                     className="w-9 h-9 rounded-full bg-white/15 border border-white/40 text-white flex items-center justify-center active:scale-95 disabled:opacity-50"
                   >
                     <span className="material-symbols-outlined text-[18px]">
@@ -357,9 +357,9 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                 </p>
                 {(member.kinName || member.guarantorName) && (
                   <p className="text-[11px] text-white/80 mt-1">
-                     {member.kinName ? `${str('Kin', 'Omulanda')}: ${member.kinName}${member.kinPhone ? ` (${shownPhone(member.kinPhone)})` : ''}` : ''}
+                     {member.kinName ? `${str('Kin', 'Ow’oluganda')}: ${member.kinName}${member.kinPhone ? ` (${shownPhone(member.kinPhone)})` : ''}` : ''}
                     {member.kinName && member.guarantorName ? ' · ' : ''}
-                     {member.guarantorName ? `${str('Guarantor', 'Omuyima')}: ${member.guarantorName}${member.guarantorPhone ? ` (${shownPhone(member.guarantorPhone)})` : ''}` : ''}
+                     {member.guarantorName ? `${str('Guarantor', 'Amweyimirira (mmemba)')}: ${member.guarantorName}${member.guarantorPhone ? ` (${shownPhone(member.guarantorPhone)})` : ''}` : ''}
                   </p>
                 )}
               </div>
@@ -386,13 +386,13 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                {member.phone && member.phone !== '—' ? (
                  <span className="material-symbols-outlined text-secondary-fixed text-[16px]">verified</span>
                ) : (
-                   <span className="text-[10px] text-white/70">{str('No phone', 'Tewali simu')}</span>
+                   <span className="text-[10px] text-white/70">{str('No phone', 'Talina ssimu')}</span>
                )}
             </div>
             <div className="flex items-center gap-1 text-primary-fixed">
               <span className="material-symbols-outlined text-[16px]">check_circle</span>
               <span>
-                 {str('Attendance', 'Okubeerawo')}: {member.attendance}
+                 {str('Attendance', 'Abaliwo')}: {member.attendance}
               </span>
             </div>
           </div>
@@ -418,10 +418,10 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
               <div className="col-span-2 bg-surface-container-low p-3 rounded-lg border border-border-strong space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-primary uppercase tracking-wide">
-                    {str('Equity statement', 'Kiteera kya netto')}
+                    {str('Equity statement', 'Lipoota y’emigabo gyo')}
                   </span>
                   <span className="text-[11px] text-text-muted">
-                    {equityStatement.category}{equityStatement.since ? ` · ${str('member since', 'kirimu okuva ku')} ${equityStatement.since}` : ''}
+                    {equityStatement.category}{equityStatement.since ? ` · ${str('member since', 'mmemba okuva')} ${equityStatement.since}` : ''}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
@@ -430,17 +430,17 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                     <span className="block font-mono font-bold text-primary">{equityStatement.shares} @ UGX {equityStatement.sharePrice.toLocaleString()}</span>
                   </div>
                   <div>
-                    <span className="block text-text-muted">{str('Interest this cycle', 'Ssali ekizibu kino')}</span>
+                    <span className="block text-text-muted">{str('Interest this cycle', 'Amagoba g’enziringana eno')}</span>
                     <span className="block font-mono font-bold text-status-ok-tx">
                       {equityStatement.interest > 0 ? `UGX ${equityStatement.interest.toLocaleString()}` : `— (${equityStatement.interestRatePct}%)`}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-text-muted">{str('Still owed', 'Obusigala nga')}</span>
+                    <span className="block text-text-muted">{str('Still owed', 'Ekikyabanjibwa')}</span>
                     <span className="block font-mono font-bold text-primary">UGX {equityStatement.loan.toLocaleString()}</span>
                   </div>
                   <div>
-                    <span className="block text-text-muted">{str('Net equity', 'Netto')}</span>
+                    <span className="block text-text-muted">{str('Net equity', 'Omuwendo gw’emigabo ogusigaddewo')}</span>
                     <span className="block font-mono font-bold text-primary">UGX {equityStatement.netEquity.toLocaleString()}</span>
                   </div>
                 </div>
@@ -457,7 +457,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                 UGX {member.maxBorrowLimit.toLocaleString('en-US')}
               </div>
               <p className="text-[11px] text-secondary font-semibold mt-0.5">
-                  {member.loanBalance > 0 ? str('Loan active', 'Banja ekikolo') : member.maxBorrowLimit > 0 ? str('Eligible', 'Yanabaleka') : str('No savings yet', 'Tewali nterekanya')}
+                  {member.loanBalance > 0 ? str('Loan active', 'Alina ebbanja') : member.maxBorrowLimit > 0 ? str('Eligible', 'Asaanira') : str('No savings yet', 'Tewannabaawo bya kutereka')}
               </p>
             </div>
 
@@ -474,8 +474,8 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
               </div>
               <p className="text-[11px] font-semibold mt-0.5">
                  {member.loanBalance > 0
-                   ? str('Active loan obligation', 'Banja ly’ekyewolo erisigadde')
-                   : str('No active debt', 'Tewali bbanja erisigadde')}
+                   ? str('Active loan obligation', 'Ebbanja eritannaggwa')
+                   : str('No active debt', 'Tewali bbanja')}
               </p>
             </div>
 
@@ -491,7 +491,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                 UGX {member.welfareBalance.toLocaleString('en-US')}
               </div>
               <p className="text-[11px] text-status-ok-tx font-semibold mt-0.5">
-                 {str('Fully up to date', 'Yasasudde bulungi')}
+                 {str('Fully up to date', 'Byonna abisasudde bulungi')}
               </p>
             </div>
           </div>
@@ -505,7 +505,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                 {t.passbook.stampCard}
               </h4>
               <p className="text-xs text-text-muted">
-                  {str('Cycle', 'Enziringana')} {cycle}: {str('stamp strip', 'kaadi ya sitamu')}
+                  {str('Cycle', 'Omuzingo')} {cycle}: {str('stamp strip', 'kkaadi ya sitampu')}
               </p>
             </div>
             <button
@@ -565,7 +565,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                     WK {st.week}
                   </span>
                   <span className="text-[9px] text-text-muted font-mono">
-                     {st.status === 'close' ? str('Close', 'Ggala') : str('Next', 'Olulaku')}
+                     {st.status === 'close' ? str('Close', 'Ggalawo') : str('Next', 'Ekiddako')}
                   </span>
                 </div>
               );
@@ -579,22 +579,22 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
           <div className="flex items-center justify-between">
             <div>
               <span className="text-xs font-bold text-secondary">
-                 {str('Active loan', 'Banja erisigadde')}
+                 {str('Active loan', 'Ebbanja eritannaggwa')}
               </span>
               <h4 className="text-headline-sm font-headline-sm text-primary font-bold">
                 {member.loanBalance > 0
-                   ? `${str('Active balance', 'Banja erisigadde')}: UGX ${member.loanBalance.toLocaleString()}`
-                   : str('No active loan debt', 'Tewali bbanja erisigadde')}
+                   ? `${str('Active balance', 'Ebbanja eritannaggwa')}: UGX ${member.loanBalance.toLocaleString()}`
+                   : str('No active loan debt', 'Tewali bbanja')}
               </h4>
             </div>
             {member.loanBalance > 0 ? (
               <span className="px-2 py-1 rounded bg-status-ok-bg text-status-ok-tx text-xs font-bold flex items-center gap-1">
                 <span className="material-symbols-outlined text-[16px]">check_circle</span>
-                 {str('Active', 'Eriso') }
+                 {str('Active', 'Alina ebbanja') }
               </span>
             ) : (
               <span className="px-2 py-1 rounded bg-surface-container text-text-muted text-xs font-semibold">
-                 {str('Clear', 'Tukimuddwa')}
+                 {str('Clear', 'Tabanjibwa')}
               </span>
             )}
           </div>
@@ -609,7 +609,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
               </div>
               <div className="text-right">
                 <span className="text-text-muted block text-[11px]">
-                   {str('Next due meeting', 'Olukuŋŋaana oluddako')}
+                   {str('Next due meeting', 'Olukiiko oluddako')}
                 </span>
                    <span className="font-bold text-on-surface">Meeting #{meetingNo + 1} (next meeting)</span>
               </div>
@@ -660,14 +660,14 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                 {t.passbook.passbookLedger}
               </h4>
               <p className="text-xs text-text-muted">
-                 {str('Signed field meeting entries', 'Ebiwandiiko by’olukuŋŋaana ebikakasseetwa')}
+                 {str('Signed field meeting entries', 'Ebyawandiikibwa mu nkiiko ne bikakasibwa')}
               </p>
             </div>
           </div>
 
           {member.ledger.length === 0 ? (
             <div className="text-center py-4 text-xs text-text-muted">
-              {language === 'LU' ? 'Tewali biwandiiko biweddeko eri mmemba ono.'  : 'No recent ledger entries for this member yet.'}
+              {language === 'LU' ? 'Tewannabaawo biwandiiko bya mmemba ono.'  : 'No recent ledger entries for this member yet.'}
             </div>
           ) : (
             <div className="space-y-2">
@@ -686,7 +686,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                      <p className="text-xs text-text-muted mt-0.5">{entry.subtitle}</p>
                      {entry.shareClassName && (
                        <span className="text-[10px] font-mono text-text-muted block mt-0.5">
-                         {entry.shareClassName} · {entry.unitPrice ? `${str('each', 'kikomo')} UGX ${entry.unitPrice.toLocaleString()}` : str('Price not recorded', 'Omutengo tewawandiikibwa')}
+                         {entry.shareClassName} · {entry.unitPrice ? `${str('each', 'buli emu')} UGX ${entry.unitPrice.toLocaleString()}` : str('Price not recorded', 'Omuwendo tegwawandiikibwa')}
                          {entry.shareCount ? ` · ${entry.shareCount} ${str('shares', 'emigabo')}` : ''}
                        </span>
                      )}
@@ -725,7 +725,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
             className="flex-1 min-h-[40px] px-3 bg-surface-card border border-border-line rounded-lg text-xs font-bold text-primary flex items-center justify-center gap-1.5 active:scale-[0.99]"
           >
             <span className="material-symbols-outlined text-[16px]">download</span>
-             {str('Record (.json)', 'Kikope (.json)')}
+             {str('Record (.json)', 'Fayiro (.json)')}
           </button>
           <button
             type="button"
@@ -757,14 +757,14 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
             </div>
             <p className="text-xs text-text-muted">
               {language === 'LU'
-                 ? `Wandiika ssente eziri ku mubanja eri ${member.name}, UGX ${member.loanBalance.toLocaleString()}.`
+                 ? `Wandiika ssente enkalu ${member.name} z’asasudde ku bbanja lye erya UGX ${member.loanBalance.toLocaleString()}.`
                  : `Record physical cash paid by ${member.name} toward their loan balance of UGX ${member.loanBalance.toLocaleString()}.`}
             </p>
 
             <form onSubmit={handleCashRepaymentSubmit} className="space-y-3">
               <div>
                 <label className="text-xs font-semibold text-text-muted block mb-1">
-                   {str('Repayment amount (UGX)', 'Omuwendo gw’okusasula (UGX)')}
+                   {str('Repayment amount (UGX)', 'Omuwendo gw’asasula (UGX)')}
                 </label>
                 <input
                   type="number"
@@ -778,7 +778,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                 {repaymentAmount > member.loanBalance && (
                   <p className="text-[11px] font-bold text-status-warn-tx bg-status-warn-bg border border-[#FDE68A] rounded-lg p-2 mt-1.5">
                     {language === 'LU'
-                       ? `Omuwendo gwakusukka: mpewo UGX ${(repaymentAmount - member.loanBalance).toLocaleString()} eri ${member.name}. Ekitabo kijja kuwandiika UGX ${member.loanBalance.toLocaleString()} yokka.`
+                       ? `Azisussizza: ddiza ${member.name} UGX ${(repaymentAmount - member.loanBalance).toLocaleString()}. Ekitabo kijja kuwandiika UGX ${member.loanBalance.toLocaleString()} zokka.`
                       : `Overpayment: hand back UGX ${(repaymentAmount - member.loanBalance).toLocaleString()} change to ${member.name}. Only UGX ${member.loanBalance.toLocaleString()} will be recorded.`}
                   </p>
                 )}
@@ -794,7 +794,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                     className="py-1 bg-canvas-bg border rounded text-[11px] font-mono hover:border-primary"
                   >
                     {preset === member.loanBalance
-                       ? str('Full balance', 'Banja lyonna')
+                       ? str('Full balance', 'Ebbanja lyonna')
                       : `${preset / 1000}k`}
                   </button>
                 ))}
@@ -805,7 +805,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                   type="submit"
                   className="flex-1 py-2.5 bg-secondary hover:bg-emerald-700 text-white font-bold text-xs rounded-lg shadow transition"
                 >
-                   {str('Confirm cash receipt', "Kakasa risiti y'ensimbi")}
+                   {str('Confirm cash receipt', "Kakasa nti ofunye ssente")}
                 </button>
                 <button
                   type="button"
@@ -838,7 +838,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
             </div>
             <p className="text-xs text-text-muted">
               {language === 'LU'
-                 ? `Buli mugabo gwa UGX ${currentSharePrice.toLocaleString()}. Yingiza omuwendo gw'emigabo ogula leero.`
+                 ? `Buli mugabo gwa UGX ${currentSharePrice.toLocaleString()}. Wandiika emigabo egiguliddwa leero.`
                  : `Each share costs UGX ${currentSharePrice.toLocaleString()}. Enter the number of shares purchased today.`}
             </p>
             {activeShareClasses.length > 1 && (

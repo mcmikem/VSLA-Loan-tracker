@@ -114,13 +114,13 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({
       const inv = await fetch(`/api/groups/${encodeURIComponent(code)}/invite`);
       const invData = await inv.json().catch(() => ({}));
       if (!inv.ok || !invData.groupId) {
-        setSignError(lu ? 'Tewali kibiina na koodi eno. Buuza Omuwandiisi.' : `No savings group found for "${code}". Ask your secretary.`);
+        setSignError(lu ? `Tewali kibiina kirina koodi "${code}". Buuza Omuwandiisi wo.` : `No savings group found for "${code}". Ask your secretary.`);
         return;
       }
       const acc = await fetch(`/api/accounts?groupId=${encodeURIComponent(invData.groupId)}`);
       const accData = await acc.json().catch(() => ({}));
       if (!acc.ok || !Array.isArray(accData.accounts) || accData.accounts.length === 0) {
-        setSignError(lu ? 'Tewali akawunti. Omuwandiisi akuyingize.' : 'No logins yet — ask the secretary to register you.');
+        setSignError(lu ? 'Tewannabaawo akawunti — saba Omuwandiisi akuwandiike.' : 'No logins yet — ask the secretary to register you.');
         return;
       }
       setSignGroup({ groupId: invData.groupId, groupName: invData.groupName, boxIdentifier: invData.boxIdentifier });
@@ -198,7 +198,7 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({
           </div>
           <h1 className="font-bold text-primary text-xl">VSLA UG</h1>
           <p className="text-xs text-text-muted">
-            {lu ? 'Ensimbi z’Abatuuze — yingira mu kibiina kyo ekiddu' : 'Real groups only — enter your own savings group'}
+            {lu ? 'Ebibiina ebituufu byokka — yingira mu kibiina kyo' : 'Real groups only — enter your own savings group'}
           </p>
         </div>
 
@@ -222,7 +222,7 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({
               ) : null}
               {localGroup.pendingSync && (
                 <p className="text-[11px] text-[#166534]">
-                  {lu ? 'Tekinnaterekebwa ku mutimbagano — ekyo kikolebwa bw’oddamu okuyingira.' : 'Not synced yet — that happens when you continue.'}
+                  {lu ? 'Tekinnaweerezebwa ku mutimbagano — ekyo kikolebwa bw’oneeyongerayo.' : 'Not synced yet — that happens when you continue.'}
                 </p>
               )}
               <button
@@ -231,7 +231,7 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({
                 disabled={resumeBusy}
                 className="w-full min-h-[52px] bg-secondary text-white rounded-lg font-bold text-sm disabled:opacity-60 active:scale-[0.99]"
               >
-                {resumeBusy ? '…' : (lu ? 'Weeyongereyo okuteekateeka' : 'Continue setting up')}
+                {resumeBusy ? '…' : (lu ? 'Weeyongere okuteekateeka' : 'Continue setting up')}
               </button>
               {resumeError && <p className="text-[11px] font-bold text-status-bad-tx">{resumeError}</p>}
             </section>
@@ -239,15 +239,15 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({
           <button type="button" onClick={() => openModal('join')} className={`${bigBtn} bg-secondary text-white`}>
             <span className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold text-lg shrink-0">1</span>
             <span>
-              <span className="block">{lu ? 'Yegatte ku kibiina' : 'Join my group'}</span>
-              <span className="block text-xs font-normal opacity-80">{lu ? 'Kozesa koodi ya kibiina' : 'Use your group invite code'}</span>
+              <span className="block">{lu ? 'Weegatte ku kibiina kyange' : 'Join my group'}</span>
+              <span className="block text-xs font-normal opacity-80">{lu ? 'Kozesa koodi y’ekibiina kyo' : 'Use your group invite code'}</span>
             </span>
           </button>
           <button type="button" onClick={() => openModal('register')} className={`${bigBtn} bg-surface-card border-2 border-border-strong text-primary`}>
             <span className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-lg shrink-0">2</span>
             <span>
-              <span className="block">{lu ? 'Kola ekibiina ekipya' : 'Register a new group'}</span>
-              <span className="block text-xs font-normal text-text-muted">{lu ? 'Omuwandiisi w’ekibiina' : 'For the group secretary'}</span>
+              <span className="block">{lu ? 'Wandiika ekibiina ekipya' : 'Register a new group'}</span>
+              <span className="block text-xs font-normal text-text-muted">{lu ? 'Lwa Muwandiisi w’ekibiina' : 'For the group secretary'}</span>
             </span>
           </button>
         </div>
@@ -259,7 +259,7 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({
               ref={signInRef}
               value={signCode}
               onChange={(e) => setSignCode(e.target.value.toUpperCase())}
-              placeholder={lu ? 'Koodi y’ekibiina (okulagala: BAK-4290)' : 'Group code (e.g. BAK-4290)'}
+              placeholder={lu ? 'Koodi y’ekibiina (okugeza: BAK-4290)' : 'Group code (e.g. BAK-4290)'}
               className="flex-1 min-h-[48px] border border-border-strong rounded-lg px-3 text-sm font-mono font-bold uppercase bg-white"
             />
             <button
@@ -272,11 +272,11 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({
           </form>
           {signError && <p className="text-[11px] font-bold text-status-bad-tx">{signError}</p>}
           <p className="text-[11px] text-text-muted">
-            {lu ? 'Eri ku lupapula lwo olw’okuyita oba buuza Omuwandiisi.' : 'On your invitation slip — or ask the secretary.'}
+            {lu ? 'Eri ku lupapula lwe baakuwa nga bakuyita — oba buuza Omuwandiisi.' : 'On your invitation slip — or ask the secretary.'}
           </p>
           <form onSubmit={doRecover} className="pt-1 border-t border-border-line space-y-2">
             <p className="text-[11px] font-bold text-primary pt-1">
-              {lu ? 'Wabula koodi? Yingiza namba yo eya ssimu.' : 'Lost your code? Enter your phone number.'}
+              {lu ? 'Weerabidde koodi? Yingiza nnamba yo ey’essimu.' : 'Lost your code? Enter your phone number.'}
             </p>
             <div className="flex gap-2">
               <input
@@ -297,7 +297,7 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({
             {recoverError && <p className="text-[11px] font-bold text-status-bad-tx">{recoverError}</p>}
             {recoverDone && recovered.length === 0 && (
               <p className="text-[11px] text-text-muted">
-                {lu ? 'Tewali kibiina na namba eno.' : 'No group registered with this number.'}
+                {lu ? 'Tewali kibiina kiwandiikiddwa ku nnamba eno.' : 'No group registered with this number.'}
               </p>
             )}
             {recovered.map((g) => (

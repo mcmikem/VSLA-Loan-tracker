@@ -34,11 +34,11 @@ export const DefaultPinGate: React.FC<DefaultPinGateProps> = ({
     e.preventDefault();
     if (busy) return;
     if (!/^\d{4}$/.test(next)) {
-      setError(lu ? 'PIN empya: namba 4.' : 'New PIN must be exactly 4 digits.');
+      setError(lu ? 'PIN empya erina kuba ya nnamba 4.' : 'New PIN must be exactly 4 digits.');
       return;
     }
     if (next !== confirm) {
-      setError(lu ? 'PIN ezikwatagana nedda.' : 'New PIN and confirmation do not match.');
+      setError(lu ? 'PIN empya zombi tezifaanagana.' : 'New PIN and confirmation do not match.');
       return;
     }
     if (next === '1234' || next === current) {
@@ -65,17 +65,17 @@ export const DefaultPinGate: React.FC<DefaultPinGateProps> = ({
         <div className="text-center">
           <span className="material-symbols-outlined text-[40px] text-[#854D0E]">lock_reset</span>
           <h1 className="font-bold text-primary text-lg mt-1">
-            {lu ? 'Kyuusa PIN esooke' : 'Change your PIN to continue'}
+            {lu ? 'Kyusa PIN yo okweyongerayo' : 'Change your PIN to continue'}
           </h1>
           <p className="text-xs text-text-muted mt-1">
             {lu
-              ? `${userName} — PIN 1234 tekikkirizibwa. Londa PIN yo ekyama (namba 4).`
+              ? `${userName} — PIN eya 1234 tekkirizibwa wano. Londa PIN yo ey’ekyama (nnamba 4).`
               : `${userName} — default PIN 1234 is not allowed here. Pick a private 4-digit PIN.`}
           </p>
         </div>
         <div>
           <label className="text-[11px] font-bold text-text-muted uppercase block mb-1">
-            {lu ? 'PIN yo kati' : 'Current PIN'}
+            {lu ? 'PIN gy’okozesa kati' : 'Current PIN'}
           </label>
           <input type="password" inputMode="numeric" maxLength={8} value={current} onChange={(e) => setCurrent(e.target.value.replace(/\D/g, ''))} placeholder="••••" className={inputCls} />
         </div>
@@ -87,13 +87,13 @@ export const DefaultPinGate: React.FC<DefaultPinGateProps> = ({
         </div>
         <div>
           <label className="text-[11px] font-bold text-text-muted uppercase block mb-1">
-            {lu ? 'Kakasa PIN empya' : 'Confirm new PIN'}
+            {lu ? 'Ddamu owandiike PIN empya' : 'Confirm new PIN'}
           </label>
           <input type="password" inputMode="numeric" maxLength={4} value={confirm} onChange={(e) => setConfirm(e.target.value.replace(/\D/g, ''))} placeholder="••••" className={inputCls} />
         </div>
         {error && <p className="text-xs font-bold text-red-800 bg-red-50 border border-red-200 rounded-lg p-2.5">{error}</p>}
         <button type="submit" disabled={busy} className="w-full min-h-[52px] bg-primary-container text-white rounded-xl font-bold text-sm active:scale-[0.99] disabled:opacity-60">
-          {busy ? '…' : lu ? 'Kyuusa PIN' : 'Change PIN'}
+          {busy ? '…' : lu ? 'Kyusa PIN' : 'Change PIN'}
         </button>
       </form>
     </div>

@@ -84,15 +84,15 @@ export const ConstitutionFinesView: React.FC<ConstitutionFinesViewProps> = ({
           </button>
           <div>
             <h1 className="text-headline-md font-headline-md text-primary font-bold">
-              {language === 'LU' ? 'Amateeka n’Amisango' : 'Rules & fines'}
+              {language === 'LU' ? 'Amateeka n’engassi' : 'Rules & fines'}
             </h1>
             <p className="text-xs text-text-muted">
-              {str('VSLA Constitution Rules & Fines Ledger', 'Amateeka aga-VSLA n’ekitabo ky’amisango')}
+              {str('VSLA Constitution Rules & Fines Ledger', 'Ssemateeka wa VSLA n’ekitabo ky’engassi')}
             </p>
           </div>
         </div>
         <span className="px-2 py-0.5 rounded bg-status-warn-bg text-status-warn-tx text-xs font-bold font-mono">
-          {str('DISCIPLINE', 'KIKOLOTO')}
+          {str('DISCIPLINE', 'EMPISA')}
         </span>
       </div>
 
@@ -101,17 +101,17 @@ export const ConstitutionFinesView: React.FC<ConstitutionFinesViewProps> = ({
         <div className="flex items-center justify-between">
           <h3 className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
             <span className="material-symbols-outlined text-sm text-status-warn-tx" aria-hidden="true">gavel</span>
-            {str('Pending Uncollected Fines', 'Amisango aga-akungwa')}
+            {str('Pending Uncollected Fines', 'Engassi ezitannasasulwa')}
           </h3>
           <span className="text-xs font-bold bg-status-bad-bg text-status-bad-tx px-2 py-0.5 rounded font-mono">
-            {fines.filter((f) => f.status === 'pending').length} {str('Unpaid', 'Tedda okusubiza')}
+            {fines.filter((f) => f.status === 'pending').length} {str('Unpaid', 'Tezisasuliddwa')}
           </span>
         </div>
 
         <div className="space-y-2 text-xs">
           {fines.filter((f) => f.status === 'pending').length === 0 ? (
             <p className="text-text-muted py-2 text-center">
-              {str('All fines collected or settled.', 'Byonna engassi zigyiddwa oba zigizudde.')}
+              {str('All fines collected or settled.', 'Engassi zonna zisasuliddwa oba zisonyiyiddwa.')}
             </p>
           ) : (
             fines
@@ -146,13 +146,13 @@ export const ConstitutionFinesView: React.FC<ConstitutionFinesViewProps> = ({
                       className="flex-1 py-1.5 bg-secondary text-white font-bold rounded text-[11px] flex items-center justify-center gap-1 active:scale-95"
                     >
                       <span className="material-symbols-outlined text-xs" aria-hidden="true">payments</span>
-                      {str('Collect Cash', 'Giggya ssente')}
+                      {str('Collect Cash', 'Ggyako ssente')}
                     </button>
                     <button
                       onClick={() => onWaiveFine(fine.id)}
                       className="px-2.5 py-1.5 bg-surface-card border border-border-strong text-text-muted hover:text-primary rounded text-[11px] font-semibold"
                     >
-                      {str('Waive', 'Sizaamu')}
+                      {str('Waive', 'Sonyiwa')}
                     </button>
                   </div>
                 </div>
@@ -172,7 +172,7 @@ export const ConstitutionFinesView: React.FC<ConstitutionFinesViewProps> = ({
 
         <div>
           <label className="text-xs font-semibold text-text-muted block mb-1">
-            {str('Offending Member', 'Omukiise asubidwa')}
+            {str('Offending Member', 'Mmemba asobezza')}
           </label>
            <div className="grid grid-cols-2 gap-2 text-xs">
              {members.map((member) => (
@@ -193,7 +193,7 @@ export const ConstitutionFinesView: React.FC<ConstitutionFinesViewProps> = ({
 
         <div>
           <label className="text-xs font-semibold text-text-muted block mb-1">
-            {str('Infraction Category', 'Kikomo ky’ekyalo')}
+            {str('Infraction Category', 'Ekika ky’ensobi')}
           </label>
           <div className="space-y-1 text-xs">
             {INFRACTIONS.map((inf) => (
@@ -219,7 +219,7 @@ export const ConstitutionFinesView: React.FC<ConstitutionFinesViewProps> = ({
           className="w-full min-h-[44px] bg-primary text-white font-bold rounded-lg text-xs flex items-center justify-center gap-1.5 active:scale-95 transition"
         >
           <span className="material-symbols-outlined text-base" aria-hidden="true">add_circle</span>
-          <span>{str('Record Fine in Meeting Ledger', 'Yika engassi mu kitabo ky’olukuŋŋaana')}</span>
+          <span>{str('Record Fine in Meeting Ledger', 'Wandiika engassi mu kitabo ky’olukiiko')}</span>
         </button>
       </form>
 
@@ -232,25 +232,25 @@ export const ConstitutionFinesView: React.FC<ConstitutionFinesViewProps> = ({
           <li>
             {str(
               `Each share is UGX ${sharePrice.toLocaleString('en-US')}. A member may buy up to ${maxShares} shares per meeting.`,
-              `Omugabo gumu gwa UGX ${sharePrice.toLocaleString('en-US')}. Mmemba asobola okugula emigabo egitassukka ${maxShares} mu lukuŋŋaana.`
+              `Buli mugabo gwa UGX ${sharePrice.toLocaleString('en-US')}. Mmemba asobola okugula emigabo egitasukka ${maxShares} mu lukiiko lumu.`
             )}
           </li>
           <li>
             {str(
               `Welfare contribution: UGX ${welfareAmount.toLocaleString('en-US')}.`,
-              `Ssente z’obuyambi: UGX ${welfareAmount.toLocaleString('en-US')}.`
+              `Obuyambi: UGX ${welfareAmount.toLocaleString('en-US')}.`
             )}
           </li>
           <li>
             {str(
               `A loan can be up to ${multiplier}× the borrower’s share savings.`,
-              `Ebbanja lisobola okutuuka ku mirundi ${multiplier} egy’emigabo gy’omuwozi.`
+              `Ebbanja lisobola okutuuka ku mirundi ${multiplier} egy’emigabo gy’alina.`
             )}
           </li>
           <li>
             {str(
               'All box openings and closings require the physical presence and keys of all 3 keyholders.',
-              'Buli lufumba n’okuggya kasanduuko byona bimina abakwasi batatu okubikira ku mubali ne bisumuluzo byabwe.'
+              'Okuggula n’okuggala ebokisi kyetaagisa abakwasi b’ebisumuluzo 3 bonna okubaawo n’ebisumuluzo byabwe.'
             )}
           </li>
         </ul>

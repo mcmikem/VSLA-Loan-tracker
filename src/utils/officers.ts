@@ -36,10 +36,10 @@ export interface OfficerChange {
 }
 
 export const OFFICER_ROLES: { id: UserAccount['role']; label: string; labelLu: string }[] = [
-  { id: 'secretary', label: 'Secretary', labelLu: 'Munaasiki' },
-  { id: 'treasurer', label: 'Treasurer', labelLu: 'Mufunye nsimbi' },
-  { id: 'chairperson', label: 'Chairperson', labelLu: 'Mukiizi w’ekibiina' },
-  { id: 'keyholder', label: 'Keyholder', labelLu: 'Omukwasi w’ebisumuluzo' },
+  { id: 'secretary', label: 'Secretary', labelLu: 'Muwandiisi' },
+  { id: 'treasurer', label: 'Treasurer', labelLu: 'Muwanika' },
+  { id: 'chairperson', label: 'Chairperson', labelLu: 'Mmemba' },
+  { id: 'keyholder', label: 'Keyholder', labelLu: 'Mukwasi w’ekisumuluzo' },
 ];
 
 const name = (a?: UserAccount) => (a?.name || '').trim();

@@ -48,7 +48,7 @@ const render = (props: Partial<React.ComponentProps<typeof HomeView>> = {}) =>
 
 const section = (html: string) => {
   // the section carries a translated aria-label, so it is found by either
-  const start = Math.max(html.indexOf('Savings over a chosen period'), html.indexOf('Amagoba mu mperiodi'));
+  const start = Math.max(html.indexOf('Savings over a chosen period'), html.indexOf('Eby’okutereka mu kiseera'));
   expect(start, 'the period section must be present').toBeGreaterThan(-1);
   const end = html.indexOf('</section>', start);
   return html.slice(start, end);
@@ -106,7 +106,7 @@ describe('the period toggle renders real figures', () => {
     // which throws in Node, and the catch treats that as "already dismissed".
     const html = render({ simpleMode: true, meetings: [meeting()] });
     expect(html).not.toContain('Savings over a chosen period');
-    expect(html).not.toContain('Amagoba mu mperiodi');
+    expect(html).not.toContain('Eby’okutereka mu kiseera');
   });
 
   it('tolerates a group whose state predates the history', () => {
@@ -164,7 +164,7 @@ describe('what came in, shown by kind', () => {
   it('is translated, and uses the settled words', () => {
     const html = section(render({ language: 'LU', meetings: [withIncome()] }));
     expect(html).toContain('Ekyaliwo ekigajjo');
-    expect(html).toContain('Amagoba');
+    expect(html).toContain('Eby’okutereka');
     expect(html).toContain('Obuyambi');
   });
 });

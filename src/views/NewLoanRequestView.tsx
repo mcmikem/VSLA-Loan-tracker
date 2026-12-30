@@ -77,9 +77,9 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
 
   const reasons = [
     { id: 'school', icon: 'menu_book', label: str('School fees', 'Essomero') },
-    { id: 'farm', icon: 'grass', label: str('Farming', 'Okulima') },
-    { id: 'business', icon: 'storefront', label: str('Business', 'Bizineesi') },
-    { id: 'health', icon: 'local_hospital', label: str('Sickness', 'Obulwadde') },
+    { id: 'farm', icon: 'grass', label: str('Farming', 'Bulimi') },
+    { id: 'business', icon: 'storefront', label: str('Business', 'Bizinensi') },
+    { id: 'health', icon: 'local_hospital', label: str('Sickness', 'Bulwadde') },
     { id: 'other', icon: 'edit_note', label: str('Other', 'Ekirala') },
   ];
   const purpose = choice === 'other' ? otherPurpose.trim() : reasons.find((r) => r.id === choice)?.label || '';
@@ -95,13 +95,13 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
 
   const money = (n: number) => `UGX ${n.toLocaleString('en-US')}`;
   const missing = overLimit
-    ? str(`Too much. The most is ${money(maxLimit)}.`, `Ziyitiridde. Ezisinga obungi ${money(maxLimit)}.`)
+    ? str(`Too much. The most is ${money(maxLimit)}.`, `Zisusse. Ezisinga obungi ze ${money(maxLimit)}.`)
     : underMin
-      ? str(`Choose how much. The least is ${money(loanMinimum)}.`, `Londa ssente mmeka. Ezisinga obutono ${money(loanMinimum)}.`)
+      ? str(`Choose how much. The least is ${money(loanMinimum)}.`, `Londa omuwendo. Ogusinga obutono gwa ${money(loanMinimum)}.`)
       : !purposeReady
-        ? str('Choose what the loan is for.', 'Londa ky’ogenda okuzikozesa.')
+        ? str('Choose what the loan is for.', 'Londa ky’oyagalira ebbanja.')
         : !guarantorsReady
-          ? str(`Choose ${requiredGuarantors} member${requiredGuarantors === 1 ? '' : 's'} to confirm.`, `Londa abakiise ${requiredGuarantors} abakakasa.`)
+          ? str(`Choose ${requiredGuarantors} member${requiredGuarantors === 1 ? '' : 's'} to confirm.`, `Londa bammemba ${requiredGuarantors} abakakasa.`)
           : null;
 
   const more = () => setRequestedAmount((n) => Math.min(maxLimit, n < loanMinimum ? loanMinimum : n + STEP));
@@ -126,7 +126,7 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
   };
 
   const phoneRequestText = fullMember
-    ? str(`Loan request from ${fullMember.name}: ${money(requestedAmount)} for ${purpose || 'a group-approved purpose'}. Please review it in the VSLA app.`, `Okusaba ebbanja okuva ku ${fullMember.name}: ${money(requestedAmount)} ku ${purpose || 'ensonga ekkiriziddwa'}. Kebera mu app ya VSLA.`)
+    ? str(`Loan request from ${fullMember.name}: ${money(requestedAmount)} for ${purpose || 'a group-approved purpose'}. Please review it in the VSLA app.`, `Okusaba ebbanja okuva eri ${fullMember.name}: ${money(requestedAmount)} ku ${purpose || 'a group-approved purpose'}. Kkebere mu App ya VSLA.`)
     : '';
 
   if (roster.length === 0) {
@@ -137,9 +137,9 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
         </button>
         <section className="bg-surface-card border border-border-line rounded-xl p-5 text-center space-y-3">
           <span className="material-symbols-outlined text-4xl text-secondary">group_add</span>
-           <h1 className="text-headline-md font-bold text-primary">{str('No members yet', 'Tewali mukiise')}</h1>
-           <p className="text-sm text-text-muted">{str('Add the first real member before requesting a loan.', 'Yongera omukiise ow’ekisooka nga tannasaba ekyewolo.')}</p>
-           <button onClick={() => onNavigate('member_passbook')} className="min-h-[48px] px-5 bg-primary text-white rounded-lg font-bold" type="button">{str('Add a member', 'Yongera omukiise')}</button>
+           <h1 className="text-headline-md font-bold text-primary">{str('No members yet', 'Tewannabaawo bammemba')}</h1>
+           <p className="text-sm text-text-muted">{str('Add the first real member before requesting a loan.', 'Sooka oyongereko mmemba nga tonnasaba bbanja.')}</p>
+           <button onClick={() => onNavigate('member_passbook')} className="min-h-[48px] px-5 bg-primary text-white rounded-lg font-bold" type="button">{str('Add a member', 'Yongerako bammemba')}</button>
         </section>
       </main>
     );
@@ -167,14 +167,14 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
           <span className="material-symbols-outlined text-secondary" style={{ fontSize: 56 }}>check_circle</span>
           <h2 className="text-headline-md font-bold text-status-ok-tx">{str('Sent!', 'Kiweerezeddwa!')}</h2>
           <p className="text-sm text-status-ok-tx">
-            {str(`${money(requestedAmount)}. Two officers must now say yes.`, `${money(requestedAmount)}. Kati abakulu babiri balina okukkiriza.`)}
+            {str(`${money(requestedAmount)}. Two officers must now say yes.`, `${money(requestedAmount)}. Kati abakungu babiri balina okukkiriza.`)}
           </p>
           <button
             type="button"
             onClick={() => onNavigate(requestAsMemberNo ? 'member_home' : 'approvals')}
             className="w-full min-h-[56px] bg-secondary text-white text-base font-bold rounded-xl"
           >
-            {requestAsMemberNo ? str('OK', 'Kale') : str('Open Approvals', 'Ggulawo okukkiriza')}
+            {requestAsMemberNo ? str('OK', 'Kale') : str('Open Approvals', 'Ggulawo ebirindirira')}
           </button>
         </section>
       ) : (
@@ -204,8 +204,8 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
               <span className="material-symbols-outlined text-status-warn-tx" style={{ fontSize: 48 }}>info</span>
               <p className="text-base font-bold text-status-warn-tx">
                 {hasActiveLoan
-                  ? str(`Pay your loan first: ${money(activeLoanBalance)}.`, `Sooka osasule ebbanja: ${money(activeLoanBalance)}.`)
-                  : str('Save more first, then you can borrow.', 'Sooka otereke, olyoke weewole.')}
+                  ? str(`Pay your loan first: ${money(activeLoanBalance)}.`, `Sooka osasule ebbanja lyo: ${money(activeLoanBalance)}.`)
+                  : str('Save more first, then you can borrow.', 'Sooka oterekeko, olyoke weewole.')}
               </p>
             </section>
           ) : (
@@ -216,13 +216,13 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
                   <button type="button" onClick={less} aria-label={str('Less', 'Kendeeza')} className="w-14 h-14 shrink-0 rounded-full bg-surface-container text-primary text-3xl font-bold">−</button>
                   <input
                     inputMode="numeric"
-                    aria-label={str('Amount in shillings', 'Omuwendo gwa ssente')}
+                    aria-label={str('Amount in shillings', 'Omuwendo mu ssiringi')}
                     value={requestedAmount ? requestedAmount.toLocaleString('en-US') : ''}
                     placeholder="0"
                     onChange={(e) => setRequestedAmount(Number(e.target.value.replace(/\D/g, '').slice(0, 9)))}
                     className="flex-1 min-w-0 min-h-[64px] rounded-xl border-2 border-primary bg-surface-card text-center font-mono text-2xl font-bold text-primary"
                   />
-                  <button type="button" onClick={more} aria-label={str('More', 'Yongera')} className="w-14 h-14 shrink-0 rounded-full bg-primary text-white text-3xl font-bold">+</button>
+                  <button type="button" onClick={more} aria-label={str('More', 'Ebirala')} className="w-14 h-14 shrink-0 rounded-full bg-primary text-white text-3xl font-bold">+</button>
                 </div>
                 <p className={`text-sm font-bold text-center ${overLimit ? 'text-red-800' : 'text-text-muted'}`}>
                   {overLimit
@@ -259,7 +259,7 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
               </section>
 
               <section className={card}>
-                <h2 className={question}>{str('Pay back in', 'Onoosasula mu')}</h2>
+                <h2 className={question}>{str('Pay back in', 'Onoosasulira mu')}</h2>
                 <div className="grid grid-cols-3 gap-2">
                   {[
                     { id: '1 month', label: str('1 month', 'Mwezi 1') },
@@ -279,9 +279,9 @@ export const NewLoanRequestView: React.FC<NewLoanRequestViewProps> = ({
                 </div>
                 {requestedAmount > 0 && (
                   <div className="bg-canvas-bg rounded-xl p-3 text-center">
-                    <p className="text-sm text-text-muted">{str('You will pay back', 'Ojja kuzzaayo')}</p>
+                    <p className="text-sm text-text-muted">{str('You will pay back', 'Ojja kusasula')}</p>
                     <p className="font-mono text-2xl font-bold text-primary">{money(totalRepayable)}</p>
-                    <p className="text-xs text-text-muted">{str(`${money(interestFee)} is the charge`, `${money(interestFee)} ze zisasulirwa ebbanja`)}</p>
+                    <p className="text-xs text-text-muted">{str(`${money(interestFee)} is the charge`, `${money(interestFee)} z’ekisale`)}</p>
                   </div>
                 )}
               </section>

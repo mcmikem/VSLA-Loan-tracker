@@ -117,19 +117,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const formatUGX = (num: number) => num.toLocaleString('en-US');
   const t = getTranslations(language);
   const str = (en: string, lu: string) => language === 'LU' ? lu : en;
-  const displayGroupName = !groupName || groupName === 'Savings Group' ? str('Savings Group', 'Ekibiina ky’ensimbi') : groupName;
-  const displayBoxIdentifier = !boxIdentifier || boxIdentifier === 'BOX' ? str('BOX', 'SANDUUKO') : boxIdentifier;
+  const displayGroupName = !groupName || groupName === 'Savings Group' ? str('Savings Group', 'Ekibiina eky’okutereka') : groupName;
+  const displayBoxIdentifier = !boxIdentifier || boxIdentifier === 'BOX' ? str('BOX', 'EBOKISI') : boxIdentifier;
   const displayRoleTitle = currentUser
     ? language === 'LU'
       ? {
-          secretary: 'Omuwandiisi omukulu n’omutundu wa sanduuko',
-          treasurer: 'Omuwanika wa kibiina n’omukwasi wa kisumuluzo 2',
-          keyholder: 'Omukwasi wa kisumuluzo',
-          chairperson: 'Mujjamaba wa kibiina',
-          member: 'Omukiise akekola',
+          secretary: 'Omuwandiisi omukulu era omubazi w’ebokisi',
+          treasurer: 'Omuwanika era omukwasi w’ekisumuluzo 2',
+          keyholder: 'Omukwasi w’ekisumuluzo',
+          chairperson: 'Ssentebe w’ekibiina',
+          member: 'Mmemba',
         }[currentUser.role]
       : currentUser.roleTitle
-    : str('Group officer', 'Muwanika wa kibiina');
+    : str('Group officer', 'Omukungu w’ekibiina');
   const cyclePct = Math.min(100, Math.round((cycleMonth / Math.max(1, totalCycleMonths)) * 100));
   // One language per label — the app language wins, no stacked second language.
   const dual = (primary: string) => (
@@ -153,10 +153,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       }
     })();
     const checklist = [
-      { done: hasMembers, label: str('Add members', 'Yongera omukiise'), screen: 'member_passbook' as ScreenId },
-      { done: hasSecondOfficer, label: str('Add a second officer (needed for loans)', 'Yongera omukulu ow’okubiri (ku byewolo)'), screen: 'users' as ScreenId },
-      { done: hasMet, label: str('Run the first meeting', 'Kola olukuŋŋaana olusooka'), screen: 'meeting_wizard' as ScreenId },
-      { done: hasBackup, label: str('Save a backup', 'Tereka kkopi y’ebitabo'), screen: 'backup' as ScreenId },
+      { done: hasMembers, label: str('Add members', 'Yongerako bammemba'), screen: 'member_passbook' as ScreenId },
+      { done: hasSecondOfficer, label: str('Add a second officer (needed for loans)', 'Yongerako omukungu ow’okubiri (yeetaagisa ku mabanja)'), screen: 'users' as ScreenId },
+      { done: hasMet, label: str('Run the first meeting', 'Tuula olukiiko olusooka'), screen: 'meeting_wizard' as ScreenId },
+      { done: hasBackup, label: str('Save a backup', 'Tereka backup'), screen: 'backup' as ScreenId },
     ];
     const showChecklist = !checklistDismissed && checklist.some((c) => !c.done);
     const dismissChecklist = () => {
@@ -183,14 +183,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <span className="material-symbols-outlined">account_balance_wallet</span>
           </span>
           <p className="text-xs text-primary-fixed uppercase tracking-wider font-semibold pr-12">
-             {str(t.home.boxCashBalance, 'Ssente mu Ebokisi')}
+             {str(t.home.boxCashBalance, 'Ssente mu ebokisi')}
           </p>
           <p className="font-mono font-bold tracking-tight mt-1">
             <span className="text-xl align-top mr-1">UGX</span>
             <span className="text-4xl">{formatUGX(boxCashBalance)}</span>
           </p>
           <p className="text-xs text-primary-fixed/80 mt-1">
-             {str('Physical cash counted in the metal box', 'Ssente ezibaliddwa mu Ebokisi')}
+             {str('Physical cash counted in the metal box', 'Ssente enkalu ezibaliddwa mu ebokisi')}
             {recentMeetingsCount > 0 && (
               <span> · {t.home.meetingNumber(recentMeetingsCount)}</span>
             )}
@@ -198,7 +198,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <SpeakButton
             tone="dark"
             className="mt-3"
-            label={str('Read aloud', 'Soma')} // okusoma = to read (D4G row 22)
+            label={str('Read aloud', 'Soma mu ddoboozi')} // okusoma = to read (D4G row 22)
             text={`Box cash in the metal box: ${speakableAmount(boxCashBalance)} shillings.`}
           />
           <div className="flex flex-wrap gap-1.5 mt-3">
@@ -214,7 +214,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 )}
                 {bankBalance > 0 && (
                   <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold">
-                     {str('Bank', 'Banka')}: <span className="font-mono">UGX {formatUGX(bankBalance)}</span>
+                     {str('Bank', 'Bbanka')}: <span className="font-mono">UGX {formatUGX(bankBalance)}</span>
                   </span>
                 )}
               </>
@@ -224,14 +224,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         {/* 3 giant Friday steps */}
         <section className="space-y-3">
-           <h2 className="font-bold text-on-surface px-0.5">{str(t.home.simpleSteps, 'Emitendera 3 buli lwa kukya')}</h2>
+           <h2 className="font-bold text-on-surface px-0.5">{str(t.home.simpleSteps, 'Emitendera 3 buli wiiki')}</h2>
           <button
             type="button"
             onClick={() => onNavigate('meeting_wizard')}
             className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-lime text-forest rounded-2xl font-bold text-lg shadow active:scale-[0.99]"
           >
             <span className="w-10 h-10 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-xl shrink-0">1</span>
-             {dual(str(t.home.startMeeting, 'Tandika olukuŋŋaana lwa kukya'))}
+             {dual(str(t.home.startMeeting, 'Tandika olukiiko lwa wiiki'))}
             <span className="material-symbols-outlined ml-auto">arrow_forward</span>
           </button>
           <button
@@ -240,7 +240,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-surface-card border-2 border-border-strong rounded-2xl font-bold text-lg text-primary shadow-sm active:scale-[0.99]"
           >
             <span className="w-10 h-10 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-xl shrink-0">2</span>
-            {dual(str(t.nav.members, 'Abakiise'))}
+            {dual(str(t.nav.members, 'Bammemba'))}
             <span className="material-symbols-outlined ml-auto">arrow_forward</span>
           </button>
           <button
@@ -268,7 +268,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           className="grid grid-cols-2 gap-2"
         >
           {[
-            { id: 'new_loan' as ScreenId, icon: 'real_estate_agent', label: t.home.newLoan, labelLu: 'Ebanja' },
+            { id: 'new_loan' as ScreenId, icon: 'real_estate_agent', label: t.home.newLoan, labelLu: 'Ebbanja' },
             { id: 'welfare_fund' as ScreenId, icon: 'emergency', label: t.home.welfareGrant, labelLu: 'Obuyambi' },
           ].map((a) => (
             <button
@@ -302,9 +302,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold text-sm text-primary">
-                     {pendingApprovalsCount} {str(t.home.pendingApprovals, 'ebisanyizo ebirindirira')}
+                     {pendingApprovalsCount} {str(t.home.pendingApprovals, 'Ebirindirira okukkirizibwa')}
                    </span>
-                   <span className="block text-xs text-secondary font-bold underline">{str(t.home.reviewQueue, 'Kebera ebisanyizo →')}</span>
+                   <span className="block text-xs text-secondary font-bold underline">{str(t.home.reviewQueue, 'Kebera ebirindirira →')}</span>
                 </span>
                 <span className="material-symbols-outlined text-primary">arrow_forward</span>
               </button>
@@ -319,8 +319,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <span className="material-symbols-outlined text-[20px]">cloud_sync</span>
                 </span>
                 <span className="min-w-0 flex-1">
-                   <span className="block font-bold text-sm text-primary">{str(t.home.simpleSaveBackup, 'Tereka kkopi y’ebitabo')}</span>
-                   <span className="block text-xs text-text-muted">{str(t.home.simpleSaveBackupSub, 'Eziguma kkopi y’ebitabo oluvayo mu lukuŋŋaana')}</span>
+                   <span className="block font-bold text-sm text-primary">{str(t.home.simpleSaveBackup, 'Tereka backup')}</span>
+                   <span className="block text-xs text-text-muted">{str(t.home.simpleSaveBackupSub, 'Tereka kkopi ng’olukiiko luwedde')}</span>
                 </span>
                 <span className="material-symbols-outlined text-primary">arrow_forward</span>
               </button>
@@ -329,8 +329,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <p className="flex items-center gap-1.5 text-xs text-text-muted border-t border-border-line pt-2">
                 <span className={`w-2 h-2 rounded-full shrink-0 ${isOnline ? 'bg-secondary' : 'bg-status-warn-tx'}`} />
                  {!isOnline
-                   ? str('Offline — saved on this phone', 'Tewali mutimbagano — ebikuumibwa ku ssimu eno')
-                   : str('Saved on this phone only', 'Ebikuumibwa ku ssimu eno yokka')}
+                   ? str('Offline — saved on this phone', 'Tewali mutimbagano — biterekeddwa ku ssimu eno')
+                   : str('Saved on this phone only', 'Biterekeddwa ku ssimu eno yokka')}
               </p>
             )}
           </section>
@@ -341,7 +341,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <section className="rounded-2xl bg-primary text-white p-4 space-y-2.5">
             <div className="flex items-center justify-between">
               <p className="font-bold text-sm">
-                {str('Start here — 3 steps', 'Tandika hano — emitendera 3')}
+                {str('Start here — 3 steps', 'Tandikira wano — emitendera 3')}
               </p>
               <button
                 type="button"
@@ -377,7 +377,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           onClick={() => onNavigate('help')}
           className="w-full py-3 text-center text-sm font-bold text-secondary underline active:scale-[0.99]"
         >
-           {str('Need help? Ask here', 'Wabula? Buuza omuwandiisi')}
+           {str('Need help? Ask here', 'Weetaaga obuyambi? Buuza wano')}
         </button>
       </main>
     );
@@ -387,7 +387,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     <main className="flex-1 px-4 pt-3 pb-8 space-y-4 max-w-lg mx-auto w-full">
       {/* SaaS Group Banner & Invite Bar */}
       <section
-        aria-label={str('Group Identity & Invite Code', 'Erinina ly’ekibiina n’koodi y’okuyita')}
+        aria-label={str('Group Identity & Invite Code', 'Erinnya ly’ekibiina ne koodi y’okuyita')}
         className="rounded-xl bg-surface-card border border-border-strong p-3 shadow-sm flex items-center justify-between gap-2.5 flex-wrap"
       >
         <div className="flex items-center gap-2 min-w-0">
@@ -407,7 +407,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 type="button"
                 onClick={onOpenShareInvite}
                 className="font-mono font-bold text-secondary hover:underline flex items-center gap-0.5"
-                 title={str('Click to view full invite kit & share link', 'Kikanda okulaba ekikozesa kya kuyita n’ekizibu')}
+                 title={str('Click to view full invite kit & share link', 'Nyiga okulaba koodi ne linki y’okugigabana')}
               >
                 <span>{inviteCode}</span>
                 <span className="material-symbols-outlined text-[12px]">share</span>
@@ -434,10 +434,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
               type="button"
               onClick={() => onOpenGroupModal('register')}
               className="px-2 py-1 bg-primary text-white hover:bg-primary/90 rounded-lg text-xs font-bold transition flex items-center gap-1 active:scale-95 cursor-pointer shadow-xs"
-               title={str('Onboard or register another savings group', 'Wandiisa ekibiina kiryikyalo k’ensimbi')}
+               title={str('Onboard or register another savings group', 'Wandiika ekibiina ekirala')}
             >
               <span className="material-symbols-outlined text-[15px]">add_business</span>
-              <span>+ {language === 'LU' ? 'Yongera' : t.home.switchGroup.split(' ')[0]}</span>
+              <span>+ {language === 'LU' ? 'Kyusa' : t.home.switchGroup.split(' ')[0]}</span>
             </button>
           )}
         </div>
@@ -445,7 +445,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* Active User Account & Testing Persona Strip */}
       <section
-         aria-label={str('Active Account Profile', 'Akawunti ekikola')}
+         aria-label={str('Active Account Profile', 'Akawunti ekozesebwa')}
         className="rounded-xl bg-surface-card border border-border-strong p-3 shadow-sm flex items-center justify-between gap-3"
       >
         <div className="flex items-center gap-2.5 overflow-hidden">
@@ -459,10 +459,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="font-bold text-xs text-primary truncate">
-                 {currentUser?.name || str('Group secretary', 'Omuwandiisi w’ekibiina')}
+                 {currentUser?.name || str('Group secretary', 'Lwa Muwandiisi w’ekibiina')}
                </span>
                <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-surface-container border text-text-muted">
-                 {currentUser?.memberNo ? `#${currentUser.memberNo}` : str('EXEC', 'KULIIZA')}
+                 {currentUser?.memberNo ? `#${currentUser.memberNo}` : str('EXEC', 'MUKUNGU')}
               </span>
             </div>
             <p className="text-[11px] text-text-muted truncate">
@@ -475,7 +475,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           type="button"
           onClick={onOpenAccountModal}
           className="px-2.5 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 rounded-lg text-xs font-bold shrink-0 transition flex items-center gap-1 active:scale-95"
-           title={str('Switch to another seeded test account', 'Kyusa ku akawunti endala esobozedwa okukebera')}
+           title={str('Switch to another seeded test account', 'Kyusa ku akawunti endala ey’okugezesa')}
         >
           <span className="material-symbols-outlined text-[16px]">switch_account</span>
            <span>{str(t.home.switchGroup, 'Kyusa ekibiina')}</span>
@@ -485,7 +485,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* Pending Approvals Banner */}
       {pendingApprovalsCount > 0 && (
         <section
-           aria-label={str('Approvals Alert', 'Olulunaku lw’ebisanyizo')}
+           aria-label={str('Approvals Alert', 'Ebirindirira okukkirizibwa')}
           className="rounded-lg bg-status-warn-bg border border-[#FDE68A] p-3 shadow-[0px_1px_3px_rgba(0,0,0,0.04)]"
         >
           <div className="flex items-start justify-between gap-3">
@@ -495,10 +495,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </span>
               <div>
                 <p className="text-body-sm-bold font-body-sm-bold text-status-warn-tx">
-                   {pendingApprovalsCount} {str(t.home.pendingApprovals, 'ebisanyizo ebirindirira')}
+                   {pendingApprovalsCount} {str(t.home.pendingApprovals, 'Ebirindirira okukkirizibwa')}
                 </p>
                 <p className="text-body-sm font-body-sm text-status-warn-tx font-num">
-                   {str(t.home.queueTotal, 'Omugatte w’ebisanyizo ebirindirira:')}{' '}
+                   {str(t.home.queueTotal, 'Omugatte gw’ebirindirira:')}{' '}
                   <span className="font-mono text-currency-sm font-semibold">
                     UGX {formatUGX(queueTotal)}
                   </span>
@@ -510,7 +510,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               className="min-h-[44px] inline-flex items-center text-label-md font-label-md text-status-warn-tx font-bold underline hover:opacity-80 shrink-0"
               type="button"
             >
-               {str(t.home.reviewQueue, 'Kebera ebisanyizo')} →
+               {str(t.home.reviewQueue, 'Kebera ebirindirira')} →
             </button>
           </div>
         </section>
@@ -518,7 +518,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* Hero Card: Group Vault Status */}
       <section
-         aria-label={str('Vault Balances', 'Amatundu ga muwanika')}
+         aria-label={str('Vault Balances', 'Balansi z’ensawo')}
         className="bg-primary-container text-white rounded-xl p-5 shadow-[0px_4px_12px_rgba(11,61,46,0.18)] relative overflow-hidden"
       >
         {/* Background Utilitarian Pattern Accent */}
@@ -532,20 +532,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
               lock_clock
             </span>
             <span className="text-label-md font-label-md text-primary-fixed uppercase tracking-wider font-semibold text-xs">
-               {str(t.home.vaultStatus, 'Embeera y’enkoba')}
+               {str(t.home.vaultStatus, 'Embeera y’ebokisi')}
             </span>
           </div>
           {/* Badge: next meeting number (computed, never a guessed date) */}
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-card/15 border border-white/20 text-white font-label-sm text-xs">
             <span className="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse" />
-             <span>{language === 'LU' ? `Olukuŋŋaana #${recentMeetingsCount + 1}` : t.home.meetingNumber(recentMeetingsCount + 1)}</span>
+             <span>{language === 'LU' ? `Olukiiko #${recentMeetingsCount + 1}` : t.home.meetingNumber(recentMeetingsCount + 1)}</span>
           </div>
         </div>
 
         {/* Box Cash (Primary Hero Number) */}
         <div className="mb-5">
           <span className="text-label-sm font-label-sm text-[#c0c8c3] block mb-1">
-            {str(t.home.boxCashBalance, 'Ssente mu Ebokisi')}
+            {str(t.home.boxCashBalance, 'Ssente mu ebokisi')}
           </span>
           <div className="flex items-baseline gap-1.5">
             <span className="text-currency-md font-currency-md text-primary-fixed-dim font-bold font-mono">
@@ -562,12 +562,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="bg-white/5 rounded-lg p-2.5 border border-white/10">
             <div className="flex items-center gap-1 text-[#c0c8c3] mb-1">
               <span className="material-symbols-outlined text-[16px]">payments</span>
-               <span className="text-label-sm font-label-sm text-xs">{str(t.home.loanFund, 'Ssente z’ebyewolo')}</span>
+               <span className="text-label-sm font-label-sm text-xs">{str(t.home.loanFund, 'Ssente z’amabanja')}</span>
             </div>
             <p className="font-mono text-currency-md font-bold text-white">
               UGX {formatUGX(loanFundBalance)}
             </p>
-             <p className="text-[11px] text-primary-fixed mt-0.5">{str(t.home.activeCapital, 'Ssente eziri mu byewolo')}</p>
+             <p className="text-[11px] text-primary-fixed mt-0.5">{str(t.home.activeCapital, 'Ssente eziri mu mabanja')}</p>
           </div>
 
           <div className="bg-white/5 rounded-lg p-2.5 border border-white/10">
@@ -578,7 +578,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <p className="font-mono text-currency-md font-bold text-white">
               UGX {formatUGX(welfareFundBalance)}
             </p>
-             <p className="text-[11px] text-primary-fixed mt-0.5">{str(t.home.emergencyBuffer, 'Ssente z’obuzibu')}</p>
+             <p className="text-[11px] text-primary-fixed mt-0.5">{str(t.home.emergencyBuffer, 'Ssente z’ebizibu eby’amangu')}</p>
           </div>
         </div>
       </section>
@@ -597,9 +597,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
         className="grid grid-cols-4 gap-2"
       >
         {[
-          { id: 'meeting_wizard' as ScreenId, icon: 'play_circle', label: t.home.startMeetingShort, labelLu: 'Lukiiko' },
-          { id: 'member_passbook' as ScreenId, icon: 'payments', label: t.home.recordRepayment, labelLu: 'Okusula' },
-          { id: 'new_loan' as ScreenId, icon: 'real_estate_agent', label: t.home.newLoan, labelLu: 'Ebanja' },
+          { id: 'meeting_wizard' as ScreenId, icon: 'play_circle', label: t.home.startMeetingShort, labelLu: 'Olukiiko' },
+          { id: 'member_passbook' as ScreenId, icon: 'payments', label: t.home.recordRepayment, labelLu: 'Amabanja agasasuddwa' },
+          { id: 'new_loan' as ScreenId, icon: 'real_estate_agent', label: t.home.newLoan, labelLu: 'Ebbanja' },
           { id: 'welfare_fund' as ScreenId, icon: 'emergency', label: t.home.welfareGrant, labelLu: 'Obuyambi' },
         ].map((a) => (
           <button
@@ -632,28 +632,28 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <p className="text-[11px] text-status-warn-tx bg-status-warn-bg border border-status-warn-tx/30 rounded-xl p-2.5 font-bold">
           {str(
             'Moving the group money is for the officer who holds the box key. Ask them, or ask an officer to change your role.',
-            'Kusuna ssenti ez’ekibiina kwa muliro gumala n’omukwasi w’ekisanduku. Buulira, oba buulira omukulu akakyendereza kitundu kyo.'
+            'Okutambuza ssente z’ekibiina kwa mukwasi wa kisumuluzo ky’ebokisi. Mubuuze, oba saba omukungu akyuse ekifo kyo.'
           )}
         </p>
       )}
 
       {/* Operating Cycle Status Card */}
       <section
-         aria-label={str('Cycle Progress', 'Enkulaakulana y’enziringana')}
+         aria-label={str('Cycle Progress', 'Enziringana we etuuse')}
         className="bg-surface-card rounded-[14px] border border-border-line p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)]"
       >
         <div className="flex items-center justify-between pb-3 border-b border-border-line">
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-headline-sm font-headline-sm text-on-surface font-bold">
-                 {str(t.home.cycleProgress, 'Enkulaakulana y’enziringana')} {cycle}
+                 {str(t.home.cycleProgress, 'Enziringana we etuuse')} {cycle}
               </h2>
               <span className="px-2 py-0.5 rounded text-label-sm font-label-sm bg-status-ok-bg text-status-ok-tx font-semibold text-xs">
-                 {str(t.home.activeStatus, 'Kikola')}
+                 {str(t.home.activeStatus, 'Gutambula')}
               </span>
             </div>
             <p className="text-body-sm font-body-sm text-text-muted mt-0.5 text-xs">
-               {language === 'LU' ? `Omwezi ${cycleMonth} ku ${totalCycleMonths} • Olukuŋŋaana lw’okugaba emigabo` : t.home.cycleMonths(cycleMonth, totalCycleMonths)}
+               {language === 'LU' ? `Omwezi ${cycleMonth} ku ${totalCycleMonths} • Olukiiko lw’okugabana` : t.home.cycleMonths(cycleMonth, totalCycleMonths)}
             </p>
           </div>
           <span className="font-mono text-currency-md font-bold text-primary">{cyclePct}%</span>
@@ -677,7 +677,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </span>
           </div>
           <div className="bg-canvas-bg rounded-lg p-2 border border-border-line">
-            <span className="text-[11px] font-medium text-text-muted block">{str(t.home.membersLabel, 'Abakiise')}</span>
+            <span className="text-[11px] font-medium text-text-muted block">{str(t.home.membersLabel, 'Bammemba')}</span>
             <span className="font-mono text-currency-sm font-bold text-on-surface">{formatUGX(totalMembersCount)}</span>
           </div>
         </div>
@@ -688,16 +688,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
           period re-sums real records. Before that history existed the app had
           only a counter, and any period answer here would have been invented. */}
       <section
-        aria-label={str('Savings over a chosen period', 'Amagoba mu mperiodi omuzeeyo')}
+        aria-label={str('Savings over a chosen period', 'Eby’okutereka mu kiseera ky’olonze')}
         className="bg-surface-card rounded-[14px] border border-border-line p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-3"
       >
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-headline-sm font-headline-sm text-on-surface font-bold">
-            {str('Savings over time', 'Amagabo mu kitandikwa')}
+            {str('Savings over time', 'Eby’okutereka okuyita mu biseera')}
           </h2>
         </div>
 
-        <div role="group" aria-label={str('Choose a period', 'Londa mperiodi')} className="grid grid-cols-4 gap-1.5">
+        <div role="group" aria-label={str('Choose a period', 'Londa ekiseera')} className="grid grid-cols-4 gap-1.5">
           {PERIODS.map((p) => (
             <button
               key={p.key}
@@ -720,7 +720,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             {t.home.noMeetingsYet}{' '}
             {str(
               'Meetings are recorded from now on.',
-              'Olukuŋŋaana luziikidwa kusala kiikati.'
+              'Enkiiko ziwandiikibwa okuva kati.'
             )}
           </p>
         ) : (
@@ -777,17 +777,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
             )}
             <p className="text-[11px] text-text-muted">
               {period === 'all'
-                ? str('Since the group started recording meetings.', 'Ekkalakala ng’ekibiina akaŋŋa okutoola olukuŋŋaana.')
-                : str('Counted cash in the metal box over this period.', 'Ssente enkalu eziri mu Ebokisi mu mperiodi eno.')}
+                ? str('Since the group started recording meetings.', 'Okuva ekibiina lwe kyatandika okuwandiika enkiiko.')
+                : str('Counted cash in the metal box over this period.', 'Ssente enkalu ezaabalibwa mu ebokisi mu kiseera kino.')}
             </p>
           </>
         )}
       </section>
 
       {/* Quick Actions Grid (Strict 2-Column Utilitarian Layout) */}
-      <section aria-label={str('Group Operations', 'Emirimu g’ekibiina')}>
+      <section aria-label={str('Group Operations', 'Emirimu gy’ekibiina')}>
         <h2 className="text-label-md font-label-md font-bold text-on-surface mb-2.5 px-0.5">
-           {str(t.home.fieldActions, 'Emirimu g’ekibiina')}
+           {str(t.home.fieldActions, 'Emirimu gy’ekibiina')}
         </h2>
         <div className="grid grid-cols-2 gap-3">
           {/* Start Meeting: Primary Accent Action */}
@@ -800,10 +800,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <span className="material-symbols-outlined text-[24px]">play_circle</span>
               <div className="text-left">
                 <span className="block text-body-lg-bold font-body-lg-bold leading-tight font-bold">
-                   {str(t.home.startMeeting, 'Tandika olukuŋŋaana lwa kukya')}
+                   {str(t.home.startMeeting, 'Tandika olukiiko lwa wiiki')}
                 </span>
                 <span className="text-label-sm font-label-sm text-white/80 font-normal text-xs">
-                   {str(t.home.startMeetingSub, 'Ggulawo kitabo ky’abakiise n’okubala ssente')}
+                   {str(t.home.startMeetingSub, 'Abaliwo n’okubala ssente')}
                 </span>
               </div>
             </div>
@@ -823,7 +823,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <p className="text-body-sm-bold font-body-sm-bold text-on-surface leading-snug font-bold">
                  {str(t.home.recordRepayment, 'Wandiika okusasula')}
               </p>
-               <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.recordRepaymentSub, 'Ebyewolo n’amagoba ga buli mwezi')}</p>
+               <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.recordRepaymentSub, 'Amabanja n’amagoba ga buli mwezi')}</p>
             </div>
           </button>
 
@@ -838,9 +838,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
             <div>
               <p className="text-body-sm-bold font-body-sm-bold text-on-surface leading-snug font-bold">
-                 {str(t.home.newLoan, 'Saba ekyewolo')}
+                 {str(t.home.newLoan, 'Saba ebbanja')}
               </p>
-               <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.newLoanSub, 'Fomu y’okusaba ekyewolo n’okupima omukiise')}</p>
+               <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.newLoanSub, 'Foomu y’okusaba ebbanja n’okukebera mmemba')}</p>
             </div>
           </button>
 
@@ -855,9 +855,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
             <div>
               <p className="text-body-sm-bold font-body-sm-bold text-on-surface leading-snug font-bold">
-                 {str(t.home.welfareGrant, 'Yobera obuyambi')}
+                 {str(t.home.welfareGrant, 'Wa obuyambi')}
               </p>
-               <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.welfareGrantSub, 'Obuyambi eri omukiise afunye obuzibu')}</p>
+               <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.welfareGrantSub, 'Obuyambi eri mmemba ali mu buzibu')}</p>
             </div>
           </button>
 
@@ -874,7 +874,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <p className="text-body-sm-bold font-body-sm-bold text-on-surface leading-snug font-bold">
                  {str(t.home.buyShares, 'Gula emigabo')}
               </p>
-               <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.buySharesSub, 'Gula emigabo era teeka sitamu')}</p>
+               <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.buySharesSub, 'Gula emigabo era okube sitampu')}</p>
             </div>
           </button>
 
@@ -891,14 +891,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-body-sm-bold font-body-sm-bold text-primary font-bold">
-                     {str(t.home.backupAudit, 'Kutereka n’okukebera')}
+                     {str(t.home.backupAudit, 'Backup n’okukebera')}
                   </span>
                   <span className="px-1.5 py-0.2 rounded bg-secondary text-white text-[10px] font-mono font-bold">
-                     {str('SYNC', 'MUTINDIRIZA')}
+                     {str('SYNC', 'WEEREZA')}
                   </span>
                 </div>
                 <p className="text-label-sm font-label-sm text-text-muted text-xs">
-                   {str(t.home.backupAuditSub, 'Koppa kkopi y’ebitabo ku ssimu era oluzo lusindike mu kikola')}
+                   {str(t.home.backupAuditSub, 'Wanula kkopi y’ebiwandiiko ku ssimu oba gigabane')}
                 </p>
               </div>
             </div>
@@ -910,7 +910,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* Recent Meetings Section */}
-      <section aria-label={str('Meeting Audits', 'Ebikozesebwa mu lukuŋŋaana')} className="space-y-2">
+      <section aria-label={str('Meeting Audits', 'Okukebera enkiiko')} className="space-y-2">
         <div className="flex items-center justify-between px-0.5">
           <h2 className="text-label-md font-label-md font-bold text-on-surface">
              {str(t.home.recentActivity, 'Ebyakakolebwa')}
@@ -919,7 +919,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             onClick={() => onNavigate('audio_broadcast')}
             className="text-label-sm font-label-sm text-primary font-semibold hover:underline"
           >
-             {str('Broadcasts & All Meetings', 'Amaloboozi n’ebyafaayo byonna by’enkuŋŋaana')}
+             {str('Broadcasts & All Meetings', 'Amaloboozi n’enkiiko zonna')}
           </button>
         </div>
 
@@ -927,14 +927,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {recentMeetingsCount === 0 ? (
             <div className="text-center space-y-2 py-2">
               <p className="text-sm font-bold text-primary">
-                 {str('No meetings yet — start the first one', 'Tewali lukuŋŋaana lunatera — tandika olulowo olusooka')}
+                 {str('No meetings yet — start the first one', 'Tewannabaawo lukiiko — tandika olusooka')}
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate('meeting_wizard')}
                 className="px-5 min-h-[48px] bg-secondary text-white rounded-lg font-bold text-sm active:scale-[0.99]"
               >
-                 {str(t.home.startMeeting, 'Tandika olukuŋŋaana lwa kukya')}
+                 {str(t.home.startMeeting, 'Tandika olukiiko lwa wiiki')}
               </button>
             </div>
           ) : (
@@ -943,10 +943,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-headline-sm font-headline-sm font-bold text-on-surface">
-                   {language === 'LU' ? `Olukuŋŋaana #${recentMeetingsCount}` : t.home.meetingNumber(recentMeetingsCount)}
+                   {language === 'LU' ? `Olukiiko #${recentMeetingsCount}` : t.home.meetingNumber(recentMeetingsCount)}
                 </span>
                 <span className="inline-flex items-center px-2 py-0.5 rounded text-label-sm font-label-sm font-semibold bg-status-ok-bg text-status-ok-tx text-xs">
-                   {str(t.home.closedReconciled, 'Kyaggaddwa era ssente ziryizinganira')}
+                   {str(t.home.closedReconciled, 'Luggaddwa era ssente zikwatagana')}
                 </span>
               </div>
             </div>
@@ -958,7 +958,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="grid grid-cols-2 gap-3 py-3">
             <div>
               <span className="text-label-sm font-label-sm text-text-muted block text-xs">
-                 {str(t.home.boxNow, 'Ssente mu Ebokisi')}
+                 {str(t.home.boxNow, 'Ssente mu ebokisi')}
               </span>
               <span className="font-mono text-currency-md font-bold text-on-surface">
                 UGX {formatUGX(boxCashBalance)}
@@ -966,7 +966,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
             <div>
               <span className="text-label-sm font-label-sm text-text-muted block text-xs">
-                 {str(t.home.membersLabel, 'Abakiise')}
+                 {str(t.home.membersLabel, 'Bammemba')}
               </span>
               <span className="font-mono text-currency-md font-bold text-on-surface">
                 {formatUGX(totalMembersCount)}

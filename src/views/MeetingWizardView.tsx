@@ -210,11 +210,11 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
     language === 'LU' ? lu  : en;
 
   const steps = [
-    str('Attendance', 'Abakiise'),
-    str('Contribute', 'Kunganyiza'),
+    str('Attendance', 'Abaliwo'),
+    str('Contribute', 'Okuwaayo'),
     str('Repayments', 'Okusasula'),
-    str('New Loans', 'Ebyewolo'),
-    str('Fines & Sales', 'Engassi'),
+    str('New Loans', 'Amabanja'),
+    str('Fines & Sales', 'Engassi n’ebitundiddwa'),
     str('Close', 'Ggalawo'),
   ];
   const STEP_COUNT = steps.length;
@@ -351,7 +351,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
       if (draft.gapFirstBy.trim().toLowerCase() === me.toLowerCase()) {
         alert(
           language === 'LU'
-            ? `${me} yakkirizza ng'omukulu asooka. Omukulu omulala eyeetongodde yeetaagisa okuggala. Kyusa akawunti oluvannyuma lw'okukkiriza.`
+            ? `${me} yamaze okukkiriza enjawulo eno ng’omukungu asooka. Omukungu OMULALA y’alina okuggalawo. Sooka okyuse akawunti.`
             : `${me} already acknowledged this gap as first officer. A DIFFERENT officer must seal. Switch account first.`
         );
         return;
@@ -401,19 +401,19 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
     return (
       <main className="w-full max-w-lg mx-auto px-4 pt-4 pb-14 flex-1">
               <div className="bg-[#DCFCE7] border border-secondary rounded-xl p-4 text-center space-y-2">
-            <p className="font-bold text-[#166534] text-sm">{str(`Meeting #${meetingNo - 1} closed!`, 'Olukuŋŋaana luggaddwa!')}</p>
+            <p className="font-bold text-[#166534] text-sm">{str(`Meeting #${meetingNo - 1} closed!`, `Olukiiko #${meetingNo - 1} luggaddwa!`)}</p>
             <p className="text-[11px] text-[#166534] leading-relaxed">
               {str(
                 'Paper still counts: stamp the paper passbooks, then keep the downloaded backup + recovery sheet INSIDE the metal box.',
-                'Ekitabo ky’empapula kikyalina amakulu: temamu sitampu, oteeke fayiro ekoppebwa mu Ebokisi.'
+                'Empapula zikyakola: kuba sitampu mu butabo, era kuumira backup n’olupapula lw’okuzzaawo MUNDA mu ebokisi.'
               )}
             </p>
             {!backupDone && (
               <>
                 <p className="text-[11px] font-bold text-[#92400E]">
-                  {str('The backup file did not download. The books live on this phone only until you save a copy.', 'Fayiro tekoppebwa. Kozesa wansi.')}
+                  {str('The backup file did not download. The books live on this phone only until you save a copy.', 'Fayiro ya backup tewanuddwa. Ebitabo biri ku ssimu eno yokka okutuusa ng’oteresezza kkopi.')}
                 </p>
-                {stepBtn(str('Download backup file (required)', 'Koppa fayiro (kyetaagisa)'), () => {
+                {stepBtn(str('Download backup file (required)', 'Wanula fayiro ya backup (kyetaagisa)'), () => {
                   if (lastSealed) {
                     try {
                       onDownloadBackup(lastSealed);
@@ -426,7 +426,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               </>
             )}
             {stepBtn(
-              backupDone ? str('Back to Home', 'Ddayo awaka') : str('Back to Home (download backup first)', 'Ddayo awaka (sooka okoppe)'),
+              backupDone ? str('Back to Home', 'Ddayo awaka') : str('Back to Home (download backup first)', 'Ddayo awaka (sooka owanule backup)'),
               () => { if (backupDone) onNavigate('home'); },
               true,
               !backupDone
@@ -437,7 +437,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                 onClick={() => onNavigate('audio_broadcast')}
                 className="w-full min-h-[48px] rounded-lg font-bold text-sm bg-white border border-secondary text-secondary active:scale-[0.99]"
               >
-                {str('Send SMS reminders to debtors →', 'Weereza SMS eri abeebbanja →')}
+                {str('Send SMS reminders to debtors →', 'Jjukiza ababanjibwa ku SMS →')}
               </button>
             )}
           </div>
@@ -460,9 +460,9 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
           </button>
           <div>
             <h1 className="font-bold text-primary">
-              {str(`Meeting #${meetingNo}`, `Olukuŋŋaana #${meetingNo}`)}
+              {str(`Meeting #${meetingNo}`, `Olukiiko #${meetingNo}`)}
             </h1>
-            <p className="text-xs text-text-muted">{str('Saves as you go', 'Kyeterekera')}</p>
+            <p className="text-xs text-text-muted">{str('Saves as you go', 'Kyetereka ng’okola')}</p>
           </div>
         </div>
         <span className="font-mono text-xs font-bold text-primary bg-white px-2 py-1 rounded border">
@@ -507,14 +507,14 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
           <div className="bg-white rounded-xl border border-border-line p-4 flex items-center justify-between">
             <div>
               <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[0]}</h3>
-              <p className="text-[11px] text-text-muted">{attendanceCount}/{members.length} {str('present or late', 'beetabye')}</p>
+              <p className="text-[11px] text-text-muted">{attendanceCount}/{members.length} {str('present or late', 'abaliwo n’abakeeredde')}</p>
             </div>
             <button
               type="button"
                onClick={() => patch({ attendance: Object.fromEntries(members.map((m) => [m.id, 'present'])) })}
               className="text-[11px] font-bold text-secondary underline"
             >
-              {str('Mark all present', 'Bonnna beetabye')}
+              {str('Mark all present', 'Bonna baliwo')}
             </button>
           </div>
           {members.map((m) => (
@@ -525,10 +525,10 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               </div>
               <div className="grid grid-cols-4 gap-1.5">
                  {([
-                   ['present', str('Here', 'Wooza')],
-                   ['late', str('Late', 'Mu kkwanvu')],
-                   ['absent', str('Absent', 'Taliwo')],
-                   ['excused', str('Excused', 'Obwerezesezza')],
+                   ['present', str('Here', 'Waali')],
+                   ['late', str('Late', 'Akeeredde')],
+                   ['absent', str('Absent', 'Taliiwo')],
+                   ['excused', str('Excused', 'Asabye olukusa')],
                  ] as [AttStatus, string][]).map(([s, label]) => (
                    <button
                      key={s}
@@ -544,8 +544,8 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               </div>
             </div>
           ))}
-            {attendanceUnrecorded > 0 && <p className="text-[11px] font-bold text-[#92400E] bg-[#FEF3C7] rounded-lg p-2">{str('Mark every member before continuing.', 'Wandiika buli mukiise ng’okutandika')}</p>}
-            {stepBtn(str('Continue to Shares →', 'Endereza ku migabo →'), () => patch({ step: 1 }), true, attendanceUnrecorded > 0)}
+            {attendanceUnrecorded > 0 && <p className="text-[11px] font-bold text-[#92400E] bg-[#FEF3C7] rounded-lg p-2">{str('Mark every member before continuing.', 'Wandiika buli mmemba nga tonneeyongerayo.')}</p>}
+            {stepBtn(str('Continue to Shares →', 'Genda ku migabo →'), () => patch({ step: 1 }), true, attendanceUnrecorded > 0)}
         </section>
       )}
 
@@ -555,7 +555,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
           <div className="bg-white rounded-xl border border-border-line p-4">
             <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[1]} · {str('Shares', 'Emigabo')}</h3>
             <p className="text-[11px] text-text-muted mt-0.5">
-              UGX {sharePrice.toLocaleString()} {str(`per share · max ${maxSharesPerMeeting} · total so far:`, `bwali mugabo · ekkano ${maxSharesPerMeeting} ·`)} <strong className="font-mono">{sharesTotal}</strong>
+              UGX {sharePrice.toLocaleString()} {str(`per share · max ${maxSharesPerMeeting} · total so far:`, `buli mugabo · ekkomo ${maxSharesPerMeeting} · giwera:`)} <strong className="font-mono">{sharesTotal}</strong>
             </p>
           </div>
           {presentIds.map((id) => {
@@ -573,9 +573,9 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               </div>
             );
           })}
-          {draft.sharesRecorded && <p className="text-xs font-bold text-[#166534]">✓ {str('Recorded to passbooks', 'Kwandiikibwa mu ppaasibuku')}</p>}
+          {draft.sharesRecorded && <p className="text-xs font-bold text-[#166534]">✓ {str('Recorded to passbooks', 'Ziwandiikiddwa mu butabo')}</p>}
           {stepBtn(
-            `${str('Record', 'Kaza')} ${sharesTotal} ${str('shares', 'emigabo')} (UGX ${(sharesTotal * sharePrice).toLocaleString()})`,
+            `${str('Record', 'Wandiika')} ${sharesTotal} ${str('shares', 'emigabo')} (UGX ${(sharesTotal * sharePrice).toLocaleString()})`,
             () => {
               if (!draft.sharesRecorded) commitShares();
             },
@@ -586,31 +586,31 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
           <div className="bg-white rounded-xl border border-border-line p-4">
             <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[1]} · {str('Welfare', 'Obuyambi')}</h3>
             <p className="text-[11px] text-text-muted mt-0.5">
-              UGX {welfareAmount.toLocaleString()} {str('from each present member', 'buli mukiise')}
+              UGX {welfareAmount.toLocaleString()} {str('from each present member', 'okuva ku buli mmemba aliwo')}
             </p>
           </div>
           {stepBtn(
             draft.welfareRecorded
-              ? str('Continue to Repayments →', 'Endereza ku nkasa →')
-              : `${str('Collect from', 'Kunganyiza okuva ku')} ${presentIds.filter((id) => !draft.welfareDone.includes(id)).length} ${str('members', 'abakiise')} (UGX ${(presentIds.filter((id) => !draft.welfareDone.includes(id)).length * welfareAmount).toLocaleString()})`,
+              ? str('Continue to Repayments →', 'Genda ku kusasula →')
+              : `${str('Collect from', 'Kuŋŋaanya okuva ku')} ${presentIds.filter((id) => !draft.welfareDone.includes(id)).length} ${str('members', 'bammemba')} (UGX ${(presentIds.filter((id) => !draft.welfareDone.includes(id)).length * welfareAmount).toLocaleString()})`,
             () => {
               if (!draft.welfareRecorded) commitWelfare();
               else patch({ step: 2 });
             }
           )}
           <details className="bg-white rounded-xl border border-border-line p-4 space-y-2">
-            <summary className="min-h-[40px] flex items-center text-xs font-bold text-primary cursor-pointer">{str('Someone needs emergency help?', 'Waliwo eyeetaaga obuyambi?')}</summary>
+            <summary className="min-h-[40px] flex items-center text-xs font-bold text-primary cursor-pointer">{str('Someone needs emergency help?', 'Waliwo eyeetaaga obuyambi obw’amangu?')}</summary>
             <MemberFaceGrid members={members} value={payoutMember} onChange={setPayoutMember} layout="row" />
             <div className="flex gap-2">
               <input value={payoutAmount} onChange={(e) => setPayoutAmount(e.target.value)} inputMode="numeric" placeholder="UGX" className="flex-1 min-w-0 min-h-[44px] border border-border-line rounded-lg px-3 text-sm font-mono" />
-              <input value={payoutReason} onChange={(e) => setPayoutReason(e.target.value)} placeholder={str('Reason (e.g. hospital)', 'Ensonga')} className="flex-[2] min-w-0 min-h-[44px] border border-border-line rounded-lg px-3 text-sm" />
+              <input value={payoutReason} onChange={(e) => setPayoutReason(e.target.value)} placeholder={str('Reason (e.g. hospital)', 'Ensonga (okugeza: ddwaliro)')} className="flex-[2] min-w-0 min-h-[44px] border border-border-line rounded-lg px-3 text-sm" />
             </div>
             {stepBtn(
               str('Send payout request', 'Weereza okusaba'),
               () =>
                 askAmountCheck(
                   Math.floor(Number(payoutAmount) || 0),
-                  `${str('Payout to', 'Okuyisa kwa')} ${members.find((m) => m.id === payoutMember)?.name || ''} — ${str('reason', 'ensonga')}: ${payoutReason.trim()}`,
+                  `${str('Payout to', 'Asasulwa')} ${members.find((m) => m.id === payoutMember)?.name || ''} — ${str('reason', 'ensonga')}: ${payoutReason.trim()}`,
                   commitPayout
                 ),
               false,
@@ -625,14 +625,14 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
         <section className="space-y-2">
           <div className="bg-white rounded-xl border border-border-line p-4">
             <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[2]}</h3>
-            <p className="text-[11px] text-text-muted mt-0.5">{debtors.length} {str('members owe', 'abali n’ebbanja')}</p>
+            <p className="text-[11px] text-text-muted mt-0.5">{debtors.length} {str('members owe', 'bammemba babanjibwa')}</p>
             {(() => {
               const entered = debtors.reduce((s, m) => s + Math.max(0, Math.floor(Number(repayInputs[m.id] || 0))), 0);
               const owed = debtors.reduce((s, m) => s + (m.loanBalance || 0), 0);
               return (
                 <div className="mt-2 pt-2 border-t border-border-line flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold text-primary">
-                    {str('Entered:', 'Oteekeddemu:')} <span className="font-mono">UGX {entered.toLocaleString()}</span>
+                    {str('Entered:', 'Oyingizza:')} <span className="font-mono">UGX {entered.toLocaleString()}</span>
                   </span>
                   <span className="text-[11px] text-text-muted">
                     {str('of', 'ku')} <span className="font-mono">UGX {owed.toLocaleString()}</span>
@@ -646,13 +646,13 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                     }}
                     className="text-[11px] font-bold text-secondary underline shrink-0"
                   >
-                    {str('Fill all full', 'Jjuza zonna')}
+                    {str('Fill all full', 'Jjuzaamu byonna')}
                   </button>
                 </div>
               );
             })()}
           </div>
-          {debtors.length === 0 && <p className="text-xs font-bold text-[#166534] bg-[#DCFCE7] rounded-lg p-3">{str('No outstanding loans. All clean!', 'Tewali bbanja erisigadde! Byonna birungi!')}</p>}
+          {debtors.length === 0 && <p className="text-xs font-bold text-[#166534] bg-[#DCFCE7] rounded-lg p-3">{str('No outstanding loans. All clean!', 'Tewali bbanja erisigaddeyo!')}</p>}
           {debtors.map((m) => (
             <div key={m.id} className="bg-white rounded-xl border border-border-line p-2.5 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
@@ -660,7 +660,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                   <MemberAvatar name={m.name} initials={m.initials} photoUrl={m.photoUrl} sizeClass="w-9 h-9 text-xs" />
                   <div className="min-w-0">
                     <p className="text-xs font-bold truncate">{m.name} <span className="font-mono text-text-muted">#{m.no}</span></p>
-                    <p className="text-[11px] font-mono text-[#B91C1C]">{str('Owes', 'Alina bbanja')} UGX {m.loanBalance.toLocaleString()}</p>
+                    <p className="text-[11px] font-mono text-[#B91C1C]">{str('Owes', 'Abanjibwa')} UGX {m.loanBalance.toLocaleString()}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -676,15 +676,15 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                       type="button"
                       onClick={() => setRepayInputs({ ...repayInputs, [m.id]: String(m.loanBalance || 0) })}
                       className={`min-h-[36px] px-3 py-1 rounded-lg border text-[11px] font-bold ${Number(repayInputs[m.id]) === m.loanBalance ? 'bg-[#DCFCE7] border-secondary text-[#166534]' : 'bg-canvas-bg border-border-line text-text-muted'}`}
-                      title={str('Fill full balance', 'Jjuza zonna')}
+                      title={str('Fill full balance', 'Jjuzaamu byonna')}
                     >
-                      {str('Full', 'Zonna')}
+                      {str('Full', 'Byonna')}
                     </button>
                     <button
                       type="button"
                       onClick={() => setRepayInputs({ ...repayInputs, [m.id]: String(Math.floor((m.loanBalance || 0) / 2)) })}
                       className="px-2 py-1 rounded-lg bg-canvas-bg border border-border-line text-[11px] font-bold text-text-muted"
-                      title={str('Fill half balance', 'Jjuza kitundu')}
+                      title={str('Fill half balance', 'Jjuzaamu kimu kya kubiri')}
                     >
                       ½
                     </button>
@@ -693,21 +693,21 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               </div>
               {changeDue(Number(repayInputs[m.id] || 0), m.loanBalance) > 0 && (
                 <p className="text-[11px] font-bold text-[#92400E] bg-[#FEF3C7] rounded-lg p-2">
-                  {str('Change due:', 'Zzaayo:')} UGX {changeDue(Number(repayInputs[m.id] || 0), m.loanBalance).toLocaleString()} — {str('hand back cash', 'zzaayo nkalu')}
+                  {str('Change due:', 'Balansi ey’okuddiza:')} UGX {changeDue(Number(repayInputs[m.id] || 0), m.loanBalance).toLocaleString()} — {str('hand back cash', 'mmuddize ssente')}
                 </p>
               )}
             </div>
           ))}
-          {draft.repaymentsRecorded && <p className="text-xs font-bold text-[#166534]">✓ {str('Recorded', 'Kikoseddwa')}</p>}
+          {draft.repaymentsRecorded && <p className="text-xs font-bold text-[#166534]">✓ {str('Recorded', 'Kiwandiikiddwa')}</p>}
           {stepBtn(
-            draft.repaymentsRecorded ? str('Continue to New Loans →', 'Weeyongereyo →') : str('Record repayments', 'Kaza okusasula'),
+            draft.repaymentsRecorded ? str('Continue to New Loans →', 'Weeyongereyo →') : str('Record repayments', 'Wandiika okusasula'),
             () => {
               if (!draft.repaymentsRecorded) commitRepayments();
               else patch({ step: 3 });
             }
           )}
           {!draft.repaymentsRecorded && (
-            <button type="button" onClick={() => patch({ step: 3 })} className="w-full text-xs font-bold text-text-muted underline">{str('Skip for now', 'Buuka')}</button>
+            <button type="button" onClick={() => patch({ step: 3 })} className="w-full text-xs font-bold text-text-muted underline">{str('Skip for now', 'Kibuuke kati')}</button>
           )}
         </section>
       )}
@@ -720,8 +720,8 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
             <MemberFaceGrid members={members} value={loanForm.memberId} onChange={(memberId) => setLoanForm({ ...loanForm, memberId })} layout="row" />
             {loanMember && (
               <p className="text-[11px] text-text-muted">
-                {str('Saved', 'Enterekanya')} UGX {loanMember.sharesTotal.toLocaleString()} · {str('Max', 'Ekkomo')} UGX {(loanMember.maxBorrowLimit || 0).toLocaleString()}
-                {(loanMember.loanBalance || 0) > 0 && <span className="text-[#B91C1C] font-bold"> · {str('has active loan — must clear first', 'alina bbanja')}</span>}
+                {str('Saved', 'Kiterekeddwa')} UGX {loanMember.sharesTotal.toLocaleString()} · {str('Max', 'Ekkomo')} UGX {(loanMember.maxBorrowLimit || 0).toLocaleString()}
+                {(loanMember.loanBalance || 0) > 0 && <span className="text-[#B91C1C] font-bold"> · {str('has active loan — must clear first', 'alina ebbanja — alina okusooka okulimalawo')}</span>}
               </p>
             )}
             <div className="flex gap-2">
@@ -731,20 +731,20 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               </select>
             </div>
             {loanAmt > 0 && !loanEligible && (
-              <p className="text-[11px] font-bold text-[#B91C1C]">{str('Blocked: exceeds limit or member has an active loan.', 'Kigaaniddwa: esukka ekkomo oba alina bbanja.')}</p>
+              <p className="text-[11px] font-bold text-[#B91C1C]">{str('Blocked: exceeds limit or member has an active loan.', 'Kigaaniddwa: kisukka ekkomo oba mmemba alina ebbanja.')}</p>
             )}
             {stepBtn(
-              str('Submit for approval', 'Weereza'),
+              str('Submit for approval', 'Weereza okukkirizibwa'),
               () =>
                 askAmountCheck(
                   loanAmt,
-                  `${str('Loan to', 'Ebbanja kwa')} ${loanMember?.name || ''} · ${loanForm.term}`,
+                  `${str('Loan to', 'Ebbanja lya')} ${loanMember?.name || ''} · ${loanForm.term}`,
                   commitLoan
                 ),
               true,
               !loanEligible
             )}
-            {draft.loansRecorded && <p className="text-xs font-bold text-[#166534]">✓ {str('Request queued for executives', 'Kisindikiddwa')}</p>}
+            {draft.loansRecorded && <p className="text-xs font-bold text-[#166534]">✓ {str('Request queued for executives', 'Okusaba kulinze abakungu')}</p>}
           </div>
           {stepBtn(str('Continue to Fines →', 'Weeyongereyo →'), () => patch({ step: 4 }), false)}
         </section>
@@ -766,20 +766,20 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
             <div className="flex gap-2">
               <input value={fineAmount} onChange={(e) => setFineAmount(e.target.value)} inputMode="numeric" placeholder="UGX" className="flex-1 min-w-0 min-h-[44px] border border-border-line rounded-lg px-3 text-sm font-mono" />
               <button type="button" onClick={() => setFinePaid(!finePaid)} className={`flex-1 min-h-[44px] rounded-lg text-xs font-bold border ${finePaid ? 'bg-[#DCFCE7] border-secondary text-[#166534]' : 'bg-white border-border-line text-text-muted'}`}>
-                {finePaid ? str('Paid now → welfare', 'Asasudde → obuyambi') : str('Pending', 'Kyakulinda')}
+                {finePaid ? str('Paid now → welfare', 'Asasudde kati → obuyambi') : str('Pending', 'Kirindirira')}
               </button>
             </div>
-            {stepBtn(str('Add fine to list', 'Teekamu engassi'), stageFine, false)}
+            {stepBtn(str('Add fine to list', 'Teeka engassi ku lukalala'), stageFine, false)}
           </div>
           {stagedFines.map((f, i) => (
             <div key={i} className="bg-white rounded-xl border border-border-line p-2.5 flex items-center justify-between gap-2 text-xs">
-              <span className="font-semibold">{f.memberName} · {displayFineReason(f.reason, language)} · <span className="font-mono">UGX {f.amount.toLocaleString()}</span> · {f.paid ? str('paid', 'asasudde') : str('pending', 'ekyakulinda')}</span>
+              <span className="font-semibold">{f.memberName} · {displayFineReason(f.reason, language)} · <span className="font-mono">UGX {f.amount.toLocaleString()}</span> · {f.paid ? str('paid', 'asasudde') : str('pending', 'tasasudde')}</span>
               <button type="button" onClick={() => setStagedFines(stagedFines.filter((_, j) => j !== i))} className="text-[#B91C1C] font-bold px-2">✕</button>
             </div>
           ))}
-          {draft.finesRecorded && <p className="text-xs font-bold text-[#166534]">✓ {str('Recorded', 'Kikoseddwa')}</p>}
+          {draft.finesRecorded && <p className="text-xs font-bold text-[#166534]">✓ {str('Recorded', 'Kiwandiikiddwa')}</p>}
           {stepBtn(
-            `${str('Record', 'Kaza')} ${stagedFines.length} ${str('fine(s)', 'engassi')}`,
+            `${str('Record', 'Wandiika')} ${stagedFines.length} ${str('fine(s)', 'engassi')}`,
             () => {
               if (!draft.finesRecorded) commitFines();
             },
@@ -788,12 +788,12 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
           )}
           {/* SALES — same screen, straight below fines */}
           <div className="bg-white rounded-xl border border-border-line p-4">
-            <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[4]} · {str('Sales', 'Okutunda')}</h3>
-            <p className="text-[11px] text-text-muted mt-0.5">{str('Group stock only · profit returns to the loan fund', 'Ebyamaguzi byekibiina byokka')}</p>
+            <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{steps[4]} · {str('Sales', 'Ebitundiddwa')}</h3>
+            <p className="text-[11px] text-text-muted mt-0.5">{str('Group stock only · profit returns to the loan fund', 'Bya kibiina byokka · amagoba gadda mu ssente z’amabanja')}</p>
           </div>
           {groupProducts.length === 0 && (
             <p className="text-xs text-text-muted bg-white border border-border-line rounded-xl p-4 text-center">
-              {str('No group stock. Add products in Shop first.', 'Tewali bintu. Yongera mu Shop.')}
+              {str('No group stock. Add products in Shop first.', 'Tewali bintu bya kibiina. Sooka obiyongere mu Dduuka.')}
             </p>
           )}
           {groupProducts.map((p) => {
@@ -802,7 +802,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               <div key={p.id} className="bg-white rounded-xl border border-border-line p-2.5 flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-xs font-bold truncate">{p.name}</p>
-                  <p className="text-[11px] font-mono text-text-muted">{str('Stock:', 'Zisigadde:')} {p.stockQty} · UGX {p.salePrice.toLocaleString()}/{p.unit}</p>
+                  <p className="text-[11px] font-mono text-text-muted">{str('Stock:', 'Ebisigaddewo:')} {p.stockQty} · UGX {p.salePrice.toLocaleString()}/{p.unit}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <button type="button" onClick={() => setSaleQty({ ...saleQty, [p.id]: Math.max(0, q - 1) })} className="w-9 h-9 rounded-lg bg-canvas-bg border border-border-line font-bold">−</button>
@@ -813,11 +813,11 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
             );
           })}
           {groupProducts.length > 0 && (
-            <input value={saleBuyer} onChange={(e) => setSaleBuyer(e.target.value)} placeholder={str('Buyer / note (optional)', 'Aguzze')} className="w-full min-h-[44px] border border-border-line rounded-lg px-3 text-sm bg-white" />
+            <input value={saleBuyer} onChange={(e) => setSaleBuyer(e.target.value)} placeholder={str('Buyer / note (optional)', 'Aguze / ebirala (si bya buwaze)')} className="w-full min-h-[44px] border border-border-line rounded-lg px-3 text-sm bg-white" />
           )}
-          {draft.salesRecorded && <p className="text-xs font-bold text-[#166534]">✓ {str('Recorded', 'Kikoseddwa')}</p>}
+          {draft.salesRecorded && <p className="text-xs font-bold text-[#166534]">✓ {str('Recorded', 'Kiwandiikiddwa')}</p>}
           {stepBtn(
-            draft.salesRecorded ? str('Continue to Close →', 'Weeyongereyo →') : str('Record sales', 'Kaza okutunda'),
+            draft.salesRecorded ? str('Continue to Close →', 'Weeyongereyo →') : str('Record sales', 'Wandiika ebitundiddwa'),
             () => {
               if (!draft.salesRecorded) commitSales();
               else patch({ step: 5 });
@@ -826,7 +826,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
             Object.values(saleQty).every((q) => !(q > 0)) && !draft.salesRecorded
           )}
           {!draft.salesRecorded && (
-            <button type="button" onClick={() => patch({ step: 5 })} className="w-full text-xs font-bold text-text-muted underline">{str('No sales — go to Close', 'Tewali kutunda')}</button>
+            <button type="button" onClick={() => patch({ step: 5 })} className="w-full text-xs font-bold text-text-muted underline">{str('No sales — go to Close', 'Tewali bitundiddwa — genda ku kuggalawo')}</button>
           )}
         </section>
       )}
@@ -837,14 +837,14 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
           <div className="bg-primary-container text-white rounded-xl p-4">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#bcedd7]">{steps[5]}</h3>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-xs text-white/70">{str('Should be in the box:', 'Ebisaanidde okubeera mu Ebokisi:')}</span>
+              <span className="text-xs text-white/70">{str('Should be in the box:', 'Ssente ezisaanye okubeera mu ebokisi:')}</span>
               <span className="font-mono text-xl font-bold">UGX {expectedCash.toLocaleString()}</span>
             </div>
             {(momoBalance > 0 || bankBalance > 0) && (
               <p className="text-[11px] text-[#bcedd7] mt-1">
                 {str(
                   `Count cash only — MoMo UGX ${momoBalance.toLocaleString()} + bank UGX ${bankBalance.toLocaleString()} stay where they are.`,
-                  `Bala nkalu zokka — MoMo UGX ${momoBalance.toLocaleString()} ne banka UGX ${bankBalance.toLocaleString()} bisigala we biri.`
+                  `Bala ssente enkalu zokka — MoMo UGX ${momoBalance.toLocaleString()} ne bbanka UGX ${bankBalance.toLocaleString()} zisigala gye ziri.`
                 )}
               </p>
             )}
@@ -853,7 +853,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
             <label className="text-xs font-bold text-primary block">{str('How much money is in the box?', 'Mu ebokisi mulimu ssente mmeka?')}</label>
             <input value={draft.counted} onChange={(e) => patch({ counted: e.target.value.replace(/\D/g, ''), gapFirstBy: undefined })} inputMode="numeric" placeholder="0" className="w-full min-h-[52px] border-2 border-primary rounded-lg px-3 font-mono text-lg" />
             <details className="rounded-lg border border-border-line">
-              <summary className="min-h-[44px] flex items-center px-3 text-xs font-bold text-primary cursor-pointer">{str('Count notes and coins', 'Bala empapula n’ensimbi')}</summary>
+              <summary className="min-h-[44px] flex items-center px-3 text-xs font-bold text-primary cursor-pointer">{str('Count notes and coins', 'Bala empapula n’ebinusu')}</summary>
               <DenomCounter
                 language={language}
                 onTotal={(t) => patch({ counted: String(t), gapFirstBy: undefined })}
@@ -863,20 +863,20 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
               <div className={`p-3 rounded-lg text-xs font-bold ${difference === 0 ? 'bg-[#DCFCE7] text-[#166534]' : 'bg-[#FEF3C7] text-[#92400E]'}`}>
                 {difference === 0
                   ? str('✓ The money is correct.', '✓ Ssente ntuufu.')
-                  : `${difference > 0 ? str('Too much', 'Zisukkiridde') : str('Money missing', 'Zibula')}: UGX ${Math.abs(difference).toLocaleString()}`}
+                  : `${difference > 0 ? str('Too much', 'Zisukkako') : str('Money missing', 'Zibulako')}: UGX ${Math.abs(difference).toLocaleString()}`}
               </div>
             )}
             {draft.counted !== '' && difference !== 0 && (
-              <input value={discrepancyNote} onChange={(e) => setDiscrepancyNote(e.target.value)} placeholder={str('Explain the gap (required)', 'Nyonyola enjawulo')} className="w-full min-h-[44px] border border-border-line rounded-lg px-3 text-sm" />
+              <input value={discrepancyNote} onChange={(e) => setDiscrepancyNote(e.target.value)} placeholder={str('Explain the gap (required)', 'Nnyonnyola enjawulo (kyetaagisa)')} className="w-full min-h-[44px] border border-border-line rounded-lg px-3 text-sm" />
             )}
             {draft.counted !== '' && difference !== 0 && gapNeedsSecondKey(Math.abs(difference)) && (
               <div className="p-3 rounded-lg text-xs font-bold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">
                 {draft.gapFirstBy
-                  ? str(`Key 1/2 by ${draft.gapFirstBy} — a DIFFERENT officer must seal (gap ≥ UGX ${GAP_TWO_KEY_THRESHOLD.toLocaleString()}).`, `Ekisumuluzo 1/2 kya ${draft.gapFirstBy} — omukulu omulala eyeetongodde asibe.`)
-                  : str(`Big gap (≥ UGX ${GAP_TWO_KEY_THRESHOLD.toLocaleString()}): sealing needs 2 different officers. Your tap counts as key 1/2.`, `Enjawulo ennene: okusiba kwetaaga abakulu babiri. Okunyiga kwo kye kisumuluzo 1/2.`)}
+                  ? str(`Key 1/2 by ${draft.gapFirstBy} — a DIFFERENT officer must seal (gap ≥ UGX ${GAP_TWO_KEY_THRESHOLD.toLocaleString()}).`, `Ekisumuluzo 1/2 kya ${draft.gapFirstBy} — omukungu OMULALA y’alina okuggalawo (enjawulo ≥ UGX ${GAP_TWO_KEY_THRESHOLD.toLocaleString()}).`)
+                  : str(`Big gap (≥ UGX ${GAP_TWO_KEY_THRESHOLD.toLocaleString()}): sealing needs 2 different officers. Your tap counts as key 1/2.`, `Enjawulo nnene (≥ UGX ${GAP_TWO_KEY_THRESHOLD.toLocaleString()}): okuggalawo kyetaagisa abakungu 2 ab’enjawulo. Okunyiga kwo kubalibwa ng’ekisumuluzo 1/2.`)}
               </div>
             )}
-            <textarea value={draft.minutes} onChange={(e) => patch({ minutes: e.target.value })} placeholder={str('Meeting minutes / resolutions (optional)', 'Ebiwandiiko by\'olukuŋŋaana')} rows={2} className="w-full border border-border-line rounded-lg px-3 py-2 text-sm" />
+            <textarea value={draft.minutes} onChange={(e) => patch({ minutes: e.target.value })} placeholder={str('Meeting minutes / resolutions (optional)', 'Ebiwandiiko by’olukiiko / ebisaliddwawo (si bya buwaze)')} rows={2} className="w-full border border-border-line rounded-lg px-3 py-2 text-sm" />
           </div>
           {/* Review before seal: every section is Done, Zero, or Needs attention.
               The seal stays locked until the secretary ticks the confirm box. */}
@@ -885,16 +885,16 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
             const rows: { label: string; status: S; detail: string; step: number }[] = [
               {
                 label: steps[0], status: attendanceUnrecorded > 0 ? 'attention' : 'done',
-                detail: `${attendanceCount}/${members.length} ${str('marked', 'bateekeddwako')}`,
+                detail: `${attendanceCount}/${members.length} ${str('marked', 'bawandiikiddwa')}`,
                 step: 0,
               },
               {
                 label: steps[1],
                 status: draft.sharesRecorded ? 'done' : sharesTotal > 0 || presentIds.length > 0 ? 'attention' : 'zero',
                 detail: draft.sharesRecorded
-                  ? str('Recorded to passbooks', 'Kwandiikibwa mu ppaasibuku')
+                  ? str('Recorded to passbooks', 'Ziwandiikiddwa mu butabo')
                   : sharesTotal > 0
-                    ? `${sharesTotal} ${str('staged but not recorded', 'biteekeddwateka naye tebinnakwatibwa')}`
+                    ? `${sharesTotal} ${str('staged but not recorded', 'biteeseteese naye tebinnawandiikibwa')}`
                     : str('No shares today', 'Tewali migabo leero'),
                 step: 1,
               },
@@ -902,17 +902,17 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                 label: str('Welfare', 'Obuyambi'),
                 status: draft.welfareRecorded ? 'done' : presentIds.length > 0 ? 'attention' : 'zero',
                 detail: draft.welfareRecorded
-                  ? str('Collected', 'Zikunganyiziddwa')
-                  : str('Not collected yet', 'Tezinnakunganyizibwa'),
+                  ? str('Collected', 'Zikuŋŋaanyiziddwa')
+                  : str('Not collected yet', 'Tezinnakuŋŋaanyizibwa'),
                 step: 1,
               },
               {
                 label: steps[2],
                 status: draft.repaymentsRecorded ? 'done' : debtors.length > 0 ? 'attention' : 'zero',
                 detail: draft.repaymentsRecorded
-                  ? str('Recorded', 'Kikoseddwa')
+                  ? str('Recorded', 'Kiwandiikiddwa')
                   : debtors.length > 0
-                    ? `${debtors.length} ${str('debtors owe — enter or confirm zero', 'beebbanja — yingiza oba kakasa zeru')}`
+                    ? `${debtors.length} ${str('debtors owe — enter or confirm zero', 'babanjibwa — yingiza oba kakasa nti zeero')}`
                     : str('No loans out', 'Tewali bbanja'),
                 step: 2,
               },
@@ -920,7 +920,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                 label: steps[3],
                 status: draft.loansRecorded ? 'done' : 'zero',
                 detail: draft.loansRecorded
-                  ? str('Request queued', 'Kisindikiddwa')
+                  ? str('Request queued', 'Okusaba kulinze abakungu')
                   : str('No new requests', 'Tewali kusaba kupya'),
                 step: 3,
               },
@@ -928,20 +928,20 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                 label: steps[4],
                 status: draft.finesRecorded ? 'done' : stagedFines.length > 0 ? 'attention' : 'zero',
                 detail: draft.finesRecorded
-                  ? str('Recorded', 'Kikoseddwa')
+                  ? str('Recorded', 'Kiwandiikiddwa')
                   : stagedFines.length > 0
-                    ? `${stagedFines.length} ${str('staged but not recorded', 'biteekeddwateka naye tebinnakwatibwa')}`
+                    ? `${stagedFines.length} ${str('staged but not recorded', 'biteeseteese naye tebinnawandiikibwa')}`
                     : str('No fines', 'Tewali ngassi'),
                 step: 4,
               },
               {
-                label: str('Sales', 'Okutunda'),
+                label: str('Sales', 'Ebitundiddwa'),
                 status: draft.salesRecorded ? 'done' : salesStaged ? 'attention' : 'zero',
                 detail: draft.salesRecorded
-                  ? str('Recorded', 'Kikoseddwa')
+                  ? str('Recorded', 'Kiwandiikiddwa')
                   : salesStaged
                     ? str('Sale not saved', 'Okutunda tekuterekeddwa')
-                    : str('No sales', 'Tewali kutunda'),
+                    : str('No sales', 'Tewali bitundiddwa'),
                 step: 4,
               },
             ];
@@ -988,7 +988,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
                     }`}
                   >
                     <span className="material-symbols-outlined">{reviewConfirmed ? 'check_circle' : 'control_point'}</span>
-                    {str('Nothing was collected for these', 'Tewali kyakunganyiziddwa ku bino')}
+                    {str('Nothing was collected for these', 'Tewali kikuŋŋaanyiziddwa ku bino')}
                   </button>
                 )}
                 <details>
@@ -1005,8 +1005,8 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
           })()}
           {stepBtn(
               draft.gapFirstBy && difference !== 0 && gapNeedsSecondKey(Math.abs(difference))
-                ? str(`Second officer: close`, `Omukulu ow'okubiri: ggalawo`)
-                : str('Close meeting', 'Ggalawo olukuŋŋaana'),
+                ? str(`Second officer: close`, `Omukungu ow’okubiri: ggalawo`)
+                : str('Close meeting', 'Ggalawo olukiiko'),
               finishMeeting,
               true,
               draft.counted === '' || (difference !== 0 && !discrepancyNote.trim()) || (skipped && !reviewConfirmed)
@@ -1021,7 +1021,7 @@ export const MeetingWizardView: React.FC<MeetingWizardViewProps> = ({
         </button>
       )}
       <button type="button" onClick={() => onNavigate('member_passbook')} className="w-full text-xs font-bold text-text-muted underline">
-        {str('View passbooks', 'Laba ppaasibuku')}
+        {str('View passbooks', 'Laba obutabo')}
       </button>
 
       {amountCheck && (

@@ -24,10 +24,10 @@ export const RecoverySheetModal: React.FC<RecoverySheetModalProps> = ({
   const lu = language === 'LU';
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const steps: [string, string][] = [
-    ['1', lu ? 'Teeka app ku ssimu empya (link yemu / Add to Home Screen).' : 'Install the app on the new phone (same link / Add to Home Screen).'],
-    ['2', lu ? 'Genda mu Backup → Restore tab.' : 'Open Backup → Restore tab.'],
-    ['3', lu ? 'Teekamu fayiro ya backup (JSON) — eri ku WhatsApp y\'abakulu babiri.' : 'Upload the JSON backup file — kept on 2 officers’ WhatsApp.'],
-    ['4', lu ? 'Kakasa nti ssente mu sanduuko ziringa ennamba wansi.' : 'Confirm the box cash matches the numbers below.'],
+    ['1', lu ? 'Teeka App ku ssimu empya (linki y’emu / Add to Home Screen).' : 'Install the app on the new phone (same link / Add to Home Screen).'],
+    ['2', lu ? 'Genda mu Backup → Restore.' : 'Open Backup → Restore tab.'],
+    ['3', lu ? 'Teekako fayiro ya backup (JSON) — abakungu babiri bagirina ku WhatsApp.' : 'Upload the JSON backup file — kept on 2 officers’ WhatsApp.'],
+    ['4', lu ? 'Kakasa nti ssente mu ebokisi zikwatagana n’emiwendo egiri wansi.' : 'Confirm the box cash matches the numbers below.'],
   ];
 
   return (
@@ -37,19 +37,19 @@ export const RecoverySheetModal: React.FC<RecoverySheetModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="text-center border-b-2 border-black pb-3">
-          <p className="text-xs font-bold tracking-widest">*** {lu ? 'OLUPAPULA LW\'OKUZZAAWO' : 'RECOVERY SHEET'} ***</p>
+          <p className="text-xs font-bold tracking-widest">*** {lu ? 'OLUPAPULA LW’OKUZZAAWO' : 'RECOVERY SHEET'} ***</p>
           <h2 className="text-xl font-bold">{state.groupName}</h2>
           <p className="text-xs font-mono">{state.boxIdentifier} · {lu ? 'Lukubiddwa' : 'Printed'} {today}</p>
         </div>
 
         <div className="font-mono text-sm space-y-1">
-          <div className="flex justify-between"><span>{lu ? 'Koodi y\'ekibiina:' : 'Invite code:'}</span><strong>{state.inviteCode || state.groupProfile?.inviteCode || '-'}</strong></div>
-          <div className="flex justify-between"><span>{lu ? 'Abakiise:' : 'Members:'}</span><strong>{state.members.length}</strong></div>
-          <div className="flex justify-between"><span>{lu ? 'Olukuŋŋaana:' : 'Meeting:'}</span><strong>#{state.recentMeetingsCount}</strong></div>
-          <div className="flex justify-between"><span>{lu ? 'Ssente mu sanduuko:' : 'Box cash:'}</span><strong>UGX {state.boxCashBalance.toLocaleString()}</strong></div>
-          <div className="flex justify-between"><span>{lu ? 'Ebyewolo:' : 'Loan fund:'}</span><strong>UGX {state.loanFundBalance.toLocaleString()}</strong></div>
+          <div className="flex justify-between"><span>{lu ? 'Koodi y’ekibiina:' : 'Invite code:'}</span><strong>{state.inviteCode || state.groupProfile?.inviteCode || '-'}</strong></div>
+          <div className="flex justify-between"><span>{lu ? 'Bammemba:' : 'Members:'}</span><strong>{state.members.length}</strong></div>
+          <div className="flex justify-between"><span>{lu ? 'Olukiiko:' : 'Meeting:'}</span><strong>#{state.recentMeetingsCount}</strong></div>
+          <div className="flex justify-between"><span>{lu ? 'Ssente mu ebokisi:' : 'Box cash:'}</span><strong>UGX {state.boxCashBalance.toLocaleString()}</strong></div>
+          <div className="flex justify-between"><span>{lu ? 'Ssente z’amabanja:' : 'Loan fund:'}</span><strong>UGX {state.loanFundBalance.toLocaleString()}</strong></div>
           <div className="flex justify-between"><span>{lu ? 'Obuyambi:' : 'Welfare:'}</span><strong>UGX {state.welfareFundBalance.toLocaleString()}</strong></div>
-          <div className="flex justify-between"><span>{lu ? 'Ennamba y\'ekitabo:' : 'Ledger hash:'}</span><strong>{ledgerHash(state.members)}</strong></div>
+          <div className="flex justify-between"><span>{lu ? 'Akabonero k’ekitabo:' : 'Ledger hash:'}</span><strong>{ledgerHash(state.members)}</strong></div>
         </div>
 
         <ol className="space-y-2 text-sm border-t border-dashed border-gray-400 pt-3">
@@ -63,7 +63,7 @@ export const RecoverySheetModal: React.FC<RecoverySheetModalProps> = ({
 
         <p className="text-[11px] text-center border border-black rounded-lg p-2 font-bold">
           {lu
-            ? 'Kweka olupapula luno mu sanduuko oba ew\'omukuumi w\'ebisumuluzo. Tolukweka mu ssimu yokka.'
+            ? 'Kuumira olupapula luno mu ebokisi oba lukwate omukwasi w’ekisumuluzo. Tolutereka ku ssimu yokka.'
             : 'Keep this sheet in the box or with a keyholder. Never only on the phone.'}
         </p>
 
@@ -73,7 +73,7 @@ export const RecoverySheetModal: React.FC<RecoverySheetModalProps> = ({
             onClick={() => window.print()}
             className="flex-1 py-2.5 bg-black text-white rounded-lg text-sm font-bold"
           >
-            {lu ? 'Kuba / Chapisha' : 'Print'}
+            {lu ? 'Kuba ku lupapula' : 'Print'}
           </button>
           <button
             type="button"

@@ -26,7 +26,7 @@ describe('sms reminders', () => {
     expect(en).toContain('Sarah');
     expect(en).toContain('UGX 60,000');
     expect(en).toContain('Meeting #29');
-    expect(lu).toContain('obbanja');
+    expect(lu).toContain('obanjibwa');
     expect(lu).toContain('UGX 60,000');
     expect(isSingleSms(en)).toBe(true);
     expect(isSingleSms(lu)).toBe(true);
@@ -81,6 +81,6 @@ describe('sms reminders', () => {
       details: '', reporterName: 'Sarah', lang: 'LU',
     });
     expect(lu).toContain('Sarah');
-    expect(lu).toContain('Omukulu');
+    expect(lu).toContain('mukungu');
   });
 });

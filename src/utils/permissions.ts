@@ -30,27 +30,27 @@ const ROLE_THAT_HOLDS_IT: Record<Permission, string> = {
 const REFUSAL: Record<Permission, { en: string; lu: string }> = {
   canLockBox: {
     en: 'Only the officer holding the box key can do this.',
-    lu: 'Omuliro gumala n’omukwasi w’ekisanduku asobola kukikola kino.',
+    lu: 'Omukwasi w’ekisumuluzo ky’ebokisi yekka y’asobola okukola kino.',
   },
   canApproveLoans: {
     en: 'You are not allowed to approve payments. Ask an officer who is.',
-    lu: 'Tosobola kukkiriza ssente. Buulira omukulu asobola.',
+    lu: 'Tokkirizibwa kukakasa kusasula. Buuza omukungu asobola.',
   },
   canDisburseWelfare: {
     en: 'You are not allowed to pay welfare money. Ask the officer who is.',
-    lu: 'Tosobola kusula ssali n’obuyambi. Buulira omukulu asobola.',
+    lu: 'Tokkirizibwa kusasula buyambi. Buuza omukungu asobola.',
   },
   canRecordShares: {
     en: 'You are not allowed to record shares. Ask the officer who is.',
-    lu: 'Tosobola kuwandika emigabo. Buulira omukulu asobola.',
+    lu: 'Tokkirizibwa kuwandiika migabo. Buuza omukungu asobola.',
   },
   canRequestLoan: {
     en: 'You are not allowed to ask for a loan.',
-    lu: 'Tosobola kusaba ekyewolo.',
+    lu: 'Tokkirizibwa kusaba bbanja.',
   },
   canManageBackups: {
     en: 'You are not allowed to change the records backup. Ask the officer who is.',
-    lu: 'Tosobola kikyendereza endandikwa. Buulira omukulu asobola.',
+    lu: 'Tokkirizibwa kukola backup. Buuza omukungu asobola.',
   },
 };
 

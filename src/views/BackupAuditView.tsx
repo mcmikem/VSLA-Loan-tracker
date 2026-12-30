@@ -41,14 +41,14 @@ function validateRestorePayload(data: VSLAState, current: VSLAState, language: L
   if (!data || !Array.isArray(data.members) || !Array.isArray(data.approvals)) {
     throw new Error(
       language === 'LU'
-        ? 'Ebitabo bya backup tebigirimu bakiise oba ebyaliwo by’okukkiriza.'
+        ? 'Backup ebulamu bammemba oba okukkiriza.'
         : 'Backup is missing members or approvals.'
     );
   }
   if (data.groupId && current.groupId && data.groupId !== current.groupId) {
     throw new Error(
       language === 'LU'
-        ? 'Ebitabo bya backup biyu ekibiina ekirala.'
+        ? 'Backup eno ya kibiina kirala.'
         : 'This backup belongs to a different group.'
     );
   }
@@ -56,7 +56,7 @@ function validateRestorePayload(data: VSLAState, current: VSLAState, language: L
     if (data[key] !== undefined && (typeof data[key] !== 'number' || !Number.isFinite(data[key]) || data[key] < 0)) {
       throw new Error(
         language === 'LU'
-          ? `Backup erina ${key} eyali onzokera.`
+          ? `Backup erimu ${key} atali mutuufu.`
           : `Backup has an invalid ${key}.`
       );
     }
@@ -133,7 +133,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
     const json = buildBackupJson();
     const filename = `bakwata_vsla_backup_${new Date().toISOString().split('T')[0]}.json`;
     const payload = {
-      title: str('VSLA backup', 'Kkopi y’ebitabo'),
+      title: str('VSLA backup', 'Backup ya VSLA'),
       text: `${state.groupName || 'VSLA'} — backup ${new Date().toLocaleDateString('en-GB')}`,
     };
     try {
@@ -143,7 +143,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
         await nav.share({ ...payload, files: [file] });
         setRestoreFeedback({
           type: 'ok',
-          message: str('Backup handed to your phone to share.', 'Kkopi y’ebitabo yohereezeddwa ku ssimu yo okugaba.'),
+          message: str('Backup handed to your phone to share.', 'Backup eweereddwa essimu yo okugigabana.'),
         });
       } else {
         await navigator.clipboard?.writeText(json);
@@ -151,7 +151,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
           type: 'ok',
           message: str(
             'Sharing files is not available here, so the backup was copied. Paste it into WhatsApp.',
-            'Okugaba fayilo tekakiriza, nga bwe kkopi y’ebitabo. Yikate mu WhatsApp.'
+            'Tekisoboka kugabana fayiro wano, n’olwekyo backup ekoppeddwa. Giteeke mu WhatsApp.'
           ),
         });
       }
@@ -159,7 +159,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
       if (error?.name === 'AbortError') return; // user closed the sheet
       setRestoreFeedback({
         type: 'err',
-        message: str('Could not share. Use Download instead.', 'Tewali kikakasa ku kugaba. Kkandika ko.'),
+        message: str('Could not share. Use Download instead.', 'Tekisobose kugabana. Kozesa Wanula.'),
       });
     }
     setTimeout(() => setRestoreFeedback(null), 4000);
@@ -181,7 +181,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
       type: 'ok',
       message: str(
         'Full backup JSON downloaded successfully to your device.',
-        'Backup yonna ya JSON yookedwa bulungi mu kizibu kyo.'
+        'Backup yonna (JSON) ewanuddwa ku ssimu yo.'
       ),
     });
     setTimeout(() => setRestoreFeedback(null), 4000);
@@ -216,13 +216,13 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
             type: 'ok',
             message: str(
               `Successfully restored ${dataToRestore.members.length} members and balances!`,
-              `Bakiise ${dataToRestore.members.length} n’ebikomo byabwe zaaliwookelwa bulungi!`
+              `Bammemba ${dataToRestore.members.length} ne balansi zaabwe bizziddwawo!`
             ),
           });
         } else {
           setRestoreFeedback({
             type: 'err',
-            message: str('Failed to restore backup.', 'Zinzaawo za backup ziikwatawo kizibu.'),
+            message: str('Failed to restore backup.', 'Tekisobose kuzzaawo backup.'),
           });
         }
       } catch (err: any) {
@@ -230,7 +230,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
         setRestoreFeedback({
           type: 'err',
           message:
-            str('Error parsing backup file: ', 'Kaliwo mu kutoolodora file ya backup: ') + (err?.message || ''),
+            str('Error parsing backup file: ', 'Fayiro ya backup tesobodde kusomebwa: ') + (err?.message || ''),
         });
       }
     };
@@ -256,20 +256,20 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
           type: 'ok',
           message: str(
             'System successfully restored from pasted payload!',
-            'System zaaliwookelwa bulungi okuva mu payload ebaliiseddwa!'
+            'Ebiwandiiko bizziddwawo okuva ku by’otaddemu!'
           ),
         });
       } else {
         setRestoreFeedback({
           type: 'err',
-          message: str('Server error restoring state.', 'Server yaakuwata nga tulinao zikiddwa ekitabo.'),
+          message: str('Server error restoring state.', 'Seeva efunye ekizibu ng’ezzaawo ebiwandiiko.'),
         });
       }
     } catch (err: any) {
       setIsProcessing(false);
       setRestoreFeedback({
         type: 'err',
-        message: str('Invalid JSON payload: ', 'Payload ya JSON terungi: ') + (err?.message || ''),
+        message: str('Invalid JSON payload: ', 'JSON si ntuufu: ') + (err?.message || ''),
       });
     }
   };
@@ -280,7 +280,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
       snapshotLabel.trim() ||
       str(
         `Manual Checkpoint (${new Date().toLocaleTimeString()})`,
-        `Kikomerwo kya munaasiki (${displayTime(new Date())})`
+        `Backup ekoleddwa n’engalo (${new Date().toLocaleTimeString()})`
       );
     setIsProcessing(true);
     await onCreateSnapshot(label);
@@ -288,7 +288,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
     setSnapshotLabel('');
     setRestoreFeedback({
       type: 'ok',
-      message: str(`Snapshot "${label}" captured and saved.`, `Snapshot "${label}" ekakiddwa n’ekisigidwa.`),
+      message: str(`Snapshot "${label}" captured and saved.`, `Backup "${label}" ekoleddwa era eterekeddwa.`),
     });
     setTimeout(() => setRestoreFeedback(null), 3500);
   };
@@ -298,7 +298,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
       alert(
         str(
           'This seed snapshot does not have historical payload data.',
-          'Snapshot eno teza nfuna payload y’edaba.'
+          'Backup eno terimu biwandiiko.'
         )
       );
       return;
@@ -307,7 +307,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
       confirm(
         str(
           `Restore system to snapshot "${snap.label}" from ${new Date(snap.timestamp).toLocaleString()}?`,
-          `Sikika system ku snapshot "${snap.label}" okuva ku ${displayDateTime(snap.timestamp)}?`
+          `Ozzeewo ebiwandiiko nga bwe byali mu "${snap.label}" okuva ${new Date(snap.timestamp).toLocaleString()}?`
         )
       )
     ) {
@@ -319,14 +319,14 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
          setIsProcessing(false);
           setRestoreFeedback(success ? {
             type: 'ok',
-            message: str(`Restored to "${snap.label}".`, `Sikiddwa ku snapshot "${snap.label}".`),
+            message: str(`Restored to "${snap.label}".`, `Bizziddwawo okuva mu "${snap.label}".`),
           } : {
             type: 'err',
-            message: str(`Could not restore "${snap.label}".`, `Tensitwala okusikika ku snapshot "${snap.label}".`),
+            message: str(`Could not restore "${snap.label}".`, `Tekisobose kuzzaawo "${snap.label}".`),
           });
        } catch (err: any) {
         setIsProcessing(false);
-        alert(str('Could not restore snapshot: ', 'Tensitwala okusikika ku snapshot: ') + (err?.message || ''));
+        alert(str('Could not restore snapshot: ', 'Tekisobose kuzzaawo backup: ') + (err?.message || ''));
       }
     }
   };
@@ -346,20 +346,20 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
           </button>
           <div>
             <h1 className="text-headline-md font-headline-md text-primary font-bold">
-              {str('Backup', 'Kkopi y’ebitabo')}
+              {str('Backup', 'Backup ya VSLA')}
             </h1>
             <p className="text-xs text-text-muted">
-              {str('Keep a safe copy of your records', 'Tereka kkopi y’ebiwandiiko byammwe')}
+              {str('Keep a safe copy of your records', 'Kuuma kkopi y’ebiwandiiko byammwe')}
             </p>
         </div>
         <button
           onClick={onRefreshFromServer}
-          title={str('Refresh from server', 'Funa busula okuva ku server')}
+          title={str('Refresh from server', 'Ggya ebipya ku seeva')}
           className="px-2.5 py-1 rounded bg-surface-container border border-border-line text-primary text-xs font-bold flex items-center gap-1 hover:bg-surface-container-high active:scale-95"
           type="button"
         >
           <span className="material-symbols-outlined text-[16px]" aria-hidden="true">sync</span>
-          {str('Sync', 'Wikuza')}
+          {str('Sync', 'Weereza')}
         </button>
       </div>
       </div>
@@ -371,16 +371,16 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
              <span className={`w-2.5 h-2.5 rounded-full ${isOnline ? 'bg-secondary' : 'bg-status-warn-tx'}`} />
               <span className="text-xs font-bold text-primary uppercase tracking-wider">
                 {isSyncing
-                  ? str('Syncing ledger…', 'Ekitabo kiragenda ku server…')
+                  ? str('Syncing ledger…', 'Ebiwandiiko biweerezebwa…')
                   : isOnline
-                    ? str('Connected', 'Wagongotanyuka')
+                    ? str('Connected', 'Biyungiddwa')
                     : str('Offline', 'Tewali mutimbagano')}
               </span>
            </div>
               <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded border ${storageShared === true ? 'text-status-ok-tx bg-status-ok-bg border-[#bbf7d0]' : 'text-status-warn-tx bg-status-warn-bg border-amber-300'}`}>
               {storageShared === true
-                ? str('SHARED WITH GROUP', 'EKISANGANYIZO N’EKIBIINA')
-                : str('SAVED ON THIS PHONE', 'EKIRIIRIZWA KU SSIMU ENO')}
+                ? str('SHARED WITH GROUP', 'KIGABANIDDWA N’EKIBIINA')
+                : str('SAVED ON THIS PHONE', 'KITEREKEDDWA KU SSIMU ENO')}
             </span>
          </div>
 
@@ -389,20 +389,20 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
               {!isOnline
                 ? str(
                     'No connection. Changes are saved on this phone until sync succeeds.',
-                    'Tewali mutimbagano. Empaakanyo zino zigirizwa ku ssimu eno nga tubanga okwikuza.'
+                    'Tewali mutimbagano. Enkyukakyuka ziterekeddwa ku ssimu eno okutuusa lwe ziweerezebwa.'
                   )
                 : str(
                     'This group is not using a shared database. Other officers may not see these changes yet.',
-                    'Ekibiina kino takikozesa database esanganyizwa. Abakozesa abaandi baye batakulaba yetempola.'
+                    'Ekibiina kino tekikozesa tterekero lya wamu. Abakungu abalala bayinza obutalaba nkyukakyuka zino.'
                   )}
             </p>
          )}
          <div className="grid grid-cols-1 gap-2 text-xs pt-1 border-t border-border-line">
           
           <div className="bg-canvas-bg p-2 rounded border border-border-line">
-             <span className="text-text-muted block text-[10px] uppercase font-semibold">{str('Last Backup', 'Backup y’okutoolodora')}</span>
+             <span className="text-text-muted block text-[10px] uppercase font-semibold">{str('Last Backup', 'Backup esembyeyo')}</span>
              <span className="font-mono text-primary font-bold text-[11px]">
-               {state.lastBackupDate ? displayTime(state.lastBackupDate) : str('Never', 'Tewali')}
+               {state.lastBackupDate ? displayTime(state.lastBackupDate) : str('Never', 'Tewannabaawo')}
              </span>
           </div>
         </div>
@@ -426,7 +426,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
            <button
              onClick={() => setRestoreFeedback(null)}
              className="text-xs opacity-70 hover:opacity-100"
-             aria-label={str('Dismiss message', 'Ggya ekizibu')}
+             aria-label={str('Dismiss message', 'Ggyawo obubaka')}
              type="button"
            >
             ✕
@@ -446,7 +446,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
           type="button"
         >
           <span className="material-symbols-outlined text-sm" aria-hidden="true">download</span>
-          {str('Export Backup', 'Cunda Backup')}
+          {str('Export Backup', 'Fulumya backup')}
         </button>
         <button
           onClick={() => setActiveTab('restore')}
@@ -458,7 +458,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
           type="button"
         >
           <span className="material-symbols-outlined text-sm" aria-hidden="true">upload</span>
-          {str('Restore', 'Zikiza ebitabo')}
+          {str('Restore', 'Zzaawo')}
         </button>
         <button
           onClick={() => setActiveTab('snapshots')}
@@ -470,7 +470,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
           type="button"
         >
           <span className="material-symbols-outlined text-sm" aria-hidden="true">history</span>
-          {str('Snapshots', 'Ebizibu zo kuzzaawo')} ({state.snapshots?.length || 0})
+          {str('Snapshots', 'Backup ezaakolebwa')} ({state.snapshots?.length || 0})
         </button>
         <button
           onClick={() => setActiveTab('audit')}
@@ -482,7 +482,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
           type="button"
         >
           <span className="material-symbols-outlined text-sm" aria-hidden="true">receipt_long</span>
-          {str('Audit', 'Okukebera')} ({state.auditLog?.length || 0})
+          {str('Audit', 'Kebera')} ({state.auditLog?.length || 0})
         </button>
       </div>
 
@@ -495,12 +495,12 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
               <div>
                 <h3 className="font-headline-sm text-sm font-bold text-primary flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-secondary" aria-hidden="true">file_download</span>
-                  {str('Full copy of your group’s records', 'Kkopi yonna ey’ebiwandiiko by’ekibiina')}
+                  {str('Full copy of your group’s records', 'Kkopi y’ebiwandiiko by’ekibiina byonna')}
                 </h3>
                 <p className="text-xs text-text-muted mt-0.5">
                   {str(
                     `All ${state.members.length} member passbooks, loans and history in one file. Keep it secret — anyone with this file can read the books. Not encrypted.`,
-                    `Koppa ya JSON esobola okutoolooda ebitabo by'abakiise ${state.members.length}, ikadi za situma, ebizibuza by'ebbanja n'ebikiro by'okukebera. Yikize n'obuzibuza — buli amanyi a file eno asobola okusoma ebitabo. Tegafumba encrypt.`
+                    `Obutabo bwa bammemba ${state.members.length} bonna, amabanja n’ebyafaayo mu fayiro emu. Gikuume nga ya kyama — buli agirina asobola okusoma ebitabo. Teriiko kkufulu.`
                   )}
                 </p>
               </div>
@@ -509,11 +509,11 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
             {/* Quick Metrics */}
             <div className="grid grid-cols-3 gap-2 py-2 border-y border-border-line text-center text-xs">
               <div className="bg-canvas-bg p-2 rounded">
-                <span className="text-text-muted block text-[10px]">{str('Members', 'Abakiise')}</span>
+                <span className="text-text-muted block text-[10px]">{str('Members', 'Bammemba')}</span>
                 <span className="font-mono font-bold text-primary">{state.members.length}</span>
               </div>
               <div className="bg-canvas-bg p-2 rounded">
-                <span className="text-text-muted block text-[10px]">{str('Box Cash', 'Ssente mu Kasanduuko')}</span>
+                <span className="text-text-muted block text-[10px]">{str('Box Cash', 'Ssente mu ebokisi')}</span>
                 <span className="font-mono font-bold text-secondary">
                   UGX {(state.boxCashBalance / 1000).toFixed(0)}k
                 </span>
@@ -533,7 +533,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
                   <span>
                     {str(
                       'Last backup is over a week old. Download a fresh copy below after each meeting.',
-                      'Backup y’okutoolodora yali wo mwiiki nga wagendera. Doola eŋŋanzi buli lukuŋŋaana oluvannyuma lw’ekisooka.'
+                      'Backup esembyeyo esussa wiiki. Wanula empya wansi buli lukiiko lwe luggwa.'
                     )}
                   </span>
                 </div>
@@ -544,12 +544,12 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
                 type="button"
               >
                 <span className="material-symbols-outlined text-base" aria-hidden="true">ios_share</span>
-                {str('Send backup on WhatsApp', 'Sindika backup ku WhatsApp')}
+                {str('Send backup on WhatsApp', 'Weereza backup ku WhatsApp')}
               </button>
               <p className="text-[11px] text-text-muted text-center px-1">
                 {str(
                   'Best for a phone: the file goes straight to your own WhatsApp, so a lost phone does not mean lost records.',
-                  'Kikulu ku ssimu: fayilo agenda muntu mu WhatsApp gwo, nga ssimu ekigiddwa tebali kikulu ebitabo.'
+                  'Kye kisinga ku ssimu: fayiro egenda butereevu mu WhatsApp yo, essimu ne bw’ebula ebiwandiiko tebibula.'
                 )}
               </p>
 
@@ -559,7 +559,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
                 type="button"
               >
                 <span className="material-symbols-outlined text-base" aria-hidden="true">download</span>
-                {str('Download Offline Backup (.json)', 'Koppa Backup y’ekigendererwa (.json)')}
+                {str('Download Offline Backup (.json)', 'Wanula backup (.json)')}
               </button>
 
               <button
@@ -579,7 +579,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
                 <span className="material-symbols-outlined text-base">
                   {isCopied ? 'check' : 'content_copy'}
                 </span>
-                {isCopied ? str('Copied to Clipboard!', 'Kikozesezwa ku clipboard!') : str('Copy Raw JSON String', 'Kikopozza nkoma ya JSON')}
+                {isCopied ? str('Copied to Clipboard!', 'Kikoppeddwa!') : str('Copy Raw JSON String', 'Koppa JSON yonna')}
               </button>
             </div>
           </section>
@@ -588,46 +588,46 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
           <section className="bg-surface-card rounded-xl border border-border-line p-4 shadow-sm space-y-3">
              <h3 className="font-headline-sm text-sm font-bold text-primary flex items-center gap-1.5">
                <span className="material-symbols-outlined text-primary" aria-hidden="true">receipt_long</span>
-               {str('Printable Meeting Audit Slip', 'Olupapula lw’okukebera olw’okukuba')}
+               {str('Printable Meeting Audit Slip', 'Olupapula lw’okukebera olukiiko')}
              </h3>
              <p className="text-xs text-text-muted">
                {str(
                  'Physical sign-off slip generated for the 3 keyholders to countersign at the meeting close.',
-                 'Olupapula lw’okusigana buli ekyaliwo ku bakwasi batatu okubasiza nga olukuŋŋaana tulinna.'
+                 'Olupapula abakwasi b’ebisumuluzo 3 lwe bassaako emikono ng’olukiiko luggwa.'
                )}
              </p>
 
             <div className="bg-[#FFFDF5] border border-[#E5E0D0] p-3 rounded-lg font-mono text-[11px] text-[#333] space-y-1.5">
               <div className="text-center font-bold pb-1 border-b border-[#E5E0D0]">
-                 *** {state.groupName || str('SAVINGS GROUP', 'EKIBIINA KY’OKUTEREKA EBY’ALOBA')} ***<br />
-                {str('MEETING AUDIT & SAFEBOX SLIP', 'OLUPAPULA LW’OLUKUŊŊAANA N’OKUKEBERA')}
+                 *** {state.groupName || str('SAVINGS GROUP', 'EKIBIINA EKY’OKUTEREKA')} ***<br />
+                {str('MEETING AUDIT & SAFEBOX SLIP', 'OLUPAPULA LW’OLUKIIKO N’EBOKISI')}
               </div>
               <div className="flex justify-between">
-                <span>{str('Box ID:', 'Namba ya Kasanduuko:')}</span>
+                <span>{str('Box ID:', 'Nnamba y’ebokisi:')}</span>
                 <span className="font-bold">{state.boxIdentifier}</span>
               </div>
               <div className="flex justify-between">
-                <span>{str('Meeting:', 'Olukuŋŋaana:')}</span>
+                <span>{str('Meeting:', 'Olukiiko:')}</span>
                 <span className="font-bold">
-                  #{state.recentMeetingsCount} ({str('Cycle', 'Olukalu')} {state.cycle})
+                  #{state.recentMeetingsCount} ({str('Cycle', 'Omuzingo')} {state.cycle})
                 </span>
               </div>
               <div className="flex justify-between">
-                <span>{str('Physical Cash in Box:', 'Ssente ez’ekikoleko mu Kasanduuko:')}</span>
+                <span>{str('Physical Cash in Box:', 'Ssente enkalu mu ebokisi:')}</span>
                 <span className="font-bold">UGX {state.boxCashBalance.toLocaleString()}</span>
               </div>
               <div className="flex justify-between">
-                <span>{str('Loan Fund Balance:', 'Bikomo by’Ebbanja:')}</span>
+                <span>{str('Loan Fund Balance:', 'Ssente z’amabanja:')}</span>
                 <span className="font-bold">UGX {state.loanFundBalance.toLocaleString()}</span>
               </div>
               <div className="flex justify-between">
-                <span>{str('Welfare Emergency:', 'Obuyambi bwa Kizibu:')}</span>
+                <span>{str('Welfare Emergency:', 'Obuyambi:')}</span>
                 <span className="font-bold">UGX {state.welfareFundBalance.toLocaleString()}</span>
               </div>
               <div className="pt-2 border-t border-dashed border-[#CCC] space-y-1 text-[10px]">
-                 <div>{str('Keyholder 1:', 'Omukwasi 1:')} __________________ [ ]</div>
-                 <div>{str('Keyholder 2:', 'Omukwasi 2:')} __________________ [ ]</div>
-                 <div>{str('Keyholder 3:', 'Omukwasi 3:')} __________________ [ ]</div>
+                 <div>{str('Keyholder 1:', 'Omukwasi w’ekisumuluzo 1:')} __________________ [ ]</div>
+                 <div>{str('Keyholder 2:', 'Omukwasi w’ekisumuluzo 2:')} __________________ [ ]</div>
+                 <div>{str('Keyholder 3:', 'Omukwasi w’ekisumuluzo 3:')} __________________ [ ]</div>
               </div>
             </div>
 
@@ -639,7 +639,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
               type="button"
             >
                <span className="material-symbols-outlined text-base" aria-hidden="true">print</span>
-               {str('Print Slip / Save as PDF', 'Kuba olupapula / Omutwana nka PDF')}
+               {str('Print Slip / Save as PDF', 'Kuba olupapula / Tereka nga PDF')}
             </button>
           </section>
         </div>
@@ -652,26 +652,26 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
           <section className="bg-surface-card rounded-xl border border-border-line p-4 shadow-sm space-y-3">
              <h3 className="font-headline-sm text-sm font-bold text-primary flex items-center gap-1.5">
                <span className="material-symbols-outlined text-primary" aria-hidden="true">upload_file</span>
-               {str('Upload Backup File', 'Sindika File ya Backup')}
+               {str('Upload Backup File', 'Teekako fayiro ya backup')}
              </h3>
              <p className="text-xs text-text-muted">
-               {str('Select a previously downloaded', 'Londa file ya')}{' '}
+               {str('Select a previously downloaded', 'Londa fayiro ya')}{' '}
                <code className="bg-canvas-bg px-1 rounded">.json</code>{' '}
-               {str('file to restore the entire VSLA database.', 'eyakookeredwa kumala okuzzaawo database yonna ya VSLA.')}
+               {str('file to restore the entire VSLA database.', 'gye wawanula edda okuzzaawo ebiwandiiko bya VSLA byonna.')}
              </p>
 
             <label className="border-2 border-dashed border-border-strong hover:border-primary rounded-xl p-5 flex flex-col items-center justify-center cursor-pointer bg-canvas-bg transition">
               <span className="material-symbols-outlined text-3xl text-primary mb-1">
                 cloud_upload
               </span>
-               <span className="text-xs font-bold text-primary">{str('Click to select backup file', 'Kikira okulonda file ya backup')}</span>
-               <span className="text-[11px] text-text-muted mt-0.5">{str('Supports .json exports', 'Emirimu emigabo ya .json')}</span>
+               <span className="text-xs font-bold text-primary">{str('Click to select backup file', 'Nyiga okulonda fayiro ya backup')}</span>
+               <span className="text-[11px] text-text-muted mt-0.5">{str('Supports .json exports', 'Fayiro za .json')}</span>
                <input
                  type="file"
                  accept=".json,application/json"
                  onChange={handleFileUpload}
                  disabled={isProcessing}
-                 aria-label={str('Backup file', 'File ya backup')}
+                 aria-label={str('Backup file', 'Fayiro ya backup')}
                  className="hidden"
                />
             </label>
@@ -681,12 +681,12 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
           <section className="bg-surface-card rounded-xl border border-border-line p-4 shadow-sm space-y-3">
              <h3 className="font-headline-sm text-sm font-bold text-primary flex items-center gap-1.5">
                <span className="material-symbols-outlined text-primary" aria-hidden="true">code</span>
-               {str('Paste Backup Payload', 'Fumba Payload ya Backup')}
+               {str('Paste Backup Payload', 'Teeka wano ebiri mu backup')}
              </h3>
              <p className="text-xs text-text-muted">
                {str(
                  'Paste JSON text directly from a phone message, Bluetooth note, or email.',
-                 'Fumba eddoboozi la JSON muntu mu message ya ssimu, mu note ya Bluetooth, oba email.'
+                 'Teeka wano JSON gy’oggye mu bubaka bw’essimu, Bluetooth oba email.'
                )}
              </p>
 
@@ -728,7 +728,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
               <section className={`rounded-xl border p-3.5 ${hot ? 'bg-status-warn-bg border-[#FDE68A]' : 'bg-surface-card border-border-line'}`}>
                 <div className="flex items-center justify-between text-xs">
                   <span className={`font-bold ${hot ? 'text-status-warn-tx' : 'text-primary'}`}>
-                    {language === 'LU' ? 'Data mu ssimu' : 'Phone storage'} · {mb.toFixed(1)} MB
+                    {language === 'LU' ? 'Ekifo ku ssimu' : 'Phone storage'} · {mb.toFixed(1)} MB
                   </span>
                   <span className="font-mono text-text-muted">{pct}%</span>
                 </div>
@@ -738,7 +738,7 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
                 {hot && (
                   <p className="text-[11px] font-bold text-status-warn-tx mt-1.5">
                     {language === 'LU'
-                      ? 'Kumpi kujjula — wannula backup, era sazaamu snapshots enkadde wansi.'
+                      ? 'Kumpi okujjula — wanula backup, olyoke osangule enkadde wansi.'
                       : 'Nearly full — download a backup, then delete old snapshots below.'}
                   </p>
                 )}
@@ -939,15 +939,15 @@ export const BackupAuditView: React.FC<BackupAuditViewProps> = ({
       />
       <ConfirmDialog
         isOpen={!!deleteTarget}
-        title={language === 'LU' ? 'Sazaamu snapshot?' : 'Delete snapshot?'}
+        title={language === 'LU' ? 'Sangula backup?' : 'Delete snapshot?'}
         body={
           deleteTarget
             ? language === 'LU'
-              ? `"${deleteTarget.label}" ejja kusazibwamu. Ebitabo ebiriwo tebikwatibwako.`
+              ? `"${deleteTarget.label}" ejja kusangulwa. Ebitabo ebiriwo tebikwatibwako.`
               : `Delete "${deleteTarget.label}"? The live books stay untouched.`
             : ''
         }
-        confirmLabel={language === 'LU' ? 'Yee, sazaamu' : 'Yes, delete it'}
+        confirmLabel={language === 'LU' ? 'Yee, gisangule' : 'Yes, delete it'}
         language={language}
         danger
         onConfirm={() => {

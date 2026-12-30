@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Language } from '../types';
 
 const REASON_OPTIONS = [
-  { en: 'Incorrect Note Count', lu: 'Kikyali mu kubala empeampula' },
-  { en: 'MoMo Cashout Float Error', lu: 'Kikyali ku MoMo cashout float' },
-  { en: 'Unrecorded Late Fine (-2,000)', lu: 'Fine y\'okudda ebirogopolodwa (-2,000)' },
-  { en: 'Missing Share Entry', lu: 'Emigabo ebisabidwa tebiriwo' },
+  { en: 'Incorrect Note Count', lu: 'Ssente zikyabalibwa' },
+  { en: 'MoMo Cashout Float Error', lu: 'Ssente za MoMo tezinnaggyibwayo' },
+  { en: 'Unrecorded Late Fine (-2,000)', lu: 'Engassi y’obutaba na nsimbi (-2,000)' },
+  { en: 'Missing Share Entry', lu: 'Emigabo egisasuliddwa teginnawandiikibwa' },
 ];
 
 interface CashDiscrepancyModalProps {
@@ -72,11 +72,11 @@ export const CashDiscrepancyModal: React.FC<CashDiscrepancyModalProps> = ({
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-status-bad-tx inline-block" />
                 <h2 className="text-headline-sm font-headline-sm font-bold text-primary tracking-tight">
-                   {str('Reconcile Cash Discrepancy', 'Golola Enjawukana y\'Essente')}
+                   {str('Reconcile Cash Discrepancy', 'Gonjoola enjawulo mu ssente')}
                 </h2>
               </div>
               <p className="text-label-sm font-label-sm text-text-muted font-medium mt-0.5">
-                 {str('Cash box does not match', 'Akasanduuko k\'akakwatagana n\'ebyo mubala')}
+                 {str('Cash box does not match', 'Ssente mu ebokisi tezikwatagana')}
               </p>
               <div className="flex items-center gap-2 mt-1">
                 <span className="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-primary font-mono text-[11px] font-semibold border border-border-line">
@@ -162,7 +162,7 @@ export const CashDiscrepancyModal: React.FC<CashDiscrepancyModalProps> = ({
                   <span className="text-label-sm font-label-sm font-bold text-primary block">
                     Counted in Box
                   </span>
-                  <span className="text-[11px] text-text-muted">Ebiri mu Sanduuko</span>
+                  <span className="text-[11px] text-text-muted">Ebiri mu ebokisi</span>
                 </div>
                 <div className="my-2">
                   <span className="text-headline-sm font-currency-lg font-bold text-status-bad-tx block tracking-tight">
@@ -238,7 +238,7 @@ export const CashDiscrepancyModal: React.FC<CashDiscrepancyModalProps> = ({
             {/* Adjustment Amount */}
             <div>
               <label className="block text-label-md font-label-md font-semibold text-primary mb-1.5">
-                Adjustment Amount <span className="text-text-muted font-normal text-xs">(Omuwendo Ogugololwa)</span>
+                Adjustment Amount <span className="text-text-muted font-normal text-xs">(Omuwendo ogutereeza)</span>
               </label>
               <div className="relative flex items-stretch rounded-lg border-2 border-primary-container shadow-sm bg-surface-card overflow-hidden">
                 <div className="bg-surface-container px-3.5 flex items-center justify-center border-r border-border-strong">

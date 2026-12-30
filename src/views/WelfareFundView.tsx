@@ -40,7 +40,7 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
   const str = (en: string, lu: string) => (language === 'LU' ? lu : en);
   const paymentMethodLabel = (value: string) =>
     value === 'Cash Handover witnessed by Keyholders'
-      ? str('Cash Handover witnessed by Keyholders', 'Okuyisa ssente nkalu n’abakwasi b’ebisumuluzo abakizimbe')
+      ? str('Cash Handover witnessed by Keyholders', 'Ssente enkalu zikwasiddwa ng’abakwasi b’ebisumuluzo balaba')
       : value;
   const grantDateLabel = (value: string) => (value === 'Today' ? str('Today', 'Leero') : value);
   const minutesRefLabel = (value: string) =>
@@ -55,12 +55,12 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
     e.preventDefault();
     const num = parseInt(amount.replace(/,/g, ''), 10) || 0;
     if (!beneficiaryNo || !beneficiaryName || num <= 0 || !reason.trim()) {
-      setGrantError(str('Choose a member, enter an amount, and write the reason.', 'Londa omukiise, yingiza ssente, era wandiiza ensonga.'));
+      setGrantError(str('Choose a member, enter an amount, and write the reason.', 'Londa mmemba, wandiika omuwendo n’ensonga.'));
       setIsDisbursedSuccess(false);
       return;
     }
     if (num > categoryCap) {
-      setGrantError(str(`This category is limited to UGX ${categoryCap.toLocaleString()}. Use the approvals queue for a larger request.`, `Ekikolo kino kikweneze ku UGX ${categoryCap.toLocaleString()}. Voresa olusaba ery’okusinga obwo mu kizibu ky’ekukkiriza.`));
+      setGrantError(str(`This category is limited to UGX ${categoryCap.toLocaleString()}. Use the approvals queue for a larger request.`, `Ekika kino kikoma ku UGX ${categoryCap.toLocaleString()}. Okusaba okusingawo kuyise mu lukalala lw’okukkirizibwa.`));
       setIsDisbursedSuccess(false);
       return;
     }
@@ -90,9 +90,9 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
       <main className="w-full max-w-lg mx-auto px-4 pt-4 pb-12 flex-1 space-y-4">
         <section className="bg-surface-card border border-border-line rounded-xl p-5 text-center space-y-3">
           <span className="material-symbols-outlined text-4xl text-secondary">group_add</span>
-          <h1 className="text-headline-md font-bold text-primary">{str('No members yet', 'Tewali mukiise')}</h1>
-          <p className="text-sm text-text-muted">{str('Add a member before recording a welfare grant.', 'Yongera omukiise nga tannasaba okuwandiika mika y’obuyambi.')}</p>
-          <button onClick={() => onNavigate('member_passbook')} className="min-h-[48px] px-5 bg-primary text-white rounded-lg font-bold" type="button">{str('Add a member', 'Yongera omukiise')}</button>
+          <h1 className="text-headline-md font-bold text-primary">{str('No members yet', 'Tewannabaawo bammemba')}</h1>
+          <p className="text-sm text-text-muted">{str('Add a member before recording a welfare grant.', 'Sooka oyongereko mmemba nga tonnawandiika buyambi.')}</p>
+          <button onClick={() => onNavigate('member_passbook')} className="min-h-[48px] px-5 bg-primary text-white rounded-lg font-bold" type="button">{str('Add a member', 'Yongerako bammemba')}</button>
         </section>
       </main>
     );
@@ -107,19 +107,19 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
             onClick={() => onNavigate('home')}
             className="w-9 h-9 rounded-lg bg-surface-card border border-border-strong flex items-center justify-center text-primary"
             type="button"
-            aria-label={str('Back to dashboard', 'Ddayo ku monyeto')}
+            aria-label={str('Back to dashboard', 'Ddayo awaka')}
           >
             <span className="material-symbols-outlined text-lg">arrow_back</span>
           </button>
           <div>
             <h1 className="text-headline-md font-headline-md text-primary font-bold">
-              {str('Welfare Emergency Fund', 'Enkoba y’obuyambi mu buzibu')}
+              {str('Welfare Emergency Fund', 'Ensawo y’obuyambi obw’amangu')}
             </h1>
-            <p className="text-xs text-text-muted">{str('Social Protection', 'Butanike n’obuyambi')}</p>
+            <p className="text-xs text-text-muted">{str('Social Protection', 'Obuyambi mu kibiina')}</p>
           </div>
         </div>
         <span className="px-2 py-0.5 rounded bg-status-ok-bg text-status-ok-tx text-xs font-bold font-mono">
-          {str('NON-REPAYABLE', 'TEKASASULWA')}
+          {str('NON-REPAYABLE', 'TEBUSASULWA')}
         </span>
       </div>
 
@@ -128,15 +128,15 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
         <div className="flex items-center justify-between">
           <span className="text-xs text-tertiary-fixed font-bold uppercase tracking-wider flex items-center gap-1">
             <span className="material-symbols-outlined text-sm">health_and_safety</span>
-            {str('Available Emergency Buffer', 'Ssente eziri okukwata obuzibu')}
+            {str('Available Emergency Buffer', 'Ssente z’obuyambi eziriwo')}
           </span>
           <span className="text-[11px] bg-white/15 px-2 py-0.5 rounded text-white">
-            UGX {perMeeting.toLocaleString('en-US')} / {str('member', 'mukiise')} / {str('meeting', 'lukuŋŋaana')}
+            UGX {perMeeting.toLocaleString('en-US')} / {str('member', 'mmemba')} / {str('meeting', 'lukiiko')}
           </span>
         </div>
 
         <div>
-          <span className="text-xs text-[#c0c8c3] block mb-0.5">{str('Welfare cash in the box', 'Ssente z’obuyambi mu Ebokisi')}</span>
+          <span className="text-xs text-[#c0c8c3] block mb-0.5">{str('Welfare cash in the box', 'Ssente z’obuyambi mu ebokisi')}</span>
           <div className="flex items-baseline gap-1.5">
             <span className="text-tertiary-fixed text-lg font-bold font-mono">UGX</span>
             <span className="font-mono text-[28px] font-bold text-white tracking-tight">
@@ -146,9 +146,9 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
         </div>
 
          <div className="pt-2 border-t border-white/20 text-xs text-center">
-           <span className="text-[10px] text-[#c0c8c3] block">{str('Instant cash limit', 'Ekkomo ly’essente ekeseera')}</span>
+           <span className="text-[10px] text-[#c0c8c3] block">{str('Instant cash limit', 'Ekkomo ly’ezisasulwa amangu')}</span>
            <span className="font-bold text-white font-mono">UGX {WELFARE_FAST_TRACK_CAP.toLocaleString()}</span>
-           <span className="block text-[10px] text-[#c0c8c3] mt-1">{str('Larger requests go to the approvals queue.', 'Emisaba engi genda mu kizibu ky’ebisanyizo.')}</span>
+           <span className="block text-[10px] text-[#c0c8c3] mt-1">{str('Larger requests go to the approvals queue.', 'Okusaba okusingawo kugenda mu lukalala lw’okukkirizibwa.')}</span>
          </div>
       </section>
 
@@ -156,7 +156,7 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
       {isDisbursedSuccess && (
         <div className="bg-status-ok-bg border border-secondary text-status-ok-tx p-3 rounded-xl text-xs font-bold flex items-center gap-2 animate-in fade-in">
           <span className="material-symbols-outlined text-base">check_circle</span>
-          <span>{str('Emergency grant recorded and deducted from the welfare box!', 'Mikisa y’obuzibu yatandikidwa era yaggyulwa mu sanduuko k’obuyambi!')}</span>
+          <span>{str('Emergency grant recorded and deducted from the welfare box!', 'Obuyambi buwandiikiddwa era bugiddwa mu nsawo y’obuyambi!')}</span>
         </div>
       )}
 
@@ -174,12 +174,12 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
       >
         <h3 className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
           <span className="material-symbols-outlined text-sm text-secondary">emergency</span>
-          {str('Request Emergency Welfare Grant', 'Saba mika y’obuyambi')}
+          {str('Request Emergency Welfare Grant', 'Saba obuyambi obw’amangu')}
         </h3>
 
         {/* Member selection */}
         <div>
-          <div id="welfare-beneficiary-label" className="text-xs font-semibold text-text-muted block mb-1">{str('Beneficiary Member', 'Omukiise asobola okufuna mika')}</div>
+          <div id="welfare-beneficiary-label" className="text-xs font-semibold text-text-muted block mb-1">{str('Beneficiary Member', 'Mmemba afuna obuyambi')}</div>
           <div className="grid grid-cols-2 gap-2 text-xs" role="group" aria-labelledby="welfare-beneficiary-label">
             {members.map((m) => (
               <button
@@ -196,7 +196,7 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
                 }`}
               >
                 <span className="font-bold block text-xs">#{m.no} {m.name}</span>
-                <span className="text-[10px] opacity-80 block">{m.zone || 'Kalerwe'} · {str('Up to date', 'Yasasudde bulungi')}</span>
+                <span className="text-[10px] opacity-80 block">{m.zone || 'Kalerwe'} · {str('Up to date', 'Byonna abisasudde bulungi')}</span>
               </button>
             ))}
           </div>
@@ -204,12 +204,12 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
 
         {/* Category */}
         <div>
-          <div id="welfare-category-label" className="text-xs font-semibold text-text-muted block mb-1">{str('Grant Category', 'Ekikolo ky’obuyambi')}</div>
+          <div id="welfare-category-label" className="text-xs font-semibold text-text-muted block mb-1">{str('Grant Category', 'Ekika ky’obuyambi')}</div>
           <div className="grid grid-cols-3 gap-2 text-xs" role="group" aria-labelledby="welfare-category-label">
             {[
-               { id: 'medical', en: 'Medical / Surgery', lu: 'Ebyobulamu / Okugyawa' },
-               { id: 'bereavement', en: 'Bereavement', lu: 'Mabugo' },
-               { id: 'other', en: 'Disaster / Fire', lu: 'Butababukiro / Muliro' },
+               { id: 'medical', en: 'Medical / Surgery', lu: 'Obujjanjabi' },
+               { id: 'bereavement', en: 'Bereavement', lu: 'Okufiirwa' },
+               { id: 'other', en: 'Disaster / Fire', lu: 'Akabenje / Omuliro' },
             ].map((c) => (
               <button
                 key={c.id}
@@ -229,7 +229,7 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
 
         {/* Amount */}
         <div>
-          <label htmlFor="welfare-amount" className="text-xs font-semibold text-text-muted block mb-1">{str('Grant Amount (UGX)', "Ekkano ky'obuyambi (UGX)")}</label>
+          <label htmlFor="welfare-amount" className="text-xs font-semibold text-text-muted block mb-1">{str('Grant Amount (UGX)', "Omuwendo gw’obuyambi (UGX)")}</label>
           <div className="relative flex items-center rounded-lg border border-border-strong overflow-hidden">
             <span className="bg-canvas-bg px-3 py-2 text-xs font-mono font-bold text-primary border-r border-border-strong">
               UGX
@@ -240,26 +240,26 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
               inputMode="numeric"
               value={amount}
               onChange={(e) => { setAmount(e.target.value.replace(/[^\d,]/g, '')); setGrantError(null); }}
-              placeholder={str('Enter amount', 'Yingiza ssente')}
+              placeholder={str('Enter amount', 'Yingiza omuwendo')}
               className="w-full py-2 px-3 text-sm font-mono font-bold text-primary border-0 focus:ring-0"
             />
           </div>
           <p className="text-[11px] text-text-muted mt-1">
-             {str('Category limit', 'Ekkano ky\'ekigendererwa')}: UGX {categoryCap.toLocaleString()} · {str('Instant payout cap', 'Ekkano ky\'okuggwa')}: UGX {WELFARE_FAST_TRACK_CAP.toLocaleString()}{' · '}
-            {str('Larger amounts go through approvals so two officers sign.', 'Ssente ezisinga obwo zigenda mu kizibu ky’ebisanyizo nga abakozesa babiri baakafowolesa emikono.')}
+             {str('Category limit', 'Ekkomo ly’ekika kino')}: UGX {categoryCap.toLocaleString()} · {str('Instant payout cap', 'Ekkomo ly’okusasula amangu')}: UGX {WELFARE_FAST_TRACK_CAP.toLocaleString()}{' · '}
+            {str('Larger amounts go through approvals so two officers sign.', 'Emiwendo egisingawo gyetaaga okukkirizibwa abakungu babiri.')}
           </p>
         </div>
 
         {/* Reason */}
         <div>
           <label htmlFor="welfare-reason" className="text-xs font-semibold text-text-muted block mb-1">
-            {str('Reason & Supporting Details', 'Ensonga n’amateekateeka gagwokiso')}
+            {str('Reason & Supporting Details', 'Ensonga n’ebisingawo')}
           </label>
           <textarea
             id="welfare-reason"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
-            placeholder={str('Explain why this grant is needed', 'Nyonyola lwaki mika eno ebaakyozowa')}
+            placeholder={str('Explain why this grant is needed', 'Nnyonnyola lwaki obuyambi buno bwetaagisa')}
             rows={2}
             className="w-full py-2 px-3 text-xs bg-canvas-bg border border-border-strong rounded-lg text-primary"
           />
@@ -275,13 +275,13 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
           }`}
         >
           <span className="material-symbols-outlined text-base">payments</span>
-          <span>{str('Disburse Emergency Grant Now (Cash Handover)', 'Mika y’obuyambi kati (okuyisa ssente nkalu)')}</span>
+          <span>{str('Disburse Emergency Grant Now (Cash Handover)', 'Waayo obuyambi kati (ssente enkalu)')}</span>
         </button>
         {!canDisburseWelfare && (
           <p className="text-[11px] text-status-warn-tx bg-status-warn-bg rounded-lg p-2.5 font-bold">
             {str(
               'You are not allowed to pay welfare money. Ask the officer whose role says “can pay welfare” — they can do this in one tap.',
-              'Tosobola kusula ssali n’obuyambi. Buulira omukulu wa kitundu ekisobola okusula obuyambi — ayakikola mu kiseeko kimu.'
+              'Tokkirizibwa kusasula buyambi. Saba omukungu akkirizibwa okubusasula — akikola n’okunyiga omulundi gumu.'
             )}
           </p>
         )}
@@ -290,7 +290,7 @@ export const WelfareFundView: React.FC<WelfareFundViewProps> = ({
       {/* Disbursed History */}
       <section className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-2.5">
         <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
-          {str('Approved Grants History (Cycle 1)', 'Ebifaayo by’amikisa ezikkiriziddwa (Nziringana 1)')}
+          {str('Approved Grants History (Cycle 1)', 'Obuyambi obwakakkirizibwa (Enziringana 1)')}
         </h3>
         <div className="space-y-2 text-xs">
           {grants.map((g) => (

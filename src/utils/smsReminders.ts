@@ -45,7 +45,7 @@ export function buildMeetingReminder(opts: {
 }): string {
   const { groupName, meetingNo, lang } = opts;
   if (lang === 'LU') {
-    return `[${groupName}] Okujjukiza: Olukuŋŋaana #${meetingNo} lujja ku Lwokutaano 4pm. Leeta ppaasibuku + emigabo gyo.`;
+    return `[${groupName}] Okujjukiza: Olukiiko #${meetingNo} luli ku Lwakutaano 4pm. Leeta akatabo ko + emigabo gyo.`;
   }
   return `[${groupName}] Reminder: Meeting #${meetingNo} is this Friday 4PM. Bring your passbook + shares.`;
 }
@@ -57,7 +57,7 @@ export function buildRepaymentReminder(
   const first = m.name.split(' ')[0] || m.name;
   const amt = ugx(m.loanBalance);
   if (opts.lang === 'LU') {
-    return `[${opts.groupName}] ${first}, obbanja bwo bwa ${amt}. Olukuŋŋaana #${opts.meetingNo} Lwokutaano 4pm. Leeta okusasula + ppaasibuku. Webale!`;
+    return `[${opts.groupName}] ${first}, obanjibwa ${amt}. Olukiiko #${opts.meetingNo} Lwakutaano 4pm. Leeta ssente z’okusasula + akatabo. Weebale!`;
   }
   return `[${opts.groupName}] Hi ${first}, your loan balance is ${amt}. Meeting #${opts.meetingNo} Friday 4PM. Bring repayment + passbook. Thank you!`;
 }
@@ -71,7 +71,7 @@ export function buildBalanceSnapshot(
   const loan = ugx(m.loanBalance || 0);
   const wel = ugx(m.welfareBalance || 0);
   if (opts.lang === 'LU') {
-    return `[${opts.groupName}] ${m.name} (#${m.no}): Oterekedde ${saved}, bbanja ${loan}, obuyambi ${wel}. Buuza omuwandiisi singa waliwo ensobi.`;
+    return `[${opts.groupName}] ${m.name} (#${m.no}): Oterese ${saved}, ebbanja ${loan}, obuyambi ${wel}. Bwe waba ensobi, buuza Omuwandiisi.`;
   }
   return `[${opts.groupName}] ${m.name} (#${m.no}): Saved ${saved}, loan ${loan}, welfare ${wel}. Ask the secretary if anything looks wrong.`;
 }
@@ -96,7 +96,7 @@ export function buildMeetingReceipt(
   const loan = ugx(m.loanBalance || 0);
   const wel = ugx(m.welfareBalance || 0);
   if (opts.lang === 'LU') {
-    return `[${opts.groupName}] Olukuŋŋaana #${opts.meetingNo}: ${first}, otiisa ${saved}, bbanja ${loan}, obuyambi ${wel}. Sanduuko ${ugx(opts.boxTotal)}. Bw'ekigakanyo, buuza omuwandiisi.`;
+    return `[${opts.groupName}] Olukiiko #${opts.meetingNo}: ${first}, oterese ${saved}, ebbanja ${loan}, obuyambi ${wel}. Ebokisi ${ugx(opts.boxTotal)}. Bwe waba ensobi, buuza Omuwandiisi.`;
   }
   return `[${opts.groupName}] Meeting #${opts.meetingNo}: ${first}, saved ${saved}, loan ${loan}, welfare ${wel}. Box ${ugx(opts.boxTotal)}. If wrong, ask the secretary.`;
 }
@@ -104,10 +104,10 @@ export function buildMeetingReceipt(
 export type FraudCategory = 'missing' | 'balance' | 'leader' | 'app' | 'other';
 
 export const FRAUD_CATEGORIES: { id: FraudCategory; en: string; lu: string }[] = [
-  { id: 'missing', en: 'Missing money', lu: 'Ensimbi ezibula' },
-  { id: 'balance', en: 'Wrong balance', lu: 'Balance si ntuufu' },
-  { id: 'leader', en: 'Leader problem', lu: 'Omukulu' },
-  { id: 'app', en: 'App not working', lu: 'App — tekoze' },
+  { id: 'missing', en: 'Missing money', lu: 'Ssente ezibula' },
+  { id: 'balance', en: 'Wrong balance', lu: 'Balansi enkyamu' },
+  { id: 'leader', en: 'Leader problem', lu: 'Ekizibu ku mukungu' },
+  { id: 'app', en: 'App not working', lu: 'App tekola bulungi' },
   { id: 'other', en: 'Something else', lu: 'Ekirala' },
 ];
 
@@ -126,7 +126,7 @@ export function buildFraudReportMessage(opts: {
 }): string {
   const cat =
     FRAUD_CATEGORIES.find((c) => c.id === opts.category) || FRAUD_CATEGORIES[4];
-  const who = opts.reporterName?.trim() || (opts.lang === 'LU' ? 'Member (erinnya likwekeddwa)' : 'Anonymous member');
+  const who = opts.reporterName?.trim() || (opts.lang === 'LU' ? 'Mmemba (erinnya likwekeddwa)' : 'Anonymous member');
   const details = opts.details.trim().slice(0, 500);
   if (opts.lang === 'LU') {
     return `VSLA UG — OKULOOPA (kyama)\nEkibiina: ${opts.groupName} (${opts.boxIdentifier})\nEnsonga: ${cat.lu}\nOmutumya: ${who}\nEbisingawo: ${details || '—'}`;

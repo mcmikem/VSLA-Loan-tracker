@@ -18,7 +18,7 @@ export const LegalView: React.FC<LegalViewProps> = ({
 }) => {
   const [tab, setTab] = useState<'terms' | 'privacy' | 'constitution'>('terms');
   const str = (en: string, lu: string) => language === 'LU' ? lu : en;
-  const displayGroupName = groupName === 'Savings Group' ? str('Savings Group', 'Ekibiina ky’ensimbi') : groupName;
+  const displayGroupName = groupName === 'Savings Group' ? str('Savings Group', 'Ekibiina eky’okutereka') : groupName;
 
   const pill = (active: boolean) =>
     `flex-1 py-2 px-2 rounded-lg text-xs font-bold transition ${
@@ -32,12 +32,12 @@ export const LegalView: React.FC<LegalViewProps> = ({
            onClick={() => onNavigate('home')}
            className="w-9 h-9 rounded-lg bg-surface-card border border-border-strong flex items-center justify-center text-primary active:scale-95 transition"
            type="button"
-           aria-label={str('Back', 'Ddayo emabega')}
+           aria-label={str('Back', 'Ddayo')}
          >
           <span className="material-symbols-outlined text-lg">arrow_back</span>
         </button>
         <div>
-          <h1 className="font-bold text-primary">{str('Legal & Constitution', 'Amateeka n’Ssemateeka')}</h1>
+          <h1 className="font-bold text-primary">{str('Legal & Constitution', 'Amateeka ne Ssemateeka')}</h1>
            <p className="text-xs text-text-muted">{displayGroupName}</p>
         </div>
       </div>
@@ -47,7 +47,7 @@ export const LegalView: React.FC<LegalViewProps> = ({
            {str('Terms', 'Amateeka')}
         </button>
         <button type="button" onClick={() => setTab('privacy')} className={pill(tab === 'privacy')}>
-           {str('Privacy', 'Ebikwata ku kyama')}
+           {str('Privacy', 'Eby’ekyama')}
         </button>
         <button
           type="button"
@@ -61,14 +61,13 @@ export const LegalView: React.FC<LegalViewProps> = ({
       <section className="bg-surface-card rounded-xl border border-border-line p-4 shadow-sm text-xs text-on-surface space-y-3 leading-relaxed">
         {tab === 'terms' && language === 'LU' && (
           <>
-            <h2 className="font-bold text-sm text-primary">Amateeka n’obukwakkulizo</h2>
-            <p>Soma era okkirize amateeka n’obukwakkulizo nga tonnakozesa VSLA UG.</p>
-            <p>1. <strong>Okuba eggwanga ly’ekibiina.</strong> VSLA UG si bbanka. Okutwala ssente enkalu, okuyimiriza ebyewolo n’okuzimba amateeka mu kibiina bwe kisobola kuyimirizibwa n’abakuliriza abakozesebwa.</p>
-            <p>2. <strong>Ebikwata ku bweera.</strong> Abawandiisi n’abawanika batandika ebikolo bulungi mu lukuŋŋaana. Okunyonnyola ebikolo mu lulimi lw’ekibiina kikola okwanga mu nsemateeka y’ekibiina.</p>
-            <p>3. <strong>Ebikwatibwa.</strong> Ebikwata ku kibiina bisalibwa ku ssimu yo era, nga bisobola, bisindikwa ku kitabo kya kibiina kyo ekyekka. Kukuna kkopi y’ebitabo buli bw’ekwata n’okukebera bulungi.</p>
-            <p>4. <strong>Kozesa bulungi.</strong> Akawunti emu buli mukiise. Toyagabana PIN za muwanika. Waako omuwanika n’olulunaku lw’ekibiina nga bwe ebizibu bino biikwata.</p>
-            <p>5. <strong>Kuwuliriza.</strong> VSLA UG ekola nga t tekintaneeti; okusindikwa kugomba mutimbagano. Tweganda ku kukola kwa 99%, naye tetulina kuzingo ku msaa n’okukola bweru.</p>
-            <p className="text-text-muted">Yaliyoolerwa mu September 2026 · Kampala, Uganda</p>
+            <h2 className="font-bold text-sm text-primary">Amateeka g’okukozesa</h2>
+            <p>1. <strong>Obuvunaanyizibwa bw’ekibiina.</strong> VSLA UG kikozesebwa kuwandiika biwandiiko buwandiisi. Okukuuma ssente, okusalawo ku mabanja n’okugonjoola enkaayana bisigala mu mikono gy’ekibiina n’abakungu baakyo abaalondebwa.</p>
+            <p>2. <strong>Ebiwandiiko ebituufu.</strong> Omuwandiisi n’omuwanika balina okuwandiika amazima ku buli kikolebwa mu lukiiko. Okuwandiika eby’obulimba mu bugenderevu kumenya ssemateeka w’ekibiina.</p>
+            <p>3. <strong>Ebikukwatako.</strong> Ebiwandiiko biterekebwa ku ssimu yo era, bwe kiba kiteekeddwako, ne biweerezebwa mu tterekero ly’ekibiina ery’ekyama. Funanga backup buli kiseera mu Backup &amp; Audit.</p>
+            <p>4. <strong>Enkozesa ennungi.</strong> Buli mmemba akawunti emu. Togabana PIN z’abakungu. Enkozesa embi gitegeeze ssentebe w’ekibiina.</p>
+            <p>5. <strong>Obuliwo bw’empeereza.</strong> App ekola awatali yintaneeti; okuweereza ebiwandiiko kwetaaga yintaneeti. Tugezaako okubeerawo ebiseera ebisinga (99%), naye tetukakasa kintu ku plan ey’obwereere.</p>
+            <p className="text-text-muted">Byasembayo okukyusibwa mu Septemba 2026 · Kampala, Uganda</p>
           </>
         )}
         {tab === 'terms' && language !== 'LU' && (
@@ -84,13 +83,13 @@ export const LegalView: React.FC<LegalViewProps> = ({
         )}
         {tab === 'privacy' && language === 'LU' && (
           <>
-            <h2 className="font-bold text-sm text-primary">Enkola y’obukuumi bw’ebikwata ku bantu</h2>
-            <p>1. <strong>Ebikwatibwa.</strong> Amatongo go mukiise, enamba za ssimu, ssente eziterekedwa, amabanja n’ebikwata ku lukuŋŋaana ebyo omulimu ow’owandiika yoleeta. Tewali kuki za kujja, tewali buhando bw’okuddessa.</p>
-            <p>2. <strong>Ebali gyebisigala.</strong> Ku ssimu yo, nga t tekintaneeti, n’ekitabo kya kibiina kyo ekisindikwa, bali nkwatakana n’abawandiisi.</p>
-            <p>3. <strong>Ani alabyo.</strong> Abakiise ba kibiina kyo yokka, ng’abaakiriziddwa mu balabaakaali babwe. Tewali tufuna kulunda ebikwata ku mukiise.</p>
-            <p>4. <strong>Ekkizibu kyo.</strong> Omukiise onyimala asaba kkopi y’ekigwendererwa kyonna kya ppaasibuku ye (Ppaasibuku → Wandiika / Olupapula) n’asuza omwandiisi ayimirize ensobi.</p>
-            <p>5. <strong>Obudde nokusigala.</strong> Ebikwata biggibwa okumala enziringana y’ekibiina n’omwaka gumala ogw’okukebera. Omuwandiisi ayirina okuzibikiza mu kitabo ebyago bye biri.</p>
-            <p className="text-text-muted">Ebizibu: buuza omuwandiisi wa kibiina kandi omujjamaba wa kibiina.</p>
+            <h2 className="font-bold text-sm text-primary">Enkola ku by’ekyama</h2>
+            <p>1. <strong>Bye tutereka.</strong> Amannya ga bammemba, ennamba z’essimu, eby’okutereka, amabanja n’ebiwandiiko by’enkiiko by’oyingiza. Tewali kulondoola wadde okukukolako profayilo y’obulango.</p>
+            <p>2. <strong>Gye bibeera.</strong> Ku ssimu yo (bikola ne bwe wataba yintaneeti) ne mu tterekero ly’ekibiina, abakungu basobole okulaba ebitabo bye bimu.</p>
+            <p>3. <strong>Ani abiraba.</strong> Bammemba b’ekibiina kyo bokka nga bayingidde mu akawunti zaabwe. Tetutunda bikwata ku bammemba.</p>
+            <p>4. <strong>Eddembe lyo.</strong> Mmemba yenna asobola okusaba kkopi y’akatabo ke kalamba (Akatabo → Fayiro / Olupapula) n’asaba Omuwandiisi okugolola ensobi.</p>
+            <p>5. <strong>Ebbanga lye bimala.</strong> Ebiwandiiko bisigalawo enziringana y’ekibiina yonna n’omwaka gumu ogw’okukebera, olwo Omuwandiisi n’asobola okubitereka ebbali.</p>
+            <p className="text-text-muted">Bw’oba n’ekibuuzo, buuza Omuwandiisi oba Ssentebe w’ekibiina kyo.</p>
           </>
         )}
         {tab === 'privacy' && language !== 'LU' && (
@@ -106,16 +105,16 @@ export const LegalView: React.FC<LegalViewProps> = ({
         )}
         {tab === 'constitution' && language === 'LU' && (
           <>
-            <h2 className="font-bold text-sm text-primary">Ssemateeka ya VSLA ey’ekigezo (yiikirizibwa ku bika by’ekibiina)</h2>
-            <p><strong>Ibisobozeko 1 — Erinina n’ekigendererwa.</strong> Ekibiina kigyezamu ssente ez’oterekeza buli lwa kukya, kikwata ebyewolo ebiriko magaba g’apokukkiriza, era kikwanvuza abakiise mu buzibu okuwa n’essente z’obuyambi.</p>
-            <p><strong>Ibisobozeko 2 — Abakiise n’obuvunaanyizibwa bwabwe.</strong> Kikomo ku abantu abakulu abali bulungi, abakkirizibwa ku lwokusinga ow’amagabi. Ppaasibuku emu buli mukiise. Olukiiko lw’okugenda ku mpaliro buli lwa kukya, nga omukiise atakikkirizibwa.</p>
-            <p><strong>Ibisobozeko 3 — Emigabo.</strong> Omuwendo gw’omugabo tegamuka mu enziringana. Abakiise bagula emigabo 1–5 buli lwa kukya. Ekyewolo ekisinga kya 3× ssente ez’omukiise eziterekedwa kisoboka.</p>
-            <p><strong>Ibisobozeko 4 — Amabanja.</strong> Muggo wa 5% buli mwezi ku bbanja ly’omukiise, era asubirwa ku bbanja ey’obuuka. Abakakikiza abiri basaba. Omusajja ayitwala erinnya. Ebisigala eby’okusinga bw’abakakikiza biggibwa ku nkomerero, nga bwe gumba ssente zabwe zikyaludda.</p>
-            <p><strong>Ibisobozeko 5 — Obuyambi.</strong> Ssente ez’erali buli mwezi. Obuyambi buteyozekedwa kuzibu era kukkirizibwa n’abawandiisi mu kifo ky’obulamu, obuddayo no buzibu omwanga.</p>
-            <p><strong>Ibisobozeko 6 — Isanduuko.</strong> Abakwasi aba abalaw okukubwa. Obuzi bwa mubale bukakikizibwa. Ku buli kaseera k’okubikula, endikita ebibiri zisaba. Tetekikubwa isanduuko nga taluki mu lukuŋŋaana.</p>
-            <p><strong>Ibisobozeko 7 — Engassi.</strong> Kujja mu bwire, kwerayo nga tonnabujja, ensobi y’olusimu — engassi ezikozesebwa n’ekibiina, ezikunganyizibwa mu sanduuko.</p>
-            <p><strong>Ibisobozeko 8 — Kugaba emigabo.</strong> Ekkya y’enziringana, essente zonna n’amagaba zigabanyizibwa mu nkulinganiro ng’emigabo. Amabanja gabatandikwa ku nkomerero.</p>
-            <p className="text-text-muted">Yakkirizibwa ku kisomo ky’ekibiina · Amasigni gakufo: Omujjamaba, Omuwandiisi, Omuwanika.</p>
+            <h2 className="font-bold text-sm text-primary">Ssemateeka wa VSLA ow’okulabirako (mumukyuse nga mulonda mu kibiina)</h2>
+            <p><strong>Akawayiro 1 — Erinnya n’ekigendererwa.</strong> Ekibiina kikuŋŋaanya eby’okutereka buli wiiki, kiwola bammemba ku magoba agakkiriziganyiziddwako, era kiyamba bammemba abali mu bizibu eby’amangu okuva mu nsawo y’obuyambi.</p>
+            <p><strong>Akawayiro 2 — Obwammemba.</strong> Buggulawo eri abantu abakulu ab’empisa ennungi, nga bakkiriziddwa abasinga obungi. Buli mmemba akatabo kamu. Okuvaamu kuba ku nkomerero ya nziringana ng’amaze okusasula amabanja.</p>
+            <p><strong>Akawayiro 3 — Emigabo.</strong> Omuwendo gw’omugabo tegukyuka mu nziringana. Bammemba bagula emigabo 1–5 buli wiiki. Ebbanja erisinga liri emirundi 3 egy’eby’okutereka bya mmemba.</p>
+            <p><strong>Akawayiro 4 — Amabanja.</strong> Ekisale kya 5% buli mwezi ku balansi esigaddeyo. Kyetaagisa abeeyimirira babiri. Alemererwa okusasula, ssente zisooka kuggyibwa ku beeyimirira be, olwo ne ku by’aterese.</p>
+            <p><strong>Akawayiro 5 — Obuyambi.</strong> Buli mwezi buli mmemba awaayo ssente eziteereddwawo. Obuyambi tebusasulwa era bukkirizibwa abakungu olw’obulwadde, okufiirwa n’obubenje.</p>
+            <p><strong>Akawayiro 6 — Ebokisi.</strong> Abakwasi b’ebisumuluzo basatu ab’enjawulo, ssente zibalibwa ne zikakasibwa, emikono ebiri buli lw’egguddwawo. Teggulwangawo ebweru w’olukiiko.</p>
+            <p><strong>Akawayiro 7 — Engassi.</strong> Okukeerewa, obutajja awatali kwetonda, essimu okutaataaganya — ekibiina kye kiteekawo engassi ne ziteekebwa mu ebokisi.</p>
+            <p><strong>Akawayiro 8 — Okugabana.</strong> Ku nkomerero y’enziringana ssente zonna n’amagoba zigabanyizibwa okusinziira ku migabo. Amabanja gasooka kusalibwako.</p>
+            <p className="text-text-muted">Kyasalibwawo ekibiina · Kitaddwako emikono: Ssentebe, Omuwandiisi, Omuwanika.</p>
           </>
         )}
         {tab === 'constitution' && language !== 'LU' && (

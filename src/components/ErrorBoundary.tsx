@@ -60,23 +60,23 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
             <span className="material-symbols-outlined text-[44px] text-[#B91C1C]">error</span>
             <h1 className="font-bold text-lg text-on-surface mt-2">{str('Something went wrong', 'Waliwo ekikyamu')}</h1>
             <p className="text-sm text-text-muted mt-1">
-              {str('The app hit an unexpected error. Your records are stored on this phone and are safe.', 'App yafuna ekikyamu ekasikiriza. Ebitabo byo biri ku ssimu yo era tebali kulikwanganya.')}
+              {str('The app hit an unexpected error. Your records are stored on this phone and are safe.', 'App efunye ekizibu. Ebiwandiiko byo biterekeddwa ku ssimu eno era tebirina mutawaana.')}
             </p>
             <button
               type="button"
-              aria-label={str('Download emergency backup', 'Koppa backup y\'okujja')}
+              aria-label={str('Download emergency backup', 'Wanula backup ey’amangu')}
               onClick={this.downloadEmergencyBackup}
               className="mt-4 w-full min-h-[48px] bg-surface-container text-primary rounded-lg font-bold text-sm active:scale-[0.99]"
             >
-              {str('Download emergency backup', 'Koppa backup y\'okujja')}
+              {str('Download emergency backup', 'Wanula backup ey’amangu')}
             </button>
             <button
               type="button"
-              aria-label={str('Reload App', 'Kozesa App')}
+              aria-label={str('Reload App', 'Ggulawo App buto')}
               onClick={this.handleReset}
               className="mt-2 w-full min-h-[48px] bg-primary text-white rounded-lg font-bold text-sm active:scale-[0.99]"
             >
-              {str('Reload App', 'Kozesa App')}
+              {str('Reload App', 'Ggulawo App buto')}
             </button>
           </div>
         </div>

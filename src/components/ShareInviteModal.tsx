@@ -27,11 +27,11 @@ export const ShareInviteModal: React.FC<ShareInviteModalProps> = ({
   if (!isOpen) return null;
 
   const smsText = language === 'LU'
-    ? `Habari! Walakubwa okuyingira mu ${groupName} (${boxIdentifier}) ku VSLA UG Platform. Koodi y'Ekibiina: ${inviteCode}. Koresa koodi kino okulaba ppaasibuku yo n'ebitabo by'olukuŋŋaana.`
+    ? `Wasuze otya! Oyitiddwa okwegatta ku ${groupName} (${boxIdentifier}) ku VSLA UG. Koodi y’ekibiina: ${inviteCode}. Kozesa koodi eno okulaba akatabo ko n’ebiwandiiko by’enkiiko.`
     : `Habari! You have been invited to join ${groupName} (${boxIdentifier}) on the VSLA UG Platform. Group Code: ${inviteCode}. Use this code to view your digital passbook and weekly records.`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
     language === 'LU'
-      ? `*Invitation to ${groupName} (${boxIdentifier})*\n\nJja! Walakandiziddwa mu Mbuyatano w'Abantuze wetu w'Ensimbi n'Ebyewolo.\n\nKoresa Koodi y'Ekibiina: *${inviteCode}*\nLaba ppaasibuku yo, ekyewolo n'ebikwata mu nkalu online oba offline.`
+      ? `*Okuyitibwa mu ${groupName} (${boxIdentifier})*\n\nOyabadde! Owandiikiddwa mu kibiina kyaffe eky’okutereka n’okwewola.\n\nKozesa koodi y’ekibiina: *${inviteCode}*\nLaba akatabo ko, ebbanja n’ebiwandiiko, ne bwe wataba yintaneeti.`
       : `*Invitation to ${groupName} (${boxIdentifier})*\n\nHello! You have been registered for our Village Savings and Loan Association.\n\nUse Group Code: *${inviteCode}*\nAccess your digital passbook, loan approvals, and cash balances online or offline.`
   )}`;
 
@@ -60,13 +60,13 @@ export const ShareInviteModal: React.FC<ShareInviteModalProps> = ({
               <span className="material-symbols-outlined text-[20px] text-secondary">share</span>
             </div>
             <div>
-              <h2 className="text-title-md font-bold leading-tight">{str('Member Invite Kit', 'Kikono ky\'Okuyingiza Abakiise')}</h2>
+              <h2 className="text-title-md font-bold leading-tight">{str('Member Invite Kit', 'Okuyita bammemba')}</h2>
               <p className="text-[11px] text-white/80">{groupName} • {boxIdentifier}</p>
             </div>
           </div>
            <button
              type="button"
-             aria-label={str('Close member invite kit', 'Ggalawo kikono ky\'okuyingiza abakiise')}
+             aria-label={str('Close member invite kit', 'Ggalawo okuyita bammemba')}
              onClick={onClose}
              className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition"
           >
@@ -79,13 +79,13 @@ export const ShareInviteModal: React.FC<ShareInviteModalProps> = ({
           {/* Group Code Card */}
           <div className="bg-canvas-bg border-2 border-dashed border-primary/40 rounded-xl p-4 text-center space-y-2">
              <span className="text-[11px] font-bold text-text-muted uppercase tracking-wider">
-               {str('Shareable Group Code', 'Koodi y\'Ekibiina Ezaasibwa')}
+               {str('Shareable Group Code', 'Koodi y’ekibiina ey’okugabana')}
              </span>
             <div className="text-display-sm font-mono font-bold tracking-widest text-primary">
               {inviteCode}
             </div>
              <p className="text-xs text-text-muted">
-               {str('New members can open the app, tap "Join with Code" and enter this code to enroll.', 'Abakiise bampya bayanga okuggunja App, bayogola "Yingira ku Koodi" nokuyingiza koodi kino.')}
+               {str('New members can open the app, tap "Join with Code" and enter this code to enroll.', 'Bammemba abapya baggulawo App, ne banyiga "Weegatte ne koodi" ne bayingiza koodi eno.')}
              </p>
             <button
               type="button"
@@ -95,13 +95,13 @@ export const ShareInviteModal: React.FC<ShareInviteModalProps> = ({
               <span className="material-symbols-outlined text-[16px]">
                 {copiedCode ? 'done' : 'content_copy'}
               </span>
-               <span>{copiedCode ? str('Code Copied!', 'Koodi ekikoppolwedde!') : str('Copy Invite Code', 'Koppa koodi y\'okuyingiza')}</span>
+               <span>{copiedCode ? str('Code Copied!', 'Koodi ekoppeddwa!') : str('Copy Invite Code', 'Koppa koodi')}</span>
             </button>
           </div>
 
           {/* Direct Share Options */}
           <div className="space-y-2">
-             <span className="text-xs font-bold text-on-surface">{str('1-Tap Distribution:', 'Okusambaza k\'okukoma koonya:')}</span>
+             <span className="text-xs font-bold text-on-surface">{str('1-Tap Distribution:', 'Weereza n’okunyiga omulundi gumu:')}</span>
             <div className="grid grid-cols-2 gap-2.5">
               <a
                 href={whatsappUrl}
@@ -110,7 +110,7 @@ export const ShareInviteModal: React.FC<ShareInviteModalProps> = ({
                 className="py-2.5 px-3 bg-[#25D366] text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-xs hover:brightness-105 transition"
               >
                 <span className="material-symbols-outlined text-[18px]">chat</span>
-                 {str('Send via WhatsApp', 'Ohereza ku WhatsApp')}
+                 {str('Send via WhatsApp', 'Weereza ku WhatsApp')}
               </a>
 
               <a
@@ -118,7 +118,7 @@ export const ShareInviteModal: React.FC<ShareInviteModalProps> = ({
                 className="py-2.5 px-3 bg-primary text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-xs hover:bg-primary/90 transition"
               >
                 <span className="material-symbols-outlined text-[18px]">sms</span>
-                 {str('Send via SMS', 'Ohereza ku SMS')}
+                 {str('Send via SMS', 'Weereza ku SMS')}
               </a>
             </div>
           </div>
@@ -126,7 +126,7 @@ export const ShareInviteModal: React.FC<ShareInviteModalProps> = ({
           {/* Pre-formatted Message for Copying */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-                 <span className="text-xs font-bold text-on-surface">{str('Standard SMS Broadcast Text:', 'Tekateeka y\'SMS esinga:')}</span>
+                 <span className="text-xs font-bold text-on-surface">{str('Standard SMS Broadcast Text:', 'Obubaka bwa SMS:')}</span>
               <button
                 type="button"
                 onClick={handleCopySMS}
@@ -135,7 +135,7 @@ export const ShareInviteModal: React.FC<ShareInviteModalProps> = ({
                 <span className="material-symbols-outlined text-[14px]">
                   {copiedSMS ? 'done' : 'content_copy'}
                 </span>
-                 {copiedSMS ? str('Copied', 'Ekikoppolwedde') : str('Copy Message', 'Koppa ebbali')}
+                 {copiedSMS ? str('Copied', 'Kikoppeddwa') : str('Copy Message', 'Koppa obubaka')}
               </button>
             </div>
             <div className="p-3 bg-surface-container rounded-lg border border-border-line text-xs font-mono text-on-surface select-all leading-relaxed">

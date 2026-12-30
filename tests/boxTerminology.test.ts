@@ -4,16 +4,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * The inline Luganda strings were invisible to the terminology gate, which
- * only walked the dictionary. So the dictionary says "Ebokisi" for the metal
- * box while 50 strings across 23 views and components still say "sanduuko",
- * and nobody could see the gap.
- *
- * Changing those is a language decision — "akasanduuko" is not "ebokisi" —
- * so this suite deliberately does not rewrite them. It freezes the current
- * count per file, so the gate fails on any NEW use, and prints the debt.
+ * The inline Luganda strings were once invisible to the terminology gate, which
+ * only walked the dictionary: the dictionary said "Ebokisi" for the metal box
+ * while views still said "sanduuko". Those strings have been rewritten, so no
+ * file may use the old word again.
  */
-
 const gate = () => {
   try {
     const out = execFileSync('npx', ['tsx', 'scripts/check-luganda.ts'], {
@@ -52,37 +47,9 @@ describe('the settled word for the metal box is Ebokisi', () => {
     expect(gateResult.code, `check-luganda must pass:\n${gateOut}`).toBe(0);
   });
 
-  it('but it still reports the inline debt rather than hiding it', () => {
-    const out = gateOut;
-    expect(out).toContain('Ebokisi');
-    expect(out).toMatch(/Retired box wording still inline in \d+ file\(s\), \d+ use\(s\)/);
-    // the inventory must name the files, so the debt is actionable
-    expect(out).toContain('src/views/HomeView.tsx');
-  });
-
-  it('freezes a count for every file that still uses a retired word', () => {
-    // A file using the word with no baseline entry would already be failing
-    // the gate, so re-deriving the counts must agree with the frozen ones.
-    const script = readFileSync('scripts/check-luganda.ts', 'utf8');
-    const block = /RETIRED_BOX_WORD_BASELINE[^=]*= \{([\s\S]*?)\n\};/.exec(script);
-    expect(block, 'the baseline exists').toBeTruthy();
-    const baseline = new Map(
-      [...block![1].matchAll(/'([^']+)':\s*(\d+)/g)].map((m) => [m[1], Number(m[2])])
-    );
-    expect(baseline.size).toBeGreaterThan(0);
-
-    const actual = new Map<string, number>();
-    for (const file of srcFiles()) {
-      const n = (readFileSync(file, 'utf8').match(/sanduuko/gi) || []).length;
-      // baseline keys are relative to src/
-      if (n > 0) actual.set(file.replace(/\\/g, '/').replace(/^src\//, ''), n);
-    }
-    expect(Object.fromEntries([...actual].sort())).toEqual(Object.fromEntries([...baseline].sort()));
-  });
-
-  it('no new file may start using a retired word', () => {
-    // The ratchet itself: anything not in the frozen baseline is an error.
-    const out = gateOut;
-    expect(out).not.toContain('0 agreed');
+  it('no screen or message uses the retired word', () => {
+    const hits = srcFiles().filter((file) => /sanduuko/i.test(readFileSync(file, 'utf8')));
+    expect(hits).toEqual([]);
+    expect(gateOut).toContain('Retired box wording “sanduuko”: 0 use(s)');
   });
 });

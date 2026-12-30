@@ -38,7 +38,7 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
 
   const buyText = (p: ShopProduct) =>
     language === 'LU'
-      ? `Gyoli ${p.sellerName || ''}, nze ${member.name} wa ${groupName}. Njagala okugula ${p.name} ku UGX ${p.salePrice.toLocaleString()}. Ekyaliwo?`
+      ? `Wasuze otya ${p.sellerName || 'there'}, nze ${member.name} ow’omu ${groupName}. Njagala kugula ${p.name} ku UGX ${p.salePrice.toLocaleString()}. Kikyaliwo?`
       : `Hi ${p.sellerName || 'there'}, I'm ${member.name} from ${groupName}. I'd like to buy ${p.name} at UGX ${p.salePrice.toLocaleString()}. Still available?`;
 
   // The member's own record, in a message they can forward to anyone.
@@ -76,8 +76,8 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
        </div>
        </div>
        <p className="text-xs text-text-muted">
-        {p.sellerName || str('A fellow member', 'Omukiise munno')} · {str('Stock:', 'Zisigadde:')} {p.stockQty}
-        {p.sellerName === member.name && <span className="ml-1.5 font-bold text-secondary">· {str('Yours', 'Ekyo')}</span>}
+        {p.sellerName || str('A fellow member', 'Mmemba munno')} · {str('Stock:', 'Ebisigaddewo:')} {p.stockQty}
+        {p.sellerName === member.name && <span className="ml-1.5 font-bold text-secondary">· {str('Yours', 'Kyo')}</span>}
       </p>
       {p.sellerName !== member.name && !!p.sellerPhone && p.stockQty > 0 && (
         <div className="grid grid-cols-2 gap-1.5">
@@ -85,7 +85,7 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
             href={smsHref(p.sellerPhone || '', buyText(p))}
             className="py-2 bg-primary-container text-white rounded-lg font-bold text-xs flex items-center justify-center gap-1 active:scale-95"
           >
-            <span className="material-symbols-outlined text-[16px]">sms</span> {str('Ask to buy', 'Gula')}
+            <span className="material-symbols-outlined text-[16px]">sms</span> {str('Ask to buy', 'Saba okugula')}
           </a>
           <a
             href={waHref(p.sellerPhone || '', buyText(p))}
@@ -106,7 +106,7 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
         <MemberAvatar name={member.name} initials={member.initials} photoUrl={member.photoUrl} sizeClass="w-12 h-12 text-sm" />
         <div className="min-w-0 flex-1">
           <h1 className="font-bold text-primary truncate">
-            {str('Hi', 'Gyoli')} {member.name.split(' ')[0]}!
+            {str('Hi', 'Wasuze otya')} {member.name.split(' ')[0]}!
           </h1>
           <p className="text-xs text-text-muted truncate">
             {groupName} · #{member.no}
@@ -126,7 +126,7 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
       {/* One picture, one number, one button. Everything else is under More. */}
       <section className="bg-primary-container text-white rounded-2xl p-5 text-center shadow-sm">
         <span className="material-symbols-outlined text-lime" style={{ fontSize: 56 }} aria-hidden="true">savings</span>
-        <p className="text-lg font-bold">{str('My savings', 'Enterekanya yange')}</p>
+        <p className="text-lg font-bold">{str('My savings', 'Eby’okutereka byange')}</p>
         <p className="font-mono text-4xl font-bold mt-1">{member.sharesTotal.toLocaleString()}</p>
         <p className="text-sm font-bold text-primary-fixed">UGX</p>
       </section>
@@ -142,10 +142,10 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
         {latest && (
           <p className="text-base font-bold text-text-muted mt-2">
             {latest.status === 'pending'
-              ? str('Loan request: waiting', 'Okusaba: kulindirira')
+              ? str('Loan request: waiting', 'Okusaba ebbanja: kulindirira')
               : latest.status === 'approved'
-                ? str('Loan request: yes', 'Okusaba: kukkiriziddwa')
-                : str('Loan request: no', 'Okusaba: kugaaniddwa')}
+                ? str('Loan request: yes', 'Okusaba ebbanja: kukkiriziddwa')
+                : str('Loan request: no', 'Okusaba ebbanja: kugaaniddwa')}
           </p>
         )}
       </section>
@@ -178,19 +178,19 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
             onClick={() => onNavigate('member_passbook')}
             className="w-full min-h-[56px] rounded-xl bg-primary text-white font-bold"
           >
-            {str('My passbook', 'Ppaasibuku yange')}
+            {str('My passbook', 'Akatabo kange')}
           </button>
       {/* Proof, not promises: the member can send their own record to whoever
           needs to see it. This is the whole point of a savings group. */}
       <section className="bg-surface-card border border-border-strong rounded-xl p-3.5 space-y-2">
         <h3 className="text-xs font-bold text-primary flex items-center gap-1.5">
           <span className="material-symbols-outlined text-[18px]">verified_user</span>
-          {str('Show my record to anyone', 'Egolokola olufuumbe lwange')}
+          {str('Show my record to anyone', 'Laga akatabo kange')}
         </h3>
         <p className="text-[11px] text-text-muted">
           {str(
             'Sends your savings, loan and welfare in one message. Use it when someone asks how much you have saved.',
-            'Kitumiza enterekanya, ebbanja n’obuyambi bwo wera. Bweeba nga abuuza ewedde wobutadde.'
+            'Kiweereza eby’okutereka, ebbanja n’obuyambi bwo mu bubaka bumu. Kikozese nga waliwo akubuuzizza by’oterese.'
           )}
         </p>
         <div className="flex gap-2">
@@ -214,15 +214,15 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
       {/* My requests + approval tracking */}
       <section className="bg-surface-card border border-border-line rounded-xl p-4 space-y-2">
         <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
-           {str('My requests', 'Ebik requests byange')} ({requests.length})
+           {str('My requests', 'Bye nsabye')} ({requests.length})
         </h3>
         {requests.length === 0 ? (
-          <p className="text-xs text-text-muted">{str('No requests yet. Tap “Request a loan” above.', 'Tonnasaba. Nyiga “Saba Ekyewolo” waggulu.')}</p>
+          <p className="text-xs text-text-muted">{str('No requests yet. Tap “Request a loan” above.', 'Tonnasaba kintu. Nyiga “Saba ebbanja” waggulu.')}</p>
         ) : (
           requests.slice(0, 5).map((r) => (
             <div key={r.id} className="p-2.5 bg-canvas-bg rounded-lg border border-border-line space-y-1.5">
                <p className="text-xs font-bold font-mono">UGX {r.amount.toLocaleString()} · {r.reqNumber}</p>
-               <p className="text-[10px] text-text-muted">{r.type === 'vsla_loan' ? str('Loan', 'Ebanja') : r.type === 'welfare_grant' ? str('Welfare', 'Obuyambi') : str('Savings withdrawal', 'Kuggwa k\'emigabo')}</p>
+               <p className="text-[10px] text-text-muted">{r.type === 'vsla_loan' ? str('Loan', 'Ebbanja') : r.type === 'welfare_grant' ? str('Welfare', 'Obuyambi') : str('Savings withdrawal', 'Okuggyayo eby’okutereka')}</p>
               <KeyStepper
                 firstBy={r.firstApprovedBy}
                 decided={r.status === 'approved'}
@@ -233,9 +233,9 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
                 <p className="text-xs text-text-muted truncate">
                    {r.status === 'approved'
                      ? r.payoutStatus === 'confirmed'
-                       ? `${str('Paid', 'Eggulwa')}${r.decidedBy ? ` · ${r.decidedBy}` : ''}`
-                       : `${str('Approved — waiting for payment confirmation', 'Kyakkiriziddwa — tulindiriza okukakata nsimbi')}`
-                     : `${str('Rejected', 'Kyagaaniddwa')}${r.rejectReason ? ` — ${r.rejectReason}` : ''}`}
+                       ? `${str('Paid', 'Zisasuliddwa')}${r.decidedBy ? ` · ${r.decidedBy}` : ''}`
+                       : `${str('Approved — waiting for payment confirmation', 'Kikkiriziddwa — tulinze okukakasa nti osasuliddwa')}`
+                     : `${str('Rejected', 'Kigaaniddwa')}${r.rejectReason ? ` — ${r.rejectReason}` : ''}`}
                 </p>
               )}
             </div>
@@ -247,15 +247,15 @@ export const MemberHomeView: React.FC<MemberHomeViewProps> = ({
       <section className="bg-surface-card border border-border-line rounded-xl p-4 space-y-2">
         <div className="flex items-center justify-between">
           <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
-            {str('Buy from each other', 'Tundanagane')} ({memberBusinesses.length})
+            {str('Buy from each other', 'Mugulagane mwekka')} ({memberBusinesses.length})
           </h3>
           <button type="button" onClick={() => onNavigate('shop')} className="text-xs font-bold text-secondary underline">
-            {str('Open shop →', 'Ggulawo kaduuka →')}
+            {str('Open shop →', 'Ggulawo edduuka →')}
           </button>
         </div>
         {memberBusinesses.length === 0 ? (
           <p className="text-xs text-text-muted">
-            {str('No businesses listed yet. List yours in the shop so neighbours can buy from you.', 'Tewali bizinesi. Wandiisa eyo mu kaduuka abakiise bakuguleko.')}
+            {str('No businesses listed yet. List yours in the shop so neighbours can buy from you.', 'Tewannabaawo bizinensi. Teeka eyiyo mu dduuka, baliraanwa bakuguleko.')}
           </p>
         ) : (
           <>

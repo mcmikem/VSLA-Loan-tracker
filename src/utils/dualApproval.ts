@@ -161,20 +161,20 @@ export function verifyOfficerKey(
 /** The wording officers already know from the loan ceremony, shared by both. */
 export function officerKeyErrorMessage(code: OfficerKeyCode, name: string, language: Language): string {
   const lu = language === 'LU';
-  if (code === 'unknown') return lu ? 'Londa omukulu mu list.' : 'Unknown officer. Pick a name from the list.';
+  if (code === 'unknown') return lu ? 'Londa omukungu ku lukalala.' : 'Unknown officer. Pick a name from the list.';
   if (code === 'secure') {
     return 'This account uses secure sign-in — switch to it from Users (PIN gate) so its key is verified, then approve.';
   }
   if (code === 'not-approved') {
     return lu
-      ? `${name} tasobola kukkiriza ssente. Yoola omukulu w’ekikwata okuyisa.`
+      ? `${name} takkirizibwa kukakasa kusasula. Essimu giwe omukungu asobola.`
       : `${name} is not allowed to approve payments. Hand the phone to an officer who can.`;
   }
   if (code === 'wrong') {
-    return lu ? `PIN si ntuufu — wa ssimu eri ${name}.` : `Wrong PIN for ${name}. Hand the phone to that officer.`;
+    return lu ? `PIN ya ${name} si ntuufu. Essimu giwe omukungu oyo.` : `Wrong PIN for ${name}. Hand the phone to that officer.`;
   }
   return lu
-    ? `${name} akyakozesa PIN 1234 — Kyuusa PIN esooke.`
+    ? `${name} akyakozesa PIN eya 1234 — agikyuse (Akawunti → Kyusa PIN) nga tannakozesa kisumuluzo.`
     : `${name} still uses default PIN 1234 — change it (Account → Change PIN) before turning keys.`;
 }
 

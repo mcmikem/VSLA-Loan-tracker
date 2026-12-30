@@ -727,14 +727,14 @@ export function App() {
       });
       if (res.ok) {
         if (key.pin === '1234') {
-          return { key, error: language === 'LU' ? 'Kyusa PIN 1234 esooke.' : 'Change the default PIN 1234 first.' };
+          return { key, error: language === 'LU' ? 'Sooka okyuse PIN eya 1234.' : 'Change the default PIN 1234 first.' };
         }
         return { key: { ...key, serverVerified: true } };
       }
       const data = await res.json().catch(() => ({}));
       return { key, error: data.error || (language === 'LU' ? 'PIN si ntuufu.' : 'Wrong PIN.') };
     } catch {
-      return { key, error: language === 'LU' ? 'Yunga ku yintaneeti okukebera PIN eno.' : 'Connect to the internet to check this PIN.' };
+      return { key, error: language === 'LU' ? 'Yunga ku yintaneeti okukakasa PIN eno.' : 'Connect to the internet to check this PIN.' };
     }
   };
 
@@ -748,7 +748,7 @@ export function App() {
     key: OfficerKey
   ): string | null => {
     if (!canManageOfficers(currentUser)) {
-      return language === 'LU' ? 'Abali ku kizibu naba soma okukyendereza abakozesa.' : 'Only an officer can change the officers.';
+      return language === 'LU' ? 'Omukungu yekka y’asobola okukyusa abakungu.' : 'Only an officer can change the officers.';
     }
     const check = verifyOfficerKey(vslaState.availableAccounts, key.officerId, key.pin, {
       requireApprover: true,
@@ -810,7 +810,7 @@ export function App() {
 
   const handlePendingOfficerKey = (key: OfficerKey): string | null => {
     const pending = vslaState.pendingOfficerChange;
-    if (!pending) return language === 'LU' ? 'Teri kintu kirindirira.' : 'There is nothing waiting for a second key.';
+    if (!pending) return language === 'LU' ? 'Tewali kirindirira kisumuluzo kya kubiri.' : 'There is nothing waiting for a second key.';
     const check = verifyOfficerKey(vslaState.availableAccounts, key.officerId, key.pin, {
       requireApprover: true,
       language,
@@ -819,12 +819,12 @@ export function App() {
     if (!check.ok) return check.error || 'Unknown officer.';
     if (sameName(pending.firstKeyBy, check.name)) {
       return language === 'LU'
-        ? `${check.name} yafula kisumuluzo 1/2 — omukulu omulala ayoola 2/2.`
+        ? `${check.name} yamaze okukozesa ekisumuluzo 1/2. Omukungu omulala y’alina okukozesa ekisumuluzo 2/2.`
         : `${check.name} already turned key 1/2. A different officer must turn key 2/2.`;
     }
     if (!pendingStillValid(vslaState.availableAccounts || [], pending)) {
       return language === 'LU'
-        ? 'Ebikyenderoza bikyali bulungi. Bateekerezza ko mulyekezo terandikidde.'
+        ? 'Abakungu bakyuse okuva lwe kyasabibwa. Kisazeemu otandike buto.'
         : 'The officers have changed since this was requested. Cancel it and start again.';
     }
     const record = {
@@ -916,7 +916,7 @@ export function App() {
       }
       if (!loaded) {
         setSessionToken(null);
-        alert(language === 'LU' ? 'Ebiwandiiko by’ekibiina tebisobodde kuggulwawo. Gezaako nate.' : 'Could not load your group’s records. Check your connection and sign in again.');
+        alert(language === 'LU' ? 'Tetusobodde kuggulawo biwandiiko bya kibiina. Kebera yintaneeti oyingire nate.' : 'Could not load your group’s records. Check your connection and sign in again.');
         return;
       }
       setVslaState(loaded);
@@ -1286,8 +1286,8 @@ export function App() {
   ): string | null => {
     if (currentUser.role === 'member') return 'Members cannot approve group requests.';
     const targetItem = vslaState.approvals.find((a) => a.id === id);
-    if (!targetItem) return language === 'LU' ? 'Request tewali.' : 'Request not found.';
-    if (targetItem.status !== 'pending') return language === 'LU' ? 'Kiwedde.' : 'Already decided.';
+    if (!targetItem) return language === 'LU' ? 'Okusaba tekulabise.' : 'Request not found.';
+    if (targetItem.status !== 'pending') return language === 'LU' ? 'Kyasalibwawo dda.' : 'Already decided.';
     const liveMember = vslaState.members.find((member) => member.no === targetItem.memberNo);
     if (targetItem.type === 'vsla_loan') {
       if (!liveMember) return 'The member record is missing. Refresh the group first.';
@@ -1353,7 +1353,7 @@ export function App() {
     // Same officer cannot turn both keys.
     if (isSameOfficer(targetItem, officerName)) {
       return language === 'LU'
-        ? `${officerName} yakkirizza dda. Omukulu omulala yeetaagisa.`
+        ? `${officerName} yamaze okukozesa ekisumuluzo 1/2. Omukungu OMULALA y’alina okukozesa ekisumuluzo 2/2.`
         : `${officerName} already turned key 1/2. A DIFFERENT officer must turn key 2/2.`;
     }
 
@@ -2265,7 +2265,7 @@ export function App() {
     key?: OfficerKey
   ): ShareOutKeyResult => {
     if (currentUser.role === 'member') {
-      return { error: language === 'LU' ? 'Abakiise tebafuna okugaba emigabo.' : 'Members cannot run a share-out.' };
+      return { error: language === 'LU' ? 'Bammemba tebasobola kugabana.' : 'Members cannot run a share-out.' };
     }
     if (isDefaultPin(currentUser.pin)) {
       if (key) {
@@ -2278,7 +2278,7 @@ export function App() {
     // members have not approved.
     const policy = policyFor(vslaState.groupProfile);
     if (policy && !resolutionFor(vslaState.surplusResolutions, vslaState.cycle)) {
-      return { error: language === 'LU' ? 'Abakiise tebakkiriza kugaba ssali kino.' : 'The members have not approved this surplus yet. Record their resolution first.' };
+      return { error: language === 'LU' ? 'Bammemba tebannakkiriza ngeri ssente ezisigaddewo gye zinaagabanyizibwamu. Sooka owandiike kye basazeewo.' : 'The members have not approved this surplus yet. Record their resolution first.' };
     }
 
     const live = shareOutForCycle(vslaState.shareOutApproval, vslaState.cycle);
@@ -2286,7 +2286,7 @@ export function App() {
 
     if (!key) {
       if (keysPossible) {
-        return { error: language === 'LU' ? 'Abakulu abiri ba kikulu ba funa okuyoola bisumuluzo.' : 'Two different officers must turn the keys for a share-out.' };
+        return { error: language === 'LU' ? 'Abakungu babiri ab’enjawulo be balina okukozesa ebisumuluzo okugabana.' : 'Two different officers must turn the keys for a share-out.' };
       }
       runShareOut(result, { singleOfficer: currentUser.name });
       return { executed: true };
@@ -2313,7 +2313,7 @@ export function App() {
       return { keyTurned: true };
     }
     if (sameName(live.firstApprovedBy, check.name)) {
-      return { error: language === 'LU' ? `${check.name} yafula kisumuluzo 1/2 — omukulu omulala ayoola 2/2.` : `${check.name} already turned key 1/2. A different officer must turn key 2/2.` };
+      return { error: language === 'LU' ? `${check.name} yamaze okukozesa ekisumuluzo 1/2. Omukungu omulala y’alina okukozesa ekisumuluzo 2/2.` : `${check.name} already turned key 1/2. A different officer must turn key 2/2.` };
     }
     runShareOut(result, {
       firstBy: live.firstApprovedBy,
@@ -2837,7 +2837,7 @@ export function App() {
     const cap = memberCapForPlan(plan);
     if (vslaState.members.length >= cap) {
       return language === 'LU'
-        ? `Plan ya free ekoma ku members ${cap}. Yongera ku Pro — WhatsApp.`
+        ? `Plan ey’obwereere ekoma ku bammemba ${cap}. Genda ku Pro okwongerako abalala.`
         : `Free plan allows ${cap} members. Upgrade to Pro to add more.`;
     }
     const nextNo = vslaState.members.length + 1;
@@ -3095,14 +3095,14 @@ export function App() {
         <div className="bg-[#EAB308] text-primary text-xs font-bold px-3 py-2 flex items-center justify-between gap-2 no-print sticky top-0 z-50">
           <span className="flex items-center gap-1.5">
             <span className="material-symbols-outlined text-[18px]">sports_esports</span>
-            {language === 'LU' ? 'PRACTICE — Ssente za kuzannya, si za ddala' : 'PRACTICE MODE — play money, nothing real'}
+            {language === 'LU' ? 'OKWEGEZAAMU — ssente za kuzannya, si za ddala' : 'PRACTICE MODE — play money, nothing real'}
           </span>
           <button
             type="button"
             onClick={handleExitPractice}
             className="px-3 py-1.5 bg-primary text-white rounded-lg text-xs font-bold active:scale-95"
           >
-            {language === 'LU' ? 'Fuluma → ekibiina kyaffe' : 'Exit → my real group'}
+            {language === 'LU' ? 'Fuluma → ekibiina kyange ekituufu' : 'Exit → my real group'}
           </button>
         </div>
       )}
@@ -3112,7 +3112,7 @@ export function App() {
           <span className="material-symbols-outlined text-[16px]">cloud_off</span>
           <span>
             {language === 'LU'
-              ? 'Tewali mutimbagano. Ebikuumibwa ku ssimu eno — tekiza n’okulaba bulungi.'
+              ? 'Tewali mutimbagano. Byonna by’okola biterekebwa ku ssimu eno, omutimbagano bwe gukomawo ne bisindikibwa.'
               : 'No signal. Everything you do still saves on this phone and syncs when signal returns.'}
           </span>
         </div>
@@ -3121,7 +3121,7 @@ export function App() {
         <div className="bg-blue-50 border-b border-blue-200 text-blue-900 text-[11px] font-bold px-4 py-1.5 text-center flex items-center justify-center gap-2 flex-wrap">
           <span>
             {language === 'LU'
-              ? 'Ekibiina kino tekiri ku yintaneeti — kikolebwa ku ssimu eno yokka.'
+              ? 'Ekibiina kino kiterekeddwa ku ssimu eno yokka — tekinnaweerezebwa ku yintaneeti.'
               : 'This group is saved on this phone only — not yet synced.'}
           </span>
           <button
@@ -3129,14 +3129,14 @@ export function App() {
             onClick={() => syncPendingGroup()}
             className="underline font-bold"
           >
-            {language === 'LU' ? 'Gezaako okusindika kati' : 'Try sync now'}
+            {language === 'LU' ? 'Gezaako okuweereza kati' : 'Try sync now'}
           </button>
         </div>
       )}
       {showLocalOnlyBanner && (
         <div className="bg-surface-container border-b border-border-line text-text-muted text-[11px] font-bold px-4 py-1.5 text-center">
           {language === 'LU'
-            ? 'Ebiwandiiko biri ku ssimu eno yokka.'
+            ? 'Ebiwandiiko biri ku ssimu eno yokka. Essimu endala tezisobola kubiraba.'
             : 'Records are on this phone only. Other phones cannot see them.'}
         </div>
       )}
@@ -3146,7 +3146,7 @@ export function App() {
             ? 'Kyusa PIN eyakuweleddwa osobole okukozesa App'
             : 'You are still using the default PIN 1234.'}{' '}
           <button type="button" onClick={() => setIsAccountModalOpen(true)} className="underline">
-            {language === 'LU' ? 'Kyusa itukule' : 'Change it now'}
+            {language === 'LU' ? 'Gikyuse kati' : 'Change it now'}
           </button>
         </div>
       )}
@@ -3190,7 +3190,7 @@ export function App() {
             <div className="flex-1 flex items-center justify-center p-8">
               <div className="text-center space-y-2">
                 <span className="material-symbols-outlined text-4xl text-text-muted animate-pulse">hourglass_top</span>
-                <p className="text-xs text-text-muted font-bold">{language === 'LU' ? 'Kitegekebwa…' : 'Loading…'}</p>
+                <p className="text-xs text-text-muted font-bold">{language === 'LU' ? 'Kiggulawo…' : 'Loading…'}</p>
               </div>
             </div>
           }

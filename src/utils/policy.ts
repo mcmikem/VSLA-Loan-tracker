@@ -79,11 +79,11 @@ export const STANDARD_FINE_REASONS: { en: string; lu: string }[] = [
   { en: 'Late arrival', lu: 'Okukerewa' },
   { en: 'Absence', lu: 'Obutajja' },
   { en: 'Phone disruption', lu: 'Essimu' },
-  { en: 'No passbook', lu: 'Tewali ppaasibuku' },
+  { en: 'No passbook', lu: 'Tewali katabo' },
   { en: 'Late Arrival (>10:15 AM)', lu: 'Okukerewa (>10:15)' },
-  { en: 'Absent Without Prior Apology', lu: 'Obutajja obutasonyiwa' },
-  { en: 'Phone Ringing in Prayer/Meeting', lu: 'Essimu evuze mu kusaba' },
-  { en: 'Side Whispering / Disruption', lu: 'Okutaataaganya' },
+  { en: 'Absent Without Prior Apology', lu: 'Obutajja awatali nsonga' },
+  { en: 'Phone Ringing in Prayer/Meeting', lu: 'Essimu okuvuga mu lukiiko' },
+  { en: 'Side Whispering / Disruption', lu: 'Okutaataaganya olukiiko' },
 ];
 
 /** Display a stored (canonical EN) fine reason in the user's language. */

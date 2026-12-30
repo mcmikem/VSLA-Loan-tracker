@@ -58,11 +58,11 @@ export const DenomCounter: React.FC<DenomCounterProps> = ({ onTotal, language = 
   return (
     <div className="bg-white rounded-xl border border-border-line p-4 space-y-1">
       <h4 className="text-xs font-bold text-primary uppercase tracking-wider">
-        {lu ? 'Bala empapula n\'ebicence' : 'Count notes & coins'}
+        {lu ? 'Bala ssente z’empapula n’ebinusu' : 'Count notes & coins'}
       </h4>
       {NOTES.map((d) => row(d, d >= 1000 ? `${d / 1000}k` : `${d}`))}
       <div className="pt-1 mt-1 border-t border-dashed border-border-line">
-        <p className="text-[10px] font-bold text-text-muted uppercase py-1">{lu ? 'Ebicence' : 'Coins'}</p>
+        <p className="text-[10px] font-bold text-text-muted uppercase py-1">{lu ? 'Ebinusu' : 'Coins'}</p>
         {COINS.map((d) => row(d, `${d}`))}
       </div>
       <div className="flex items-center justify-between gap-2 pt-2">

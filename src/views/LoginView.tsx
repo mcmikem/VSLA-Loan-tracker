@@ -38,7 +38,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
     e.preventDefault();
     if (!selected || busy) return;
     if (!/^\d{4,8}$/.test(pin)) {
-       setError(str('Enter your 4-digit PIN.', 'Yingiza PIN yo ee digits.'));
+       setError(str('Enter your 4-digit PIN.', 'Yingiza PIN yo eya nnamba 4.'));
       return;
     }
     setBusy(true);
@@ -51,14 +51,14 @@ export const LoginView: React.FC<LoginViewProps> = ({
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-         setError(data.error || str('Wrong account or PIN.', 'Awaliwo ekizibu eri akawunti oba PIN.'));
+         setError(data.error || str('Wrong account or PIN.', 'Akawunti oba PIN si ntuufu.'));
         setBusy(false);
         return;
       }
       setSessionToken(data.token);
       onLogin(selected);
     } catch {
-       setError(str('No connection to the server. Check network and retry.', 'Tewali mutimbagano. Kebera network era gezaako.'));
+       setError(str('No connection to the server. Check network and retry.', 'Tewali mutimbagano. Kebera yintaneeti ogezeeko nate.'));
     } finally {
       setBusy(false);
     }
@@ -71,12 +71,12 @@ export const LoginView: React.FC<LoginViewProps> = ({
           <GroupLogo logoUrl={logoUrl} alt={groupName} className="w-14 h-14 rounded-2xl shadow" />
         </div>
         <h1 className="font-bold text-primary text-lg">{groupName}</h1>
-         <p className="text-xs text-text-muted font-mono">{boxIdentifier} · {str('sign in with your PIN', 'yingira eri PIN yo')}</p>
+         <p className="text-xs text-text-muted font-mono">{boxIdentifier} · {str('sign in with your PIN', 'yingira ne PIN yo')}</p>
       </div>
 
       <form onSubmit={submit} className="bg-surface-card border border-border-line rounded-2xl p-4 space-y-3 shadow-sm">
         <div>
-           <label className="text-[11px] font-bold text-text-muted uppercase block mb-1">{str('Who is signing in?', 'Kiki y’okuyingira?')}</label>
+           <label className="text-[11px] font-bold text-text-muted uppercase block mb-1">{str('Who is signing in?', 'Ani ayingira?')}</label>
           <div className="space-y-1.5 max-h-56 overflow-y-auto">
             {accounts.map((a) => (
               <button
@@ -122,15 +122,15 @@ export const LoginView: React.FC<LoginViewProps> = ({
           disabled={busy || !selected}
           className="w-full min-h-[52px] bg-primary-container text-white rounded-xl font-bold text-sm active:scale-[0.99] disabled:opacity-60"
         >
-           {busy ? str('Checking PIN…', 'Kukebera PIN…') : str('Sign in', 'Yingira')}
+           {busy ? str('Checking PIN…', 'Kikakasa PIN…') : str('Sign in', 'Yingira')}
         </button>
 
         <p className="text-[11px] text-text-muted text-center">
-           {str('New member? Your secretary gives you a private PIN. Do not share it.', 'Omukiise omupya? Omuwandiisi akupa PIN ekyekizibu. Toyagisanya.')}
+           {str('New member? Your secretary gives you a private PIN. Do not share it.', 'Oli mmemba mupya? Omuwandiisi akuwa PIN ey’ekyama. Togibuulirako muntu.')}
         </p>
         <p className="text-[11px] text-text-muted text-center border-t border-border-line pt-2">
           {language === 'LU'
-            ? 'Towa muntu y’enna PIN yo. Bika PIN, koodi n’ebikwata ku bakozesa mu bukuumi.'
+            ? 'Towa muntu yenna PIN yo. Kuuma PIN, koodi n’ebikwata ku bammemba nga bya kyama.'
             : 'Never give anyone your PIN. Keep your PIN, codes and member details safe.'}
         </p>
       </form>

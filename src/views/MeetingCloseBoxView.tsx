@@ -63,7 +63,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
     if (!step1Checked || !step2Checked) {
       alert(
         language === 'LU'
-          ? 'Banza okakase byonna nga tonnaggalawo akasanduuko.'
+          ? 'Sooka okakase byonna ku lukalala nga tonnasiba ebokisi.'
            : 'Please complete all verification checklist items before locking the strongbox.'
       );
       return;
@@ -71,7 +71,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
     if (!keyholder1Signed || !keyholder2Signed || !keyholder3Signed) {
       alert(
         language === 'LU'
-          ? 'Abakwata ekisumuluzo bonna 3 balina okussaako emikono.'
+          ? 'Abakwasi b’ebisumuluzo bonna 3 balina okussaako emikono nga tebannasiba.'
            : 'All 3 keyholders must countersign and verify padlock keys before locking.'
       );
       return;
@@ -79,7 +79,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
     if (difference !== 0) {
       alert(
         language === 'LU'
-          ? 'Enjawulo eteri. Balanza essente teziwera ku bbuli lukiisa kumpi.'
+          ? 'Ssente ezibaliddwa tezikwatagana. Gonjoola enjawulo oba muddemu mubale nga temunnasiba.'
            : 'The cash count does not match. Resolve the difference or recount before locking.'
       );
       return;
@@ -100,13 +100,13 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                 {t.meetingClose.meetingLabel(meetingNumber)}
               </h1>
               <p className="font-label-sm text-label-sm text-text-muted text-xs">
-                {str('Count and lock the box. For the weekly meeting, use Meetings.', 'Bala ssente era ggalawo Ebokisi. Olukuŋŋaana luli mu Meetings.')}
+                {str('Count and lock the box. For the weekly meeting, use Meetings.', 'Bala ssente osibe ebokisi. Ku lukiiko lwa wiiki, kozesa Enkiiko.')}
               </p>
             </div>
             <div className="flex items-center gap-1.5 px-2.5 py-1 bg-status-ok-bg text-status-ok-tx rounded-full border border-[#bbf7d0]">
               <span className="material-symbols-outlined text-[16px]">check_circle</span>
               <span className="font-label-sm text-label-sm font-semibold tracking-tight text-xs">
-                {str('Live Audit', 'Okukebera Kitali')}
+                {str('Live Audit', 'Okukebera kati')}
               </span>
             </div>
           </div>
@@ -118,7 +118,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
               type="button"
             >
               <span className="material-symbols-outlined text-[16px]">volume_up</span>
-              {str('Broadcast Readout', 'Soma ebibaliddwa mu ddoboozi')}
+              {str('Broadcast Readout', 'Soma mu ddoboozi')}
             </button>
             <button
               onClick={() => onNavigate('backup')}
@@ -140,7 +140,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
               {str('Physical Cash vs Expected Audit', 'Ssente ezibaliddwa n’ezisuubirwa')}
             </span>
             <span className="text-[11px] font-mono bg-white/20 px-2 py-0.5 rounded text-white">
-              {str(`Meeting #${meetingNumber}`, `Olukuŋŋaana #${meetingNumber}`)}
+              {str(`Meeting #${meetingNumber}`, `Olukiiko #${meetingNumber}`)}
             </span>
           </div>
 
@@ -161,7 +161,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
 
           {/* Discrepancy Alert */}
           {countedTotal === 0 && expectedTotal > 0 ? (
-            <p className="text-sm font-semibold text-text-muted">{language === 'LU' ? 'Bala ssente eziri mu Ebokisi.' : 'Count the cash in the box.'}</p>
+            <p className="text-sm font-semibold text-text-muted">{language === 'LU' ? 'Bala ssente eziri mu ebokisi.' : 'Count the cash in the box.'}</p>
           ) : difference === 0 ? (
             <div className="bg-secondary/30 border border-secondary p-2.5 rounded-lg flex items-center justify-between text-xs">
               <span className="flex items-center gap-1.5 font-bold text-white">
@@ -183,7 +183,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                 className="underline font-bold text-xs"
                 type="button"
               >
-                {str('Resolve', 'Tereeza')}
+                {str('Resolve', 'Gonjoola')}
               </button>
             </div>
           )}
@@ -202,7 +202,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
             {/* 50k note */}
             <div className="flex items-center justify-between p-2.5 bg-canvas-bg rounded-lg border border-border-line">
               <div>
-                <span className="font-mono font-bold text-xs text-primary block">{str('UGX 50,000 banknote', 'Ekipapula kya UGX 50,000')}</span>
+                <span className="font-mono font-bold text-xs text-primary block">{str('UGX 50,000 banknote', 'Olupapula lwa UGX 50,000')}</span>
                 <span className="text-[10px] text-text-muted font-mono">
                   = UGX {(denom50k * 50000).toLocaleString('en-US')}
                 </span>
@@ -211,7 +211,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setDenom50k((v) => Math.max(0, v - 1))}
-                  aria-label={str('Remove one UGX 50,000 banknote', 'Ggyayo ekipapula kimwe kya UGX 50,000')}
+                  aria-label={str('Remove one UGX 50,000 banknote', 'Ggyako olupapula lwa UGX 50,000 lumu')}
                   className="w-7 h-7 rounded bg-white border border-border-strong text-primary font-bold hover:bg-surface-container"
                 >
                   -
@@ -220,13 +220,13 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                   type="number"
                   value={denom50k}
                   onChange={(e) => setDenom50k(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                   aria-label={str('Number of UGX 50,000 banknotes', "Ennamba y’empapula ez'obuwendo bwa UGX 50,000")}
+                   aria-label={str('Number of UGX 50,000 banknotes', "Omuwendo gw’empapula za UGX 50,000")}
                   className="w-12 text-center font-mono font-bold text-xs bg-white border rounded py-1"
                 />
                 <button
                   type="button"
                   onClick={() => setDenom50k((v) => v + 1)}
-                  aria-label={str('Add one UGX 50,000 banknote', 'Yongera ekipapula kimwe kya UGX 50,000')}
+                  aria-label={str('Add one UGX 50,000 banknote', 'Yongerako olupapula lwa UGX 50,000 lumu')}
                   className="w-7 h-7 rounded bg-white border border-border-strong text-primary font-bold hover:bg-surface-container"
                 >
                   +
@@ -237,7 +237,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
             {/* 20k note */}
             <div className="flex items-center justify-between p-2.5 bg-canvas-bg rounded-lg border border-border-line">
               <div>
-                <span className="font-mono font-bold text-xs text-primary block">{str('UGX 20,000 banknote', 'Ekipapula kya UGX 20,000')}</span>
+                <span className="font-mono font-bold text-xs text-primary block">{str('UGX 20,000 banknote', 'Olupapula lwa UGX 20,000')}</span>
                 <span className="text-[10px] text-text-muted font-mono">
                   = UGX {(denom20k * 20000).toLocaleString('en-US')}
                 </span>
@@ -246,7 +246,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setDenom20k((v) => Math.max(0, v - 1))}
-                  aria-label={str('Remove one UGX 20,000 banknote', 'Ggyayo ekipapula kimwe kya UGX 20,000')}
+                  aria-label={str('Remove one UGX 20,000 banknote', 'Ggyako olupapula lwa UGX 20,000 lumu')}
                   className="w-7 h-7 rounded bg-white border border-border-strong text-primary font-bold hover:bg-surface-container"
                 >
                   -
@@ -255,13 +255,13 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                   type="number"
                   value={denom20k}
                   onChange={(e) => setDenom20k(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                   aria-label={str('Number of UGX 20,000 banknotes', "Ennamba y’empapula ez’obuwendo bwa UGX 20,000")}
+                   aria-label={str('Number of UGX 20,000 banknotes', "Omuwendo gw’empapula za UGX 20,000")}
                   className="w-12 text-center font-mono font-bold text-xs bg-white border rounded py-1"
                 />
                 <button
                   type="button"
                   onClick={() => setDenom20k((v) => v + 1)}
-                  aria-label={str('Add one UGX 20,000 banknote', 'Yongera ekipapula kimwe kya UGX 20,000')}
+                  aria-label={str('Add one UGX 20,000 banknote', 'Yongerako olupapula lwa UGX 20,000 lumu')}
                   className="w-7 h-7 rounded bg-white border border-border-strong text-primary font-bold hover:bg-surface-container"
                 >
                   +
@@ -272,7 +272,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
             {/* 10k note */}
             <div className="flex items-center justify-between p-2.5 bg-canvas-bg rounded-lg border border-border-line">
               <div>
-                <span className="font-mono font-bold text-xs text-primary block">{str('UGX 10,000 banknote', 'Ekipapula kya UGX 10,000')}</span>
+                <span className="font-mono font-bold text-xs text-primary block">{str('UGX 10,000 banknote', 'Olupapula lwa UGX 10,000')}</span>
                 <span className="text-[10px] text-text-muted font-mono">
                   = UGX {(denom10k * 10000).toLocaleString('en-US')}
                 </span>
@@ -281,7 +281,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setDenom10k((v) => Math.max(0, v - 1))}
-                  aria-label={str('Remove one UGX 10,000 banknote', 'Ggyayo ekipapula kimwe kya UGX 10,000')}
+                  aria-label={str('Remove one UGX 10,000 banknote', 'Ggyako olupapula lwa UGX 10,000 lumu')}
                   className="w-7 h-7 rounded bg-white border border-border-strong text-primary font-bold hover:bg-surface-container"
                 >
                   -
@@ -290,13 +290,13 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                   type="number"
                   value={denom10k}
                   onChange={(e) => setDenom10k(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                   aria-label={str('Number of UGX 10,000 banknotes', "Ennamba y’empapula ez’obuwendo bwa UGX 10,000")}
+                   aria-label={str('Number of UGX 10,000 banknotes', "Omuwendo gw’empapula za UGX 10,000")}
                   className="w-12 text-center font-mono font-bold text-xs bg-white border rounded py-1"
                 />
                 <button
                   type="button"
                   onClick={() => setDenom10k((v) => v + 1)}
-                  aria-label={str('Add one UGX 10,000 banknote', 'Yongera ekipapula kimwe kya UGX 10,000')}
+                  aria-label={str('Add one UGX 10,000 banknote', 'Yongerako olupapula lwa UGX 10,000 lumu')}
                   className="w-7 h-7 rounded bg-white border border-border-strong text-primary font-bold hover:bg-surface-container"
                 >
                   +
@@ -317,7 +317,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                   step="1000"
                   value={coins}
                   onChange={(e) => setCoins(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                  aria-label={str('Total value of coins', 'Omugatte gw’ebisente')}
+                  aria-label={str('Total value of coins', 'Omuwendo gw’ebinusu byonna')}
                   className="w-24 text-right font-mono font-bold text-xs bg-white border rounded py-1 px-2"
                 />
               </div>
@@ -333,13 +333,13 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
               {t.meetingClose.custodianSignatures}
             </h3>
             <span className="text-[10px] bg-status-ok-bg text-status-ok-tx px-2 py-0.5 rounded font-bold">
-              {str('VSLA Standard', 'Enkizibu ya VSLA')}
+              {str('VSLA Standard', 'Omutindo gwa VSLA')}
             </span>
           </div>
           <p className="text-xs text-text-muted">
             {str(
               'The box cannot be locked without the physical key turn of all 3 elected keyholders.',
-              'Akasanduuko tekasobola kuggalwa nga abakwasi b’ebisumuluzo batoro abiri tebawakozi okuyoola ebisumuluzo byabwe.'
+              'Ebokisi tesobola kusibwa nga abakwasi b’ebisumuluzo 3 abaalondebwa tebakozesezza bisumuluzo byabwe.'
             )}
           </p>
 
@@ -415,7 +415,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
         {/* PRE-LOCK VERIFICATION CHECKLIST */}
         <section className="bg-surface-card rounded-xl border border-border-strong shadow-[0px_1px_3px_rgba(0,0,0,0.08)] p-4 space-y-2">
           <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
-            {language === 'LU' ? 'Okukakasa nga tonnaggalawo akasanduuko'  : 'Pre-Lock Verification Checklist'}
+            {language === 'LU' ? 'Ebikeberebwa nga temunnasiba'  : 'Pre-Lock Verification Checklist'}
           </h3>
           <div className="space-y-2">
             <label className="flex items-start gap-2.5 p-2 rounded-lg bg-canvas-bg border border-border-line cursor-pointer">
@@ -427,10 +427,10 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
               />
               <div className="text-xs">
                 <span className="font-bold text-on-surface block">
-                  {language === 'LU' ? 'Emitendera 7 gyonna egyakulembedde gikakasiddwa'  : 'All 7 prior steps verified & saved'}
+                  {language === 'LU' ? 'Emitendera 7 gyonna egikulembera gikakasiddwa era giterekeddwa'  : 'All 7 prior steps verified & saved'}
                 </span>
                 <span className="text-[11px] text-text-muted">
-                  {language === 'LU' ? "Okubala abakiise, Emigabo, Enkoba, Okusasula, Ebyewolo."  : 'Attendance, Shares, Welfare, Repayments, Loans.'}
+                  {language === 'LU' ? "Abaliwo, emigabo, obuyambi, okusasula, amabanja."  : 'Attendance, Shares, Welfare, Repayments, Loans.'}
                 </span>
               </div>
             </label>
@@ -444,10 +444,10 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
               />
               <div className="text-xs">
                 <span className="font-bold text-on-surface block">
-                  {language === 'LU' ? 'Akasanduuko kakebeddwa'  : 'Physical box inspected & empty bags removed'}
+                  {language === 'LU' ? 'Ebokisi ekebeddwa, ensawo enjereere ziggiddwamu'  : 'Physical box inspected & empty bags removed'}
                 </span>
                 <span className="text-[11px] text-text-muted">
-                  {language === 'LU' ? 'Kkaada zokka ezzikkirizibwa ne ttereeyi ya ssente bye bisigaddemu.'  : 'Only authorized ledger cards and cash tray remain.'}
+                  {language === 'LU' ? 'Mu bokisi musigaddemu kkaadi ezikkirizibwa ne ttule ya ssente zokka.'  : 'Only authorized ledger cards and cash tray remain.'}
                 </span>
               </div>
             </label>
@@ -466,7 +466,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
               </h4>
               <p className="text-xs text-[#14532d]">
                 {language === 'LU'
-                  ? `Ensimbi ezibaliddwa: UGX ${countedTotal.toLocaleString('en-US')}.`
+                  ? `Ssente ezibaliddwa mu ebokisi UGX ${countedTotal.toLocaleString('en-US')} ziterekeddwa.`
                    : `Box cash balance of UGX ${countedTotal.toLocaleString('en-US')} committed to durable backend storage.`}
               </p>
               <MeetingReceiptsCard
@@ -483,14 +483,14 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                   className="flex-1 py-2.5 bg-secondary text-white font-bold rounded-lg text-xs"
                   type="button"
                 >
-                  {language === 'LU' ? 'Ddayo ku Ddaashboardi'  : 'Return to Dashboard'}
+                  {language === 'LU' ? 'Ddayo awaka'  : 'Return to Dashboard'}
                 </button>
                 <button
                   onClick={() => onNavigate('backup')}
                   className="py-2.5 px-3 bg-surface-card border border-border-strong text-primary font-bold rounded-lg text-xs"
                   type="button"
                 >
-                  {language === 'LU' ? 'Kuuma Kkopi (Backup)'  : 'Export Backup'}
+                  {language === 'LU' ? 'Fulumya backup'  : 'Export Backup'}
                 </button>
               </div>
             </div>
@@ -509,7 +509,7 @@ export const MeetingCloseBoxView: React.FC<MeetingCloseBoxViewProps> = ({
                 <span className="material-symbols-outlined text-sm">warning</span>
                 <span>
                   {language === 'LU'
-                    ? `Kino kijja kusiba Olukuŋŋaana #${meetingNumber} era kikuume omugatte gwa ssente zonna eziri mu sanduuko.`
+                    ? `Kino kijja kuggalawo Olukiiko #${meetingNumber} era kiwandiike ssente eziri mu ebokisi.`
                      : `This will seal Meeting #${meetingNumber} and update total box cash.`}
                 </span>
               </div>

@@ -79,7 +79,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({ isOpen, onClose,
     <div className="fixed inset-0 bg-black/50 z-[60] flex items-end sm:items-center justify-center p-4" onClick={onClose}>
       <div className="w-full max-w-sm bg-white rounded-2xl shadow-2xl p-5 space-y-2.5 max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
-          <h2 className="font-bold text-primary">{str('Register new member', 'Wandiisa omukiise')}</h2>
+          <h2 className="font-bold text-primary">{str('Register new member', 'Wandiika mmemba omupya')}</h2>
           {(nextMemNumber || nextMemberNo) && (
             <span className="text-[10px] font-mono font-bold bg-primary-container text-white px-2 py-1 rounded">
               {nextMemNumber || ''}{nextMemberNo ? ` · #${nextMemberNo}` : ''}
@@ -102,8 +102,8 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({ isOpen, onClose,
               {photoBusy
                 ? '…'
                 : form.photoUrl
-                ? str('Face saved ✓ (tap to retake)', 'Ekifaananyi kikoseddwa ✓')
-                : str('Tap: take face photo', 'Nyiga: kubya ekifaananyi')}
+                ? str('Face saved ✓ (tap to retake)', 'Ekifaananyi kiterekeddwa ✓ (nyiga okukuba ekirala)')
+                : str('Tap: take face photo', 'Nyiga okukuba ekifaananyi')}
             </span>
           </button>
           <input
@@ -116,38 +116,38 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({ isOpen, onClose,
           />
         </div>
          <div className="grid grid-cols-2 gap-2">
-           <input value={form.firstName} onChange={(e) => set('firstName', e.target.value)} placeholder={str('First name', 'Erinya')} className={inputCls} />
-           <input value={form.lastName} onChange={(e) => set('lastName', e.target.value)} placeholder={str('Last name', 'Erinya ly\'ekika')} className={inputCls} />
+           <input value={form.firstName} onChange={(e) => set('firstName', e.target.value)} placeholder={str('First name', 'Erinnya')} className={inputCls} />
+           <input value={form.lastName} onChange={(e) => set('lastName', e.target.value)} placeholder={str('Last name', 'Erinnya ly’ekika')} className={inputCls} />
          </div>
          <div>
-           <label className="text-[11px] font-bold text-text-muted uppercase">{str('Member PIN (4 digits)', 'PIN y\'omukiise (4 digits)')}</label>
+           <label className="text-[11px] font-bold text-text-muted uppercase">{str('Member PIN (4 digits)', 'PIN ya mmemba (nnamba 4)')}</label>
            <input type="password" inputMode="numeric" maxLength={4} value={form.pin} onChange={(e) => set('pin', e.target.value.replace(/\D/g, '').slice(0, 4))} className={`${inputCls} font-mono tracking-[0.35em]`} />
          </div>
         <div className="grid grid-cols-2 gap-2">
-          <input value={form.phone} onChange={(e) => set('phone', e.target.value)} inputMode="tel" placeholder={str('07XX XXX XXX (optional)', '07XX XXX XXX (si kyetaagisa)')} className={inputCls} />
+          <input value={form.phone} onChange={(e) => set('phone', e.target.value)} inputMode="tel" placeholder={str('07XX XXX XXX (optional)', '07XX XXX XXX (si kya buwaze)')} className={inputCls} />
           <select value={form.provider} onChange={(e) => set('provider', e.target.value as 'MTN' | 'Airtel')} className={`${inputCls} bg-white`}>
             <option value="MTN">MTN</option>
             <option value="Airtel">Airtel</option>
           </select>
         </div>
-        <input value={form.nationalId} onChange={(e) => set('nationalId', e.target.value)} placeholder={str('National ID (optional)', 'Endaga muntu')} className={inputCls} />
+        <input value={form.nationalId} onChange={(e) => set('nationalId', e.target.value)} placeholder={str('National ID (optional)', 'Ennamba y’endagamuntu (si ya buwaze)')} className={inputCls} />
         <div className="grid grid-cols-2 gap-2">
-          <input value={form.village} onChange={(e) => set('village', e.target.value)} placeholder={str('Village / zone', 'Ekyalo')} className={inputCls} />
-          <input value={form.business} onChange={(e) => set('business', e.target.value)} placeholder={str('Business', 'Bizinesi')} className={inputCls} />
+          <input value={form.village} onChange={(e) => set('village', e.target.value)} placeholder={str('Village / zone', 'Ekyalo / zooni')} className={inputCls} />
+          <input value={form.business} onChange={(e) => set('business', e.target.value)} placeholder={str('Business', 'Omulimu / bizinensi')} className={inputCls} />
         </div>
-        <p className="text-[11px] font-bold text-text-muted uppercase">{str('Next of kin', 'Ow\'oluganda')}</p>
+        <p className="text-[11px] font-bold text-text-muted uppercase">{str('Next of kin', 'Ow’oluganda asinga okuba okumpi')}</p>
         <div className="grid grid-cols-2 gap-2">
-          <input value={form.kinName} onChange={(e) => set('kinName', e.target.value)} placeholder={str('Kin name', 'Erinya')} className={inputCls} />
+          <input value={form.kinName} onChange={(e) => set('kinName', e.target.value)} placeholder={str('Kin name', 'Erinnya')} className={inputCls} />
           <input value={form.kinPhone} onChange={(e) => set('kinPhone', e.target.value)} inputMode="tel" placeholder="07XX XXX XXX" className={inputCls} />
         </div>
-        <p className="text-[11px] font-bold text-text-muted uppercase">{str('Guarantor (member)', 'Omuyima')}</p>
+        <p className="text-[11px] font-bold text-text-muted uppercase">{str('Guarantor (member)', 'Amweyimirira (mmemba)')}</p>
         <div className="grid grid-cols-2 gap-2">
-          <input value={form.guarantorName} onChange={(e) => set('guarantorName', e.target.value)} placeholder={str('Guarantor name', 'Erinya ly\'omuyima')} className={inputCls} />
+          <input value={form.guarantorName} onChange={(e) => set('guarantorName', e.target.value)} placeholder={str('Guarantor name', 'Erinnya ly’amweyimirira')} className={inputCls} />
           <input value={form.guarantorPhone} onChange={(e) => set('guarantorPhone', e.target.value)} inputMode="tel" placeholder="07XX XXX XXX" className={inputCls} />
         </div>
         {error && <p className="text-[11px] font-bold text-[#B91C1C]">{error}</p>}
         <button type="button" onClick={submit} className="w-full min-h-[48px] bg-secondary text-white rounded-lg font-bold text-sm active:scale-[0.99]">
-          {str('Register member', 'Wandiisa')}
+          {str('Register member', 'Wandiika')}
         </button>
         <button type="button" onClick={onClose} className="w-full min-h-[44px] text-xs font-bold text-text-muted">
           {str('Cancel', 'Sazaamu')}

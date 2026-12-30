@@ -27,14 +27,14 @@ export const KeyStepper: React.FC<KeyStepperProps> = ({
 
   const caption = decided
     ? lu
-      ? 'Ziwuukidwa — ebisumuluzo 2/2'
+      ? 'Zifulumiziddwa — ebisumuluzo 2/2'
       : 'Released — keys 2/2'
     : firstBy
       ? lu
-        ? `1/2 — ${firstBy}; lindiriza omukulu omulala`
+        ? `1/2 — ${firstBy}; tulinze omukungu omulala`
         : `1/2 — ${firstBy}; waiting for a different officer`
       : lu
-        ? 'Tewali bisumuluzo — abakulu babiri ba kikulu'
+        ? 'Tewali kisumuluzo — kyetaagisa abakungu babiri'
         : 'No keys yet — two officers needed';
 
   return (

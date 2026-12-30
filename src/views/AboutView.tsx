@@ -19,14 +19,14 @@ export const AboutView: React.FC<AboutViewProps> = ({
   groupName = 'Bakwata Savings Group',
 }) => {
   const str = (en: string, lu: string) => language === 'LU' ? lu : en;
-  const displayGroupName = groupName === 'Savings Group' ? str('Savings Group', 'Ekibiina ky’ensimbi') : groupName;
+  const displayGroupName = groupName === 'Savings Group' ? str('Savings Group', 'Ekibiina eky’okutereka') : groupName;
 
   const features = [
-    { icon: 'menu_book', t: str('Digital passbooks for every saver', 'Ppaasibuku ez’ekikino za buli mukiise') },
-    { icon: 'lock', t: str('3-key strongbox reconciliation', 'Okubala ssente mu sanduuko esibwa n’ebisumuluzo 3') },
-    { icon: 'payments', t: str('Loans, welfare grants & fines', 'Ebyewolo, obuyambi n’engassi') },
-    { icon: 'cloud_sync', t: str('Offline-first with safe backups', 'Kikola nga t tekintaneeti era kikwata kkopi ezilondedde') },
-    { icon: 'receipt_long', t: str('Receipts, reports & full audit trail', 'Risiti, lipoota n’olukyalo lwa kikola') },
+    { icon: 'menu_book', t: str('Digital passbooks for every saver', 'Obutabo bwa buli atereka ku ssimu') },
+    { icon: 'lock', t: str('3-key strongbox reconciliation', 'Okubala ssente mu ebokisi esibwa n’ebisumuluzo 3') },
+    { icon: 'payments', t: str('Loans, welfare grants & fines', 'Amabanja, obuyambi n’engassi') },
+    { icon: 'cloud_sync', t: str('Offline-first with safe backups', 'Kikola awatali yintaneeti era kirina backup') },
+    { icon: 'receipt_long', t: str('Receipts, reports & full audit trail', 'Lisiiti, lipoota n’ebyafaayo bya buli ekikoleddwa') },
     { icon: 'translate', t: str('English & Luganda', 'Oluzungu n’Oluganda') },
   ];
 
@@ -37,7 +37,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
            onClick={() => onNavigate('home')}
            className="w-9 h-9 rounded-lg bg-surface-card border border-border-strong flex items-center justify-center text-primary active:scale-95 transition"
            type="button"
-           aria-label={str('Back', 'Ddayo emabega')}
+           aria-label={str('Back', 'Ddayo')}
          >
           <span className="material-symbols-outlined text-lg">arrow_back</span>
         </button>
@@ -52,10 +52,10 @@ export const AboutView: React.FC<AboutViewProps> = ({
           <span className="material-symbols-outlined text-[140px]">account_balance</span>
         </div>
         <p className="text-xs uppercase tracking-wider text-primary-fixed font-bold">
-           {str('The digital strongbox for village savings', 'Isanduuko y’abali eky’ekikino')}
+           {str('The digital strongbox for village savings', 'Ebokisi y’eby’okutereka ku kyalo, ku ssimu')}
         </p>
         <p className="text-sm mt-1.5 leading-relaxed text-white/90">
-           {str('Built with Kampala savings groups: stamp shares, approve loans, seal the box with 3 keys — all from one phone, even offline.', 'Kyakolebwa n’ebibiina by’e Kampala: teeka sitamu, kkiriza ebyewolo, siba sanduuko n’ebisumuluzo 3 — byonna ku ssimu emu, wadde nga t tekintaneeti.')}
+           {str('Built with Kampala savings groups: stamp shares, approve loans, seal the box with 3 keys — all from one phone, even offline.', 'Yakolebwa wamu n’ebibiina by’e Kampala: kuba sitampu ku migabo, kkiriza amabanja, siba ebokisi n’ebisumuluzo 3 — byonna ku ssimu emu, ne bwe wataba yintaneeti.')}
         </p>
       </section>
 
@@ -75,14 +75,14 @@ export const AboutView: React.FC<AboutViewProps> = ({
           {str('Install on your phone', 'Teeka ku ssimu yo')}
         </h3>
         <p className="text-xs text-text-muted leading-relaxed">
-           {str('Android (Chrome): menu ⋮ → Add to Home Screen. iPhone (Safari): Share → Add to Home Screen. It then opens full-screen and works offline.', 'Android (Chrome): menyu ⋮ → Add to Home Screen. iPhone (Safari): Share → Add to Home Screen. Nga ozi gekyikola, poroguramu gumba ekisoboka okwolesa n’okukola nga t tekintaneeti.')}
+           {str('Android (Chrome): menu ⋮ → Add to Home Screen. iPhone (Safari): Share → Add to Home Screen. It then opens full-screen and works offline.', 'Android (Chrome): menu ⋮ → Add to Home Screen. iPhone (Safari): Share → Add to Home Screen. Olwo egguka ku lutimbe lwonna era ekola awatali yintaneeti.')}
         </p>
         <button
           type="button"
           onClick={() => onNavigate('legal')}
           className="w-full min-h-[44px] text-xs font-bold text-primary underline"
         >
-           {str('Read Terms, Privacy & Constitution', 'Soma amateeka, ebikwata ku kyama n’ensemateeka')}
+           {str('Read Terms, Privacy & Constitution', 'Soma Amateeka, Eby’ekyama ne Ssemateeka')}
         </button>
       </section>
 

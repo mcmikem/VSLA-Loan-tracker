@@ -20,12 +20,12 @@ const iconFor = (kind: AppNotification['kind']): string => {
 
 const labelFor = (kind: AppNotification['kind'], language: Language): string => {
   if (language === 'LU') {
-    if (kind === 'loan_request') return 'Ebisanyizo by\'ekyewolo';
-    if (kind === 'welfare') return 'Ebisanyizo by\'obuyambi';
-    if (kind === 'approval_code') return 'Koodi y\'okukkiriza';
-    if (kind === 'payout') return 'Kuzingo kukikwatala';
-    if (kind === 'rejection') return 'Okusaba kuganyiddwa';
-    return 'Ebisanyizo by\'okukkiriza';
+    if (kind === 'loan_request') return 'Okusaba ebbanja';
+    if (kind === 'welfare') return 'Okusaba obuyambi';
+    if (kind === 'approval_code') return 'Koodi y’okukkiriza';
+    if (kind === 'payout') return 'Okusasula kukakasiddwa';
+    if (kind === 'rejection') return 'Okusaba kugaaniddwa';
+    return 'Ebikwata ku kukkiriza';
   }
   if (kind === 'loan_request') return 'Loan request';
   if (kind === 'welfare') return 'Welfare request';
@@ -37,12 +37,12 @@ const labelFor = (kind: AppNotification['kind'], language: Language): string => 
 
 const bodyFor = (kind: AppNotification['kind'], language: Language): string => {
   if (language !== 'LU') return '';
-  if (kind === 'loan_request') return 'Ebisanyizo bikusindikwa abakozesa abiri.';
-  if (kind === 'welfare') return 'Ebisanyizo by\'obuyambi bisindikwa abakozesa.';
-  if (kind === 'approval_code') return 'Koodi esobola okukozesebwa mu kuki kya 1/2.';
-  if (kind === 'payout') return 'Ssente zo zatumidwa era zikakasseetwa.';
-  if (kind === 'rejection') return 'Ebisanyizo byaganyiddwa. Buuza omuwandiisi w\'ekibiina.';
-  return 'Ebisanyizo bikikwatala; soma ebyafaayo.';
+  if (kind === 'loan_request') return 'Kyetaagisa abakungu babiri okukkiriza.';
+  if (kind === 'welfare') return 'Okusaba obuyambi kulinze abakungu.';
+  if (kind === 'approval_code') return 'Koodi eno ekozesebwa ng’ekisumuluzo.';
+  if (kind === 'payout') return 'Ssente zo zikakasiddwa.';
+  if (kind === 'rejection') return 'Okusaba kugaaniddwa. Buuza Omuwandiisi w’ekibiina.';
+  return 'Waliwo ekikyuse; soma ebisingawo.';
 };
 
 export const NotificationsView: React.FC<NotificationsViewProps> = ({
@@ -54,9 +54,9 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
   onOpen,
 }) => {
   const isMember = currentUser.role === 'member';
-  const title = language === 'LU' ? 'Ebizibu' : 'Notifications';
-  const empty = language === 'LU' ? 'Tewali ebisanyizo.' : 'No notifications yet.';
-  const markAll = language === 'LU' ? 'Soma byonna' : 'Mark all read';
+  const title = language === 'LU' ? 'Amawulire' : 'Notifications';
+  const empty = language === 'LU' ? 'Tewali mawulire.' : 'No notifications yet.';
+  const markAll = language === 'LU' ? 'Teeka byonna nti bisomeddwa' : 'Mark all read';
 
   return (
     <main className="w-full max-w-lg mx-auto px-4 pt-4 flex-1 space-y-4 pb-12">
@@ -78,7 +78,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
         </div>
         <p className="text-xs text-text-muted mt-2">
           {language === 'LU'
-            ? 'Ebisanyizo biri ku kibiina kyo era nga bwa kukkirizibwa.'
+            ? 'Amawulire ga kibiina kino era galabibwa akawunti eyingidde.'
             : 'Updates stay with this savings group and follow the signed-in account.'}
         </p>
       </section>
@@ -88,7 +88,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
           <span className="material-symbols-outlined text-4xl text-secondary">notifications_off</span>
           <h2 className="font-bold text-primary">{empty}</h2>
           <p className="text-xs text-text-muted">
-            {language === 'LU' ? 'Ebisanyizo bishja okulabika oluvannyuma lw\'ekikolo.' : 'New updates will appear here after a group action.'}
+            {language === 'LU' ? 'Amawulire amapya gajja kulabika wano nga waliwo ekikoleddwa mu kibiina.' : 'New updates will appear here after a group action.'}
           </p>
         </section>
       ) : (
@@ -111,7 +111,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2">
                   <span className="text-[10px] font-bold uppercase tracking-wide text-text-muted">{labelFor(notification.kind, language)}</span>
-                  {!notification.read && <span className="w-2 h-2 rounded-full bg-secondary" aria-label={language === 'LU' ? 'Tewali kisomero' : 'Unread'} />}
+                  {!notification.read && <span className="w-2 h-2 rounded-full bg-secondary" aria-label={language === 'LU' ? 'Tebisomeddwa' : 'Unread'} />}
                 </span>
                 <span className="block font-bold text-sm text-primary mt-1">
                   {language === 'LU' ? labelFor(notification.kind, language) : notification.title}
@@ -138,10 +138,10 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
       >
         {isMember
           ? language === 'LU'
-             ? 'Ggulawo ppaasibuku lyaffe'
+             ? 'Ggulawo akatabo kange'
             : 'Open my passbook'
           : language === 'LU'
-             ? 'Ggulawo ebisanyizo by\'okukkiriza'
+             ? 'Ggulawo ebirindirira'
             : 'Open approvals'}
       </button>
     </main>

@@ -63,7 +63,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
       if (cancelled || settledRef.current) return;
       settledRef.current = true;
       setStatus('confirmed');
-      if (momoMode === 'live' || isPractice) onSuccessTransaction?.(numericAmt, language === 'LU' ? `${purpose} ku ${memberName}` : `${purpose} for ${memberName}`);
+      if (momoMode === 'live' || isPractice) onSuccessTransaction?.(numericAmt, language === 'LU' ? `${purpose} — ${memberName}` : `${purpose} for ${memberName}`);
     };
 
     if (momoMode === 'sandbox') {
@@ -88,7 +88,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
           else if (data.status === 'failed') {
             setMomoError(
               language === 'LU'
-                ? 'Olunaku lw’okukwatagana nsimbi n’umulimu ntolwaliragala oba ngakaba. Tewali nsimbi nga zigibiddwa.'
+                ? 'Okusaba kwa MoMo kugaaniddwa oba kuweddeko. Tewali ssente ziggiddwako.'
                 : 'The mobile-money request was declined or expired. No money was taken.'
             );
             setStatus('failed');
@@ -102,7 +102,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
           if (prev <= 1) {
             setMomoError(
               language === 'LU'
-                ? 'Tewali kkakaseera mu kaseera 60. Kebera essimu y’omukiise nga otandika okudiddwa.'
+                ? 'Tewali kukakasa kutuuse mu sikonda 60. Kebera essimu ya mmemba nga tonnaddamu.'
                 : 'No confirmation arrived within 60 seconds. Check the member phone before retrying.'
             );
             setStatus('failed');
@@ -126,7 +126,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
     if (!memberName.trim() || phoneNumber.replace(/\D/g, '').length < 9 || numericAmount <= 0 || !purpose.trim()) {
       setMomoError(
         language === 'LU'
-          ? 'Yingiza erinnya ly’omukiise, namba ya simu, ensonga n’ensimbi ezikwata ku ziba.'
+          ? 'Wandiika erinnya lya mmemba, ennamba y’essimu, ensonga n’omuwendo.'
           : 'Enter the member name, phone number, purpose, and amount.'
       );
       setStatus('idle');
@@ -148,7 +148,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
         if (!res.ok || !data.success) {
           throw new Error(
             language === 'LU'
-              ? 'Olunaku lwa MoMo lwalwako. Tewali nsimbi nga zigibiddwa.'
+              ? data.error || 'Okusaba kwa MoMo kulemereddwa. Tewali ssente ziggiddwako.'
               : data.error || 'MoMo request failed. No money was taken.'
           );
         }
@@ -165,7 +165,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
       .catch((error: Error) => {
         setMomoError(
           language === 'LU'
-            ? 'Olunaku lwa MoMo lwalwako. Tewali nsimbi nga zigibiddwa.'
+            ? error.message || 'Okusaba kwa MoMo kulemereddwa. Tewali ssente ziggiddwako.'
             : error.message || 'MoMo request failed. No money was taken.'
         );
         setStatus('failed');
@@ -184,7 +184,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
   const canSend = memberName.trim().length > 0 && phoneNumber.replace(/\D/g, '').length >= 9 && (parseInt(amount.replace(/,/g, ''), 10) || 0) > 0 && purpose.trim().length > 0;
   const approvalMessage =
     language === 'LU'
-      ? `Muzize ensimbi yo UGX ${amount} wano: ${redirectUrl || ''}`
+      ? `Kakasa okusasula kwo UGX ${amount} wano: ${redirectUrl || ''}`
       : `Approve your payment of UGX ${amount} here: ${redirectUrl || ''}`;
 
   return (
@@ -202,10 +202,10 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
           </button>
           <div>
             <h1 className="text-headline-md font-headline-md text-primary font-bold">
-              {language === 'LU' ? 'Sindika MoMo' : 'Send MoMo'}
+              {language === 'LU' ? 'Weereza MoMo' : 'Send MoMo'}
             </h1>
             <p className="text-xs text-text-muted">
-              {str('Send Mobile Money Collection Prompt', 'Sindika obujjukiza bwo kufuna ensimbi n’umulimu')}
+              {str('Send Mobile Money Collection Prompt', 'Weereza okusaba ssente ku MoMo')}
             </p>
           </div>
         </div>
@@ -224,7 +224,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
       {/* Network & Recipient Selector Card */}
       <section className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-3">
         <label className="text-xs font-bold text-primary block uppercase tracking-wider">
-          {str('Recipient Telecom Network', 'Ettembeko ly’omukiise mu nsi y’olumuliro')}
+          {str('Recipient Telecom Network', 'Kkampuni y’essimu ya mmemba')}
         </label>
 
         {/* Network Radios */}
@@ -243,7 +243,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
             </div>
             <div className="text-left">
               <span className="font-bold text-sm text-primary block">MTN MoMo</span>
-              <span className="text-[11px] text-text-muted">{str('*165# Prompt', 'Koodi ya USSD *165#')}</span>
+              <span className="text-[11px] text-text-muted">{str('*165# Prompt', 'Koodi *165#')}</span>
             </div>
           </button>
 
@@ -261,21 +261,21 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
             </div>
             <div className="text-left">
               <span className="font-bold text-sm text-primary block">Airtel Money</span>
-              <span className="text-[11px] text-text-muted">{str('*185# Prompt', 'Koodi ya USSD *185#')}</span>
+              <span className="text-[11px] text-text-muted">{str('*185# Prompt', 'Koodi *185#')}</span>
             </div>
           </button>
         </div>
 
         {/* Member Input */}
         <div>
-          <label className="text-xs font-semibold text-text-muted block mb-1">{str('Member Name & Number', 'Erinnya n’Nnamba y’omukiise')}</label>
+          <label className="text-xs font-semibold text-text-muted block mb-1">{str('Member Name & Number', 'Erinnya n’ennamba ya mmemba')}</label>
           <div className="grid grid-cols-3 gap-2">
             <input
               type="text"
               value={memberName}
               placeholder={str('Member name', 'Erinnya')}
               onChange={(e) => setMemberName(e.target.value)}
-              aria-label={str('Member name', 'Erinnya ly’omukiise')}
+              aria-label={str('Member name', 'Erinnya lya mmemba')}
               className="col-span-2 py-2 px-3 bg-canvas-bg border border-border-strong rounded-lg text-sm text-primary font-semibold"
             />
             <input
@@ -283,7 +283,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
               value={phoneNumber}
               placeholder="07XX XXX XXX"
               onChange={(e) => setPhoneNumber(e.target.value)}
-              aria-label={str('Member phone number', 'Namba ya simu y’omukiise')}
+              aria-label={str('Member phone number', 'Ennamba y’essimu ya mmemba')}
               className="py-2 px-3 bg-canvas-bg border border-border-strong rounded-lg text-xs font-mono text-primary font-bold text-center"
             />
           </div>
@@ -293,14 +293,14 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
       {/* Purpose & Amount */}
       <section className="bg-surface-card border border-border-line rounded-xl p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)] space-y-3">
         <label className="text-xs font-bold text-primary block uppercase tracking-wider">
-          {str('Transaction Purpose (Ensonga)', 'Ensonga y’ebuzibaa')}
+          {str('Transaction Purpose (Ensonga)', 'Ensonga y’okusasula')}
         </label>
         <div className="grid grid-cols-2 gap-2 text-xs">
           {[
-            { en: 'Share Purchase (Okugula Emigabo)', lu: 'Okugula emigabo' },
-            { en: 'Loan Repayment (Okusasula Ebanja)', lu: 'Okusasula ebanja' },
-            { en: "Welfare Contrib. (Enkoba y'Obuyambi)", lu: 'Enkoba y’obuyambi' },
-            { en: "Late Fine (Omusango gw'Okukerewa)", lu: 'Omusango gw’okukerewa' },
+            { en: 'Okugula emigabo (Share Purchase)', lu: 'Okugula emigabo' },
+            { en: 'Okusasula ebbanja (Loan Repayment)', lu: 'Okusasula ebbanja' },
+            { en: "Obuyambi (Welfare)", lu: 'Obuyambi' },
+            { en: "Engassi y’obukeerewu (Late Fine)", lu: 'Engassi y’obukeerewu' },
           ].map((purp) => {
             const label = language === 'LU' ? purp.lu : purp.en;
             return (
@@ -323,7 +323,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
         {/* Amount */}
         <div className="pt-2 border-t border-border-line">
           <div className="flex items-center justify-between mb-1">
-            <label className="text-xs font-bold text-primary">{str('Amount to Push (UGX)', 'Ensimbi ezikusindikwa (UGX)')}</label>
+            <label className="text-xs font-bold text-primary">{str('Amount to Push (UGX)', 'Ssente ezisabibwa (UGX)')}</label>
             <div className="flex gap-1">
               {['10,000', '20,000', '50,000', '100,000'].map((val) => (
                 <button
@@ -346,7 +346,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
               type="text"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              aria-label={str('Amount in UGX', 'Ensimbi mu UGX')}
+              aria-label={str('Amount in UGX', 'Omuwendo mu UGX')}
               className="w-full py-2.5 px-3 text-headline-md font-mono font-bold text-primary border-0 focus:ring-0"
             />
           </div>
@@ -355,7 +355,7 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
           <p className="text-[11px] text-text-muted bg-canvas-bg border border-border-line rounded-lg p-2 mt-2">
             {language === 'LU' ? (
               <>
-                Okuyogerako kwa {network}: kikomo UGX {estimateMoMoFee(parseInt(amount.replace(/,/g, ''), 10) || 0, network).toLocaleString()} · omukiise alaba kikomo UGX {netAfterFee(parseInt(amount.replace(/,/g, ''), 10) || 0, network).toLocaleString()}. Ssente za mu kukwata = engassi 0.
+                Ekisale kya {network} kiteeberezebwa: UGX {estimateMoMoFee(parseInt(amount.replace(/,/g, ''), 10) || 0, network).toLocaleString()} · mmemba afuna nga UGX {netAfterFee(parseInt(amount.replace(/,/g, ''), 10) || 0, network).toLocaleString()}. Ssente enkalu = tewali kisale.
               </>
             ) : (
               <>
@@ -379,13 +379,13 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
               <div>
                 <h3 className="font-bold text-amber-900 text-sm">
                   {momoMode === 'live'
-                    ? str('Live MoMo Prompt Sent', 'Koodi ya MoMo esindiddwa mu LIVE')
-                    : str('USSD Push Sent to Member Phone', 'Koodi ya USSD esindiddwa ku ssimu y’omukiise')}
+                    ? str('Live MoMo Prompt Sent', 'Okusaba kwa MoMo kuweerezeddwa')
+                    : str('USSD Push Sent to Member Phone', 'Okusaba kuweerezeddwa ku ssimu ya mmemba')}
                 </h3>
                 <p className="text-xs text-amber-800">
                   {momoMode === 'live'
-                    ? str(`Waiting for ${memberName} to approve the prompt on their phone...`, `Tulindiriza ${memberName} okukkiriza koodi ku ssimu ye...`)
-                    : str(`Waiting for ${memberName} to enter Mobile Money PIN...`, `Tulindiriza ${memberName} okuyingiza PIN ya nsimbi...`)}
+                    ? str(`Waiting for ${memberName} to approve the prompt on their phone...`, `Tulindirira ${memberName} akkirize ku ssimu ye...`)
+                    : str(`Waiting for ${memberName} to enter Mobile Money PIN...`, `Tulindirira ${memberName} ayingize PIN ya Mobile Money...`)}
                 </p>
               </div>
             </div>
@@ -396,18 +396,18 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
 
           {momoMode === 'live' ? (
             <div className="bg-white/80 rounded-lg p-3 text-xs text-amber-900 border border-amber-200 space-y-1">
-              <p className="font-bold">{str('Ask the member to approve the prompt on their phone.', 'Buuliza omukiise okukkiriza koodi ku ssimu ye.')}</p>
-              <p className="font-mono text-[11px] break-all">{str('Reference:', 'Kikwatagana:')} {providerTransactionId || txnId}</p>
-              <p className="text-[11px]">{str('The ledger updates only after the provider confirms payment.', 'Ekitabo kikikora buli ng’ebanga provider ekakwatagana n’okutuddwa kw’ensimbi.')}</p>
+              <p className="font-bold">{str('Ask the member to approve the prompt on their phone.', 'Saba mmemba akkirize ku ssimu ye.')}</p>
+              <p className="font-mono text-[11px] break-all">{str('Reference:', 'Nnamba y’ensimbi:')} {providerTransactionId || txnId}</p>
+              <p className="text-[11px]">{str('The ledger updates only after the provider confirms payment.', 'Ekitabo kiwandiikibwamu nga kkampuni emaze kukakasa nti ssente zisasuliddwa.')}</p>
               {redirectUrl && (
                 <div className="pt-1 space-y-1.5">
-                  <p className="font-bold text-[11px]">{str('Member can\'t find the prompt? Send the approval link:', 'Omukiise tasobola kulaba koodi? Sendera olunyene lokukkiriza:')}</p>
+                  <p className="font-bold text-[11px]">{str('Member can\'t find the prompt? Send the approval link:', 'Mmemba talaba kusaba? Muweereze linki y’okukkiriza:')}</p>
                   <div className="grid grid-cols-2 gap-1.5">
                     <a
                       href={`sms:${phoneNumber.replace(/\s/g, '')}?body=${encodeURIComponent(approvalMessage)}`}
                       className="py-2 bg-primary-container text-white rounded-lg font-bold text-[11px] flex items-center justify-center gap-1 active:scale-95"
                     >
-                      <span className="material-symbols-outlined text-[16px]" aria-hidden="true">sms</span> {str('SMS link', 'Olunyene lwa SMS')}
+                      <span className="material-symbols-outlined text-[16px]" aria-hidden="true">sms</span> {str('SMS link', 'Linki ku SMS')}
                     </a>
                     <a
                       href={`https://wa.me/?text=${encodeURIComponent(approvalMessage)}`}
@@ -423,22 +423,22 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
             </div>
           ) : (
             <div className="bg-[#1E293B] text-white rounded-lg p-3 font-mono text-xs space-y-1 shadow-inner">
-              <p className="text-yellow-400 font-bold">{str(`${network} MoMo Payment Request:`, `Olunaku lwa MoMo lwa ${network}:`)}</p>
-              <p>{str(`Pay UGX ${amount} to ${groupName}?`, `Ssa UGX ${amount} eri ${groupName}?`)}</p>
+              <p className="text-yellow-400 font-bold">{str(`${network} MoMo Payment Request:`, `Okusaba ssente kwa ${network} MoMo:`)}</p>
+              <p>{str(`Pay UGX ${amount} to ${groupName}?`, `Osasule ${groupName} UGX ${amount}?`)}</p>
               <p className="text-slate-400">Ref: {purpose.split(' ')[0]}</p>
               <div className="flex items-center justify-between pt-1 border-t border-slate-700 text-[11px]">
-                <span className="text-emerald-400">{str('1. Enter PIN to Authorize', '1. Yingiza PIN okukyazza')}</span>
+                <span className="text-emerald-400">{str('1. Enter PIN to Authorize', '1. Yingiza PIN okakase')}</span>
                 <button
                   onClick={() => {
                     if (settledRef.current) return;
                     settledRef.current = true;
                     setStatus('confirmed');
                     const numericAmt = parseInt(amount.replace(/,/g, ''), 10) || 0;
-                    if (isPractice) onSuccessTransaction?.(numericAmt, language === 'LU' ? `${purpose} ku ${memberName}` : `${purpose} for ${memberName}`);
+                    if (isPractice) onSuccessTransaction?.(numericAmt, language === 'LU' ? `${purpose} — ${memberName}` : `${purpose} for ${memberName}`);
                   }}
                   className="bg-emerald-600 hover:bg-emerald-500 text-white px-2 py-0.5 rounded font-bold"
                 >
-                  {str('Simulate PIN Entry (Instant)', 'Yingiza PIN (mangu nga kikolo)')}
+                  {str('Simulate PIN Entry (Instant)', 'Gezesa okuyingiza PIN (amangu)')}
                 </button>
               </div>
             </div>
@@ -451,12 +451,12 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
           <div className="flex items-start gap-3">
             <span className="material-symbols-outlined text-red-700 text-2xl" aria-hidden="true">error</span>
             <div>
-              <h3 className="font-bold text-red-900 text-sm">{str('MoMo collection not confirmed', 'Okufuna ssente mu MoMo tekwakazikidwa')}</h3>
-              <p className="text-xs text-red-800">{momoError || str('No money was taken. Check the phone and try again.', 'Tewali nsimbi nga zigibiddwa. Kebera ssimu oluwo geroke ukaddayo.')}</p>
+              <h3 className="font-bold text-red-900 text-sm">{str('MoMo collection not confirmed', 'Okusasula ku MoMo tekukakasiddwa')}</h3>
+              <p className="text-xs text-red-800">{momoError || str('No money was taken. Check the phone and try again.', 'Tewali ssente ziggiddwako. Kebera essimu ogezeeko nate.')}</p>
             </div>
           </div>
           <button type="button" onClick={handleReset} className="w-full py-2.5 bg-white border border-red-300 text-red-900 text-xs font-bold rounded-lg">
-            {str('Try Again', 'Geroke ukaddayo')}
+            {str('Try Again', 'Gezaako nate')}
           </button>
         </section>
       )}
@@ -468,11 +468,11 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
               <span className="material-symbols-outlined text-2xl" aria-hidden="true">check</span>
             </div>
             <div>
-              <h3 className="font-bold text-status-ok-tx text-base">{str('MoMo Transaction Confirmed!', 'Ebuzibaa bwa MoMo bwakwataganyiddwa!')}</h3>
+              <h3 className="font-bold text-status-ok-tx text-base">{str('MoMo Transaction Confirmed!', 'Okusasula ku MoMo kukakasiddwa!')}</h3>
               <p className="text-xs text-emerald-800">
                 {str(
                   momoMode === 'live' || isPractice ? `UGX ${amount} added to the ${groupName} MoMo balance.` : 'Simulation only. Nothing was added to your records.',
-                  momoMode === 'live' || isPractice ? `UGX ${amount} zigatiddwa ku MoMo ya ${groupName}.` : 'Kugezaako bugezi. Tewali kiwandiikiddwa.'
+                  momoMode === 'live' || isPractice ? `UGX ${amount} zigattiddwa ku ssente za MoMo ez’ekibiina ${groupName}.` : 'Kugezesa bugezesa. Tewali kiwandiikiddwa.'
                 )}
               </p>
             </div>
@@ -486,13 +486,13 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
               onClick={() => onNavigate('member_passbook')}
               className="flex-1 py-2.5 bg-secondary text-white text-xs font-bold rounded-lg"
             >
-              {str('View in Passbook', 'Laba mu Ppaasibuku')}
+              {str('View in Passbook', 'Laba mu katabo')}
             </button>
             <button
               onClick={handleReset}
               className="py-2.5 px-4 bg-white border border-border-strong text-primary text-xs font-semibold rounded-lg"
             >
-              {str('New Push', 'Sindika oluya')}
+              {str('New Push', 'Saba nate')}
             </button>
           </div>
         </section>
@@ -509,10 +509,10 @@ export const MoMoPushView: React.FC<MoMoPushViewProps> = ({
           <span className="material-symbols-outlined text-xl" aria-hidden="true">send_to_mobile</span>
           <span>
             {status === 'pushing'
-              ? str('Contacting MoMo…', 'Tunagana ne MoMo…')
+              ? str('Contacting MoMo…', 'Tutuukirira MoMo…')
               : str(
                   `Send MoMo Push Prompt (${network === 'MTN' ? '*165#' : '*185#'})`,
-                  `Sindika koodi ya MoMo (${network === 'MTN' ? '*165#' : '*185#'})`
+                  `Weereza okusaba kwa MoMo (${network === 'MTN' ? '*165#' : '*185#'})`
                 )}
           </span>
         </button>

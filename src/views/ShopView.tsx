@@ -150,8 +150,8 @@ export const ShopView: React.FC<ShopViewProps> = ({
             <span className="material-symbols-outlined text-lg">arrow_back</span>
           </button>
           <div>
-             <h1 className="font-bold text-primary flex items-center gap-1">{str('Group Shop', 'Kaduuka k\'ekibiina')} <InfoTip language={language} label={str('About the shop', 'Kikwata kaduuka')}>{str('Products with photos are easier to recognise. Members contact sellers directly; officers manage group stock.', 'Ebizibu ebirina ebifaananyi bya kuyimiriza. Abakiise bateeku mu bazoola; abakozesa bakola ebyamaguzi by’ekibiina.')}</InfoTip></h1>
-            <p className="text-xs text-text-muted">{str('Stock, sales & profit back to the loan fund', "Magoba gadde mu ssente z'ebyewolo")}</p>
+             <h1 className="font-bold text-primary flex items-center gap-1">{str('Group Shop', 'Edduuka ly’ekibiina')} <InfoTip language={language} label={str('About the shop', 'Ebikwata ku dduuka')}>{str('Products with photos are easier to recognise. Members contact sellers directly; officers manage group stock.', 'Ebintu ebiriko ebifaananyi bitegeerekeka mangu. Bammemba bakwatagana n’abatunzi butereevu; abakungu be balabirira ebintu by’ekibiina.')}</InfoTip></h1>
+            <p className="text-xs text-text-muted">{str('Stock, sales & profit back to the loan fund', "Ebintu, ebitundiddwa n’amagoba agadda mu ssente z’amabanja")}</p>
           </div>
         </div>
         <button
@@ -166,11 +166,11 @@ export const ShopView: React.FC<ShopViewProps> = ({
       <div className="flex bg-white p-1 rounded-xl border border-[#CBD5E1] text-xs font-bold">
         {canManageGroupStock && (
           <button type="button" onClick={() => switchTab('group')} className={`flex-1 py-2 rounded-lg transition ${tab === 'group' ? 'bg-primary-container text-white' : 'text-text-muted'}`}>
-            {str('Group stock', "Ebyamaguzi by'ekibiina")}
+            {str('Group stock', "Ebintu by’ekibiina")}
           </button>
         )}
         <button type="button" onClick={() => switchTab('member')} className={`flex-1 py-2 rounded-lg transition ${tab === 'member' ? 'bg-primary-container text-white' : 'text-text-muted'}`}>
-          {str('Member businesses', "Bizinesi z'abakiise")}
+          {str('Member businesses', "Bizinensi za bammemba")}
         </button>
       </div>
 
@@ -178,7 +178,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
         <section className="bg-white rounded-xl border-2 border-primary p-4 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-primary">
-              {tab === 'group' ? str('Buy stock for the group', 'Gula ebintu by\'ekibiina') : str('List a member business', 'Wandiisa bizinesi')}
+              {tab === 'group' ? str('Buy stock for the group', 'Gulira ekibiina ebintu') : str('List a member business', 'Wandiika bizinensi ya mmemba')}
             </h3>
             <span className="font-mono text-xs font-bold text-text-muted">{addStep + 1}/3</span>
           </div>
@@ -193,7 +193,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
             <div className="space-y-2">
               <label className="text-sm font-bold text-primary block">
                 {tab === 'member' && form.kind === 'service'
-                  ? str('What service do you offer?', 'Omulembe ki gw\'olina?')
+                  ? str('What service do you offer?', 'Okola mulimu ki?')
                   : str('What are you selling?', 'Otunda ki?')}
               </label>
               {tab === 'member' && (
@@ -205,7 +205,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                       onClick={() => setForm({ ...form, kind: k, unit: k === 'service' ? 'session' : 'pcs' })}
                       className={`flex-1 min-h-[48px] rounded-lg text-sm font-bold border ${form.kind === k ? 'bg-primary text-white' : 'bg-white border-border-line'}`}
                     >
-                      {k === 'product' ? str('Product', 'Ekintu') : str('Service', 'Omulembe')}
+                      {k === 'product' ? str('Product', 'Kintu') : str('Service', 'Mulimu')}
                     </button>
                   ))}
                 </div>
@@ -213,7 +213,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
               <input
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder={tab === 'member' && form.kind === 'service' ? str('e.g. Tailoring, Bodaboda', 'e.g. kutunga, bodaboda') : str('e.g. Maize flour', 'e.g. kasava')}
+                placeholder={tab === 'member' && form.kind === 'service' ? str('e.g. Tailoring, Bodaboda', 'okugeza: Kutunga, Bodaboda') : str('e.g. Maize flour', 'okugeza: Obuwunga bwa kasooli')}
                 className="w-full min-h-[52px] border-2 border-primary rounded-lg px-3 text-base"
               />
               <div className="flex items-center gap-3 rounded-lg border border-dashed border-[#CBD5E1] p-2.5">
@@ -229,7 +229,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                   onClick={() => imageRef.current?.click()}
                   className="min-h-[44px] px-3 rounded-lg bg-canvas-bg border border-[#CBD5E1] text-primary text-xs font-bold"
                 >
-                  {form.imageUrl ? str('Change photo', 'Sensa ekifaananyi') : str('Add photo', 'Yongera ekifaananyi')}
+                  {form.imageUrl ? str('Change photo', 'Kyusa ekifaananyi') : str('Add photo', 'Yongerako ekifaananyi')}
                 </button>
                 <input ref={imageRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => pickImage(e.target.files?.[0])} />
               </div>
@@ -248,7 +248,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
           {addStep === 1 && (
             <div className="space-y-2">
               <label className="text-sm font-bold text-primary block">
-                {str('Price for one?', 'Mmuwa mmeka ku kimu?')}
+                {str('Price for one?', 'Omuwendo gwa kimu?')}
               </label>
               <div className="flex items-center rounded-lg border-2 border-primary overflow-hidden bg-white">
                 <span className="px-3 py-2 text-sm font-bold font-mono text-text-muted bg-canvas-bg">UGX</span>
@@ -263,7 +263,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
               {tab === 'group' && (
                 <div>
                   <label className="text-sm font-bold text-primary block mb-1">
-                    {str('What does one cost the group?', 'Kimu kigula mmeka?')}
+                    {str('What does one cost the group?', 'Kimu kigula kibiina ssente mmeka?')}
                   </label>
                   <div className="flex items-center rounded-lg border border-border-line overflow-hidden bg-white">
                     <span className="px-3 py-2 text-sm font-mono text-text-muted bg-canvas-bg">UGX</span>
@@ -279,8 +279,8 @@ export const ShopView: React.FC<ShopViewProps> = ({
               )}
               <label className="text-sm font-bold text-primary block pt-1">
                 {tab === 'member' && form.kind === 'service'
-                  ? str('How many bookings?', 'Ebifo bimeka?')
-                  : str('How many are there?', 'Ziri mmeka?')}
+                  ? str('How many bookings?', 'Abasaba bameka be musobola?')
+                  : str('How many are there?', 'Biri bimeka?')}
               </label>
               <div className="flex items-center gap-3">
                 <button
@@ -315,7 +315,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
               </div>
               {tab === 'group' && (
                 <p className="text-xs text-text-muted">
-                  {str('Cash in box:', 'Ssente mu sanduuko:')} <span className="font-mono font-bold">UGX {boxCashBalance.toLocaleString()}</span>
+                  {str('Cash in box:', 'Ssente mu ebokisi:')} <span className="font-mono font-bold">UGX {boxCashBalance.toLocaleString()}</span>
                 </p>
               )}
               {error && <p className="text-xs font-bold text-[#B91C1C]">{error}</p>}
@@ -345,7 +345,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
               {tab === 'member' ? (
                 <>
                   <label className="text-sm font-bold text-primary block">
-                    {str('Who should buyers call?', 'Bakuyite ku namba ki?')}
+                    {str('Who should buyers call?', 'Abagula bakubire ku nnamba ki?')}
                   </label>
                   <input
                     value={form.sellerName}
@@ -368,7 +368,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                     UGX {Math.floor(Number(form.salePrice) || 0).toLocaleString()} × {Math.floor(Number(form.stockQty) || 0)} = UGX {(Math.floor(Number(form.salePrice) || 0) * Math.floor(Number(form.stockQty) || 0)).toLocaleString()}
                   </p>
                   <p className="text-xs text-text-muted mt-0.5">
-                    {str('Comes from box cash', 'Ziva mu sanduuko')}
+                    {str('Comes from box cash', 'Ziva mu ssente z’omu ebokisi')}
                   </p>
                 </div>
               )}
@@ -386,7 +386,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                   onClick={submitAdd}
                   className="flex-1 min-h-[52px] bg-secondary text-white rounded-lg font-bold text-sm active:scale-[0.99]"
                 >
-                  {tab === 'group' ? str('Buy stock from box cash', 'Gula okuva mu sanduuko') : str('List business', 'Wandiisa')}
+                  {tab === 'group' ? str('Buy stock from box cash', 'Gula ng’okozesa ssente z’ebokisi') : str('List business', 'Wandiika')}
                 </button>
               </div>
             </div>
@@ -398,11 +398,11 @@ export const ShopView: React.FC<ShopViewProps> = ({
         <div className="bg-[#FFF8E1] border-2 border-[#EAB308] rounded-xl p-4 text-center space-y-2">
           <p className="text-xs font-bold text-primary">
             {tab === 'member'
-              ? str('No ventures yet — be the first! List your produce, tailoring, bodaboda, salon…', 'Tewali bizinesi — ba asooka! Wandiisa ebyobulimi, kutunga, bodaboda…')
-              : str('Nothing here yet. Add the first product above.', 'Tewali kintu. Yongerako ekisooka.')}
+              ? str('No ventures yet — be the first! List your produce, tailoring, bodaboda, salon…', 'Tewannabaawo bizinensi — ba asooka! Teeka by’olima, obutunzi, bodaboda, saluuni…')
+              : str('Nothing here yet. Add the first product above.', 'Tewannabaawo kintu. Yongerako ekisooka waggulu.')}
           </p>
           <p className="text-[11px] text-text-muted">
-            {tab === 'member' && str('When neighbours buy from you, the whole group grows.', 'Abakiise bwe bakugulako, ekibiina kyonna kikula.')}
+            {tab === 'member' && str('When neighbours buy from you, the whole group grows.', 'Baliraanwa bwe bakuguleko, ekibiina kyonna kikula.')}
           </p>
         </div>
       )}
@@ -422,15 +422,15 @@ export const ShopView: React.FC<ShopViewProps> = ({
             <p className="text-xs font-bold text-primary truncate">
               {p.name}
               {p.sellerType === 'member' && p.kind === 'service' && (
-                <span className="ml-1.5 px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">{str('SERVICE', 'OMULEMBE')}</span>
+                <span className="ml-1.5 px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">{str('SERVICE', 'MULIMU')}</span>
               )}
             </p>
             <p className="text-[11px] text-text-muted">
               {p.sellerType === 'member' && p.sellerName ? `${p.sellerName} · ` : ''}
-              {str('Price', 'Omutengo')} <span className="font-mono font-bold">{p.salePrice.toLocaleString()}</span>/{p.unit}
+              {str('Price', 'Omuwendo')} <span className="font-mono font-bold">{p.salePrice.toLocaleString()}</span>/{p.unit}
             </p>
             <p className="text-[11px] font-mono text-text-muted">
-              {p.kind === 'service' ? str('Slots:', 'Ebifo:') : str('Stock:', 'Zisigadde:')} {p.stockQty} · {str('Sold:', 'Zitundiddwa:')} {p.soldQty}
+              {p.kind === 'service' ? str('Slots:', 'Ebifo:') : str('Stock:', 'Ebisigaddewo:')} {p.stockQty} · {str('Sold:', 'Ebitundiddwa:')} {p.soldQty}
             </p>
           </div>
           {canManageGroupStock && (
@@ -448,13 +448,13 @@ export const ShopView: React.FC<ShopViewProps> = ({
           {tab === 'member' && p.sellerName !== currentUserName && !!p.sellerPhone && p.stockQty > 0 && (
             <div className="grid grid-cols-2 gap-1.5">
               <a
-                href={smsHref(p.sellerPhone || '', `${str('Hi', 'Gyoli')} ${p.sellerName || ''}, ${str(`I'm interested in ${p.name} at UGX ${p.salePrice.toLocaleString()}. Still available?`, `Nkwagala ${p.name} ku UGX ${p.salePrice.toLocaleString()}. Ekyaliwo?`)}`)}
+                href={smsHref(p.sellerPhone || '', `${str('Hi', 'Wasuze otya')} ${p.sellerName || ''}, ${str(`I'm interested in ${p.name} at UGX ${p.salePrice.toLocaleString()}. Still available?`, `Njagala ${p.name} ku UGX ${p.salePrice.toLocaleString()}. Kikyaliwo?`)}`)}
                 className="py-2 bg-primary-container text-white rounded-lg font-bold text-[11px] flex items-center justify-center gap-1 active:scale-95"
               >
-                <span className="material-symbols-outlined text-[16px]">sms</span> {str('Ask to buy', 'Gula')}
+                <span className="material-symbols-outlined text-[16px]">sms</span> {str('Ask to buy', 'Saba okugula')}
               </a>
               <a
-                href={waHref(p.sellerPhone || '', `${str('Hi', 'Gyoli')} ${p.sellerName || ''}, ${str(`I'm interested in ${p.name} at UGX ${p.salePrice.toLocaleString()}. Still available?`, `Nkwagala ${p.name} ku UGX ${p.salePrice.toLocaleString()}. Ekyaliwo?`)}`)}
+                href={waHref(p.sellerPhone || '', `${str('Hi', 'Wasuze otya')} ${p.sellerName || ''}, ${str(`I'm interested in ${p.name} at UGX ${p.salePrice.toLocaleString()}. Still available?`, `Njagala ${p.name} ku UGX ${p.salePrice.toLocaleString()}. Kikyaliwo?`)}`)}
                 target="_blank"
                 rel="noreferrer"
                 className="py-2 bg-secondary text-white rounded-lg font-bold text-[11px] flex items-center justify-center gap-1 active:scale-95"
@@ -473,13 +473,13 @@ export const ShopView: React.FC<ShopViewProps> = ({
           </h3>
           <div className="grid grid-cols-2 gap-2">
             <input value={sellForm.qty} onChange={(e) => setSellForm({ ...sellForm, qty: e.target.value })} inputMode="numeric" placeholder={str('Qty', 'Omuwendo')} className="min-h-[44px] border border-border-line rounded-lg px-3 text-sm font-mono" />
-            <input value={sellForm.unitPrice} onChange={(e) => setSellForm({ ...sellForm, unitPrice: e.target.value })} inputMode="numeric" placeholder={str('Unit price', 'Omutengo')} className="min-h-[44px] border border-border-line rounded-lg px-3 text-sm font-mono" />
+            <input value={sellForm.unitPrice} onChange={(e) => setSellForm({ ...sellForm, unitPrice: e.target.value })} inputMode="numeric" placeholder={str('Unit price', 'Omuwendo')} className="min-h-[44px] border border-border-line rounded-lg px-3 text-sm font-mono" />
           </div>
-          <input value={sellForm.buyer} onChange={(e) => setSellForm({ ...sellForm, buyer: e.target.value })} placeholder={str('Buyer name (optional)', 'Aguzze (optional)')} className="w-full min-h-[44px] border border-border-line rounded-lg px-3 text-sm" />
+          <input value={sellForm.buyer} onChange={(e) => setSellForm({ ...sellForm, buyer: e.target.value })} placeholder={str('Buyer name (optional)', 'Erinnya ly’aguze (si lya buwaze)')} className="w-full min-h-[44px] border border-border-line rounded-lg px-3 text-sm" />
           <div className="flex gap-2">
             {(['cash', 'momo'] as const).map((m) => (
               <button key={m} type="button" onClick={() => setSellForm({ ...sellForm, method: m })} className={`flex-1 min-h-[44px] rounded-lg text-xs font-bold border ${sellForm.method === m ? 'bg-primary text-white' : 'bg-white border-border-line'}`}>
-                {m === 'cash' ? str('Cash', 'Nkalu') : 'MoMo'}
+                {m === 'cash' ? str('Cash', 'Ssente enkalu') : 'MoMo'}
               </button>
             ))}
           </div>
@@ -496,9 +496,9 @@ export const ShopView: React.FC<ShopViewProps> = ({
 
       {canManageGroupStock && tab === 'group' && (
         <section className="bg-white rounded-xl border border-border-line p-4 space-y-2">
-          <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{str('Shop expense', 'Ssente ezisaasaanye')}</h3>
+          <h3 className="text-xs font-bold text-primary uppercase tracking-wider">{str('Shop expense', 'Ssente ezisaasaanyiziddwa')}</h3>
           <div className="flex gap-2">
-            <input value={expLabel} onChange={(e) => setExpLabel(e.target.value)} placeholder={str('What for? (e.g. transport)', 'Kiki? (e.g. entambula)')} className="flex-[2] min-w-0 min-h-[44px] border border-border-line rounded-lg px-3 text-sm" />
+            <input value={expLabel} onChange={(e) => setExpLabel(e.target.value)} placeholder={str('What for? (e.g. transport)', 'Za ki? (okugeza: ntambula)')} className="flex-[2] min-w-0 min-h-[44px] border border-border-line rounded-lg px-3 text-sm" />
             <input value={expAmount} onChange={(e) => setExpAmount(e.target.value)} inputMode="numeric" placeholder="UGX" className="flex-1 min-w-0 min-h-[44px] border border-border-line rounded-lg px-3 text-sm font-mono" />
           </div>
            {error && <p className="text-xs font-bold text-[#B91C1C]">{error}</p>}
@@ -521,7 +521,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
             }}
             className="w-full min-h-[44px] bg-white border border-[#CBD5E1] rounded-lg text-xs font-bold text-primary active:scale-[0.99]"
           >
-            {str('Record expense from box cash', 'Wandiika ensaasaanya')}
+            {str('Record expense from box cash', 'Wandiika ssente eziggiddwa mu ebokisi')}
           </button>
         </section>
       )}

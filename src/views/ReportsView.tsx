@@ -44,8 +44,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
     : null;
 
   const str = (en: string, lu: string) => language === 'LU' ? lu : en;
-  const displayGroupName = !state.groupName || state.groupName === 'Savings Group' ? str('Savings Group', 'Ekibiina ky’ensimbi') : state.groupName;
-  const displayBoxIdentifier = !state.boxIdentifier || state.boxIdentifier === 'BOX' ? str('BOX', 'SANDUUKO') : state.boxIdentifier;
+  const displayGroupName = !state.groupName || state.groupName === 'Savings Group' ? str('Savings Group', 'Ekibiina eky’okutereka') : state.groupName;
+  const displayBoxIdentifier = !state.boxIdentifier || state.boxIdentifier === 'BOX' ? str('BOX', 'EBOKISI') : state.boxIdentifier;
   const attendanceLabel = (value: string) => language === 'LU'
     ? ({ present: 'aliyo', late: 'akyaludde', absent: 'teyaliyo' } as Record<string, string>)[value.toLowerCase()] || value
     : value;
@@ -79,8 +79,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
   const maxSaved = Math.max(1, ...topSavers.map((m) => m.sharesTotal || 0));
   const fundTotal = Math.max(1, totalSavings + totalLoansOut + totalWelfare);
   const donutSegs = [
-    { label: str('Savings', 'Enterekanya'), value: totalSavings, color: '#006d30' },
-    { label: str('Loans out', 'Amabanja'), value: totalLoansOut, color: '#EAB308' },
+    { label: str('Savings', 'Eby’okutereka'), value: totalSavings, color: '#006d30' },
+    { label: str('Loans out', 'Amabanja agali ebweru'), value: totalLoansOut, color: '#EAB308' },
     { label: str('Welfare', 'Obuyambi'), value: totalWelfare, color: '#0b3d2e' },
   ];
   let donutOffset = 25;
@@ -88,19 +88,19 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
   const exportCsv = () => {
     const rows = [
       [str('Group', 'Ekibiina'), displayGroupName, displayBoxIdentifier],
-      [str('Exported', 'Wandikwa'), new Date().toISOString()],
+      [str('Exported', 'Kifulumiziddwa'), new Date().toISOString()],
       [],
-      [str('No', 'Namba'), str('Name', 'Amatongo'), str('Phone', 'Essimu'), str('Shares', 'Emigabo'), str('Savings (UGX)', 'Enterekanya (UGX)'), str('Loan Balance (UGX)', 'Bbanja ly’ekyewolo (UGX)'), str('Welfare (UGX)', 'Obuyambi (UGX)'), str('Attendance', 'Kizibu')],
+      [str('No', 'Na.'), str('Name', 'Erinnya'), str('Phone', 'Essimu'), str('Shares', 'Emigabo'), str('Savings (UGX)', 'Eby’okutereka (UGX)'), str('Loan Balance (UGX)', 'Ebbanja erisigaddeyo (UGX)'), str('Welfare (UGX)', 'Obuyambi (UGX)'), str('Attendance', 'Abaliwo')],
       ...members.map((m) => [
         m.no, m.name, m.phone, String(m.sharesCount),
         String(m.sharesTotal), String(m.loanBalance), String(m.welfareBalance), attendanceLabel(m.attendance),
       ]),
       [],
-      [str('Total savings', 'Enterekanya zonna'), String(totalSavings)],
-      [str('Loans outstanding', 'Amabanja galwadde'), String(totalLoansOut)],
-      [str('Welfare held', 'Obuyambi obuli mu kibiina'), String(totalWelfare)],
-      [str('Fines collected', 'Engassi ezikunganyiziddwa'), String(finesCollected)],
-      [str('Fines pending', 'Engassi ezirindirira'), String(finesPending)],
+      [str('Total savings', 'Eby’okutereka byonna'), String(totalSavings)],
+      [str('Loans outstanding', 'Amabanja agatannasasulwa'), String(totalLoansOut)],
+      [str('Welfare held', 'Ssente z’obuyambi eziriwo'), String(totalWelfare)],
+      [str('Fines collected', 'Engassi ezikuŋŋaanyiziddwa'), String(finesCollected)],
+      [str('Fines pending', 'Engassi ezitannasasulwa'), String(finesPending)],
     ];
     const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
@@ -131,19 +131,19 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
              onClick={() => onNavigate('home')}
              className="w-9 h-9 rounded-lg bg-surface-card border border-border-strong flex items-center justify-center text-primary active:scale-95 transition"
              type="button"
-             aria-label={str('Back', 'Ddayo emabega')}
+             aria-label={str('Back', 'Ddayo')}
            >
             <span className="material-symbols-outlined text-lg">arrow_back</span>
           </button>
           <div>
             <h1 className="font-bold text-primary">
-              {str('Financial Reports', 'Lipoota z’essente')}
+              {str('Financial Reports', 'Lipoota z’ensimbi')}
             </h1>
              <p className="text-xs text-text-muted">{displayGroupName}</p>
           </div>
         </div>
         <span className="font-mono text-xs font-bold text-primary bg-surface-container px-2 py-1 rounded">
-             {coverageRate === null ? str('No loans yet', 'Tewali mabanja') : `${coverageRate}% ${str('loan coverage', 'Ssente z’oterekebwa zikwata amabanja')}`}
+             {coverageRate === null ? str('No loans yet', 'Tewannabaawo mabanja') : `${coverageRate}% ${str('loan coverage', 'Eby’okutereka ku mabanja')}`}
         </span>
       </div>
 
@@ -153,21 +153,21 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
           onClick={() => setChartTab('tables')}
           className={`flex-1 py-2 rounded-lg transition ${chartTab === 'tables' ? 'bg-primary-container text-white shadow-sm' : 'text-text-muted hover:text-primary'}`}
         >
-          {str('Tables', 'Emiwendo')}
+          {str('Tables', 'Emmeeza')}
         </button>
         <button
           type="button"
           onClick={() => setChartTab('sheet')}
           className={`flex-1 py-2 rounded-lg transition ${chartTab === 'sheet' ? 'bg-primary-container text-white shadow-sm' : 'text-text-muted hover:text-primary'}`}
         >
-          {str('Collection sheet', 'Olupapula')}
+          {str('Collection sheet', 'Olupapula lw’okukuŋŋaanya')}
         </button>
         <button
           type="button"
           onClick={() => setChartTab('registers')}
           className={`flex-1 py-2 rounded-lg transition ${chartTab === 'registers' ? 'bg-primary-container text-white shadow-sm' : 'text-text-muted hover:text-primary'}`}
         >
-          {str('Registers', 'Ebiseera')}
+          {str('Registers', 'Enkalala')}
         </button>
         <button
           type="button"
@@ -182,10 +182,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
         <div className="space-y-4 animate-in fade-in duration-150">
           <section className="bg-surface-card rounded-xl border border-border-line p-4 shadow-sm">
             <h3 className="text-xs font-bold text-primary uppercase tracking-wider mb-3">
-              {str('Where the money sits', 'Ssente we ziri')}
+              {str('Where the money sits', 'Ssente gye ziri')}
             </h3>
             <div className="flex items-center gap-4">
-               <svg viewBox="0 0 42 42" className="w-28 h-28 shrink-0" role="img" aria-label={str('Fund split', 'Ebizimukidde by’essente')}>
+               <svg viewBox="0 0 42 42" className="w-28 h-28 shrink-0" role="img" aria-label={str('Fund split', 'Engabanya ya ssente')}>
                 <circle cx="21" cy="21" r="15.9" fill="none" stroke="#E5E7EB" strokeWidth="7" />
                 {donutSegs.map((s) => {
                   const frac = s.value / fundTotal;
@@ -221,7 +221,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
           <section className="bg-surface-card rounded-xl border border-border-line p-4 shadow-sm">
             <h3 className="text-xs font-bold text-primary uppercase tracking-wider mb-3">
-              {str('Top savers', 'Abatereka ssente ennyo')}
+              {str('Top savers', 'Abasinga okutereka')}
             </h3>
             <div className="space-y-2">
               {topSavers.map((m) => (
@@ -239,7 +239,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                 </div>
               ))}
               {topSavers.length === 0 && (
-                <p className="text-xs text-text-muted">{str('No savings yet.', 'Tewali ssente eziterekedwa.')}</p>
+                <p className="text-xs text-text-muted">{str('No savings yet.', 'Tewannabaawo bya kutereka.')}</p>
               )}
             </div>
           </section>
@@ -250,20 +250,20 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
       <div className="print-area space-y-4">
         <section className="bg-surface-card rounded-xl border border-border-line p-4 shadow-sm">
           <h3 className="text-xs font-bold text-primary uppercase tracking-wider mb-2">
-            {str('Fund Performance', 'Embeera y’essente')}
+            {str('Fund Performance', 'Embeera y’ensawo')}
           </h3>
           <div className="grid grid-cols-2 gap-2">
-            {metric(str('Member savings', 'Ssente eziterekedwa'), `UGX ${totalSavings.toLocaleString()}`, `${members.length} ${str('members', 'abakiise')}`)}
-            {metric(str('Loans outstanding', 'Amabanja galwadde'), `UGX ${totalLoansOut.toLocaleString()}`, `${debtors.length} ${str('borrowers', 'ababeewola')}`)}
-            {metric(str('Welfare held', 'Obuyambi obuli mu kibiina'), `UGX ${totalWelfare.toLocaleString()}`, str('emergency buffer', 'Enkoba y’obuzibu'))}
-            {metric(str('Shop profit', 'Muwendo owoza'), `UGX ${shopProfit.toLocaleString()}`, str('to loan fund', 'mu byewolo'))}
-            {metric(str('Fines in/out', 'Engassi'), `UGX ${finesCollected.toLocaleString()}`, `${str('pending', 'zirindirira')} UGX ${finesPending.toLocaleString()}`)}
+            {metric(str('Member savings', 'Eby’okutereka bya bammemba'), `UGX ${totalSavings.toLocaleString()}`, `${members.length} ${str('members', 'bammemba')}`)}
+            {metric(str('Loans outstanding', 'Amabanja agatannasasulwa'), `UGX ${totalLoansOut.toLocaleString()}`, `${debtors.length} ${str('borrowers', 'abeewola')}`)}
+            {metric(str('Welfare held', 'Ssente z’obuyambi eziriwo'), `UGX ${totalWelfare.toLocaleString()}`, str('emergency buffer', 'ssente z’ebizibu'))}
+            {metric(str('Shop profit', 'Amagoba g’edduuka'), `UGX ${shopProfit.toLocaleString()}`, str('to loan fund', 'mu ssente z’amabanja'))}
+            {metric(str('Fines in/out', 'Engassi'), `UGX ${finesCollected.toLocaleString()}`, `${str('pending', 'ezirindirira')} UGX ${finesPending.toLocaleString()}`)}
           </div>
           {/* Repayment health bar */}
           {coverageRate !== null && (
             <div className="mt-3">
               <div className="flex justify-between text-[11px] text-text-muted mb-1">
-                <span>{str('Savings coverage of loans', 'Ssente eziterekedwa zikwata amabanja')}</span>
+                <span>{str('Savings coverage of loans', 'Eby’okutereka bwe bigeraageranyizibwa n’amabanja')}</span>
                 <span className="font-mono font-bold text-primary">{coverageRate}%</span>
               </div>
               <div className="w-full bg-border-line rounded-full h-2.5 overflow-hidden">
@@ -276,11 +276,11 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
         {/* Arrears watch */}
         <section className="bg-surface-card rounded-xl border border-border-line p-4 shadow-sm space-y-2">
           <h3 className="text-xs font-bold text-primary uppercase tracking-wider">
-            {str('Arrears Watch', 'Amabanja ga beerina')} ({debtors.length})
+            {str('Arrears Watch', 'Amabanja agakeeredde')} ({debtors.length})
           </h3>
           {debtors.length === 0 ? (
             <p className="text-xs text-status-ok-tx bg-status-ok-bg rounded-lg p-3 font-semibold">
-              {str('No outstanding loans. All clean!', 'Tewali mabanja galwadde. Byonna birungi!')}
+              {str('No outstanding loans. All clean!', 'Tewali bbanja erisigaddeyo!')}
             </p>
           ) : (
             debtors.map((m) => {
@@ -292,10 +292,10 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                       {m.name} <span className="font-mono text-text-muted">#{m.no}</span>
                     </p>
                     <p className="text-[11px] font-mono">
-                      {str('Owes', 'Abbanja')} UGX {m.loanBalance.toLocaleString()}
+                      {str('Owes', 'Abanjibwa')} UGX {m.loanBalance.toLocaleString()}
                       {risk && (
                         <span className="ml-1.5 px-1.5 py-0.2 rounded bg-status-bad-bg text-status-bad-tx text-[10px] font-bold">
-                          {str('HIGH RISK', 'KABI ENNYO')}
+                          {str('HIGH RISK', 'KYA BULABE NNYO')}
                         </span>
                       )}
                     </p>
@@ -316,16 +316,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
         {/* Collections table */}
         <section className="bg-surface-card rounded-xl border border-border-line p-4 shadow-sm">
           <h3 className="text-xs font-bold text-primary uppercase tracking-wider mb-2">
-            {str('Collections by Member', 'Okukunganyiza kwa buli mukiise')}
+            {str('Collections by Member', 'Okukuŋŋaanya kwa buli mmemba')}
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-[11px]">
               <thead>
                 <tr className="text-left text-text-muted border-b border-border-line">
                   <th className="py-1.5 pr-2">#</th>
-                  <th className="py-1.5 pr-2">{str('Member', 'Omukiise')}</th>
-                  <th className="py-1.5 pr-2 text-right">{str('Saved', 'Aterekedde')}</th>
-                  <th className="py-1.5 text-right">{str('Loan', 'Bbanja')}</th>
+                  <th className="py-1.5 pr-2">{str('Member', 'Mmemba')}</th>
+                  <th className="py-1.5 pr-2 text-right">{str('Saved', 'Aterese')}</th>
+                  <th className="py-1.5 text-right">{str('Loan', 'Ebbanja')}</th>
                 </tr>
               </thead>
               <tbody className="font-mono">
@@ -349,9 +349,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
           <section className="bg-white rounded-xl border border-border-line p-4 space-y-3">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div>
-                <h3 className="font-bold text-primary text-sm">{str('Member register', 'Kiseera ky’abakyala')}</h3>
+                <h3 className="font-bold text-primary text-sm">{str('Member register', 'Olukalala lwa bammemba')}</h3>
                 <p className="text-[11px] text-text-muted">
-                  {registerTotals.members} {str('members', 'abakyala')} · {str('share value', 'ntandikwa')} UGX {registerTotals.shareValue.toLocaleString()} · {str('interest', 'ssali')} UGX {registerTotals.interest.toLocaleString()} · {str('loans out', 'bbanja')} UGX {registerTotals.loan.toLocaleString()}
+                  {registerTotals.members} {str('members', 'bammemba')} · {str('share value', 'omuwendo gw’emigabo')} UGX {registerTotals.shareValue.toLocaleString()} · {str('interest', 'amagoba')} UGX {registerTotals.interest.toLocaleString()} · {str('loans out', 'amabanja')} UGX {registerTotals.loan.toLocaleString()}
                 </p>
               </div>
               <button
@@ -360,7 +360,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                 className="min-h-[48px] px-3 rounded-lg bg-surface-container border border-border-strong text-primary font-bold text-xs flex items-center gap-1.5 active:scale-[0.99]"
               >
                 <span className="material-symbols-outlined text-[18px]">download</span>
-                {str('Export CSV', 'Cunda CSV')}
+                {str('Export CSV', 'Fulumya CSV')}
               </button>
             </div>
             <div className="overflow-x-auto">
@@ -369,12 +369,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                   <tr className="text-left text-text-muted">
                     <th className="py-1.5 pr-2 font-bold uppercase tracking-wide">No.</th>
                     <th className="py-1.5 pr-2 font-bold uppercase tracking-wide">{str('Name', 'Erinnya')}</th>
-                    <th className="py-1.5 pr-2 font-bold uppercase tracking-wide">{str('Class', 'Kikolo')}</th>
+                    <th className="py-1.5 pr-2 font-bold uppercase tracking-wide">{str('Class', 'Ekika')}</th>
                     <th className="py-1.5 pr-2 font-bold uppercase tracking-wide text-right">{str('Shares', 'Emigabo')}</th>
-                    <th className="py-1.5 pr-2 font-bold uppercase tracking-wide text-right">{str('Value', 'Ntandikwa')}</th>
-                    <th className="py-1.5 pr-2 font-bold uppercase tracking-wide text-right">{str('Interest', 'Ssali')}</th>
-                    <th className="py-1.5 pr-2 font-bold uppercase tracking-wide text-right">{str('Loan', 'Obanja')}</th>
-                    <th className="py-1.5 font-bold uppercase tracking-wide text-right">{str('Equity', 'Netto')}</th>
+                    <th className="py-1.5 pr-2 font-bold uppercase tracking-wide text-right">{str('Value', 'Omuwendo')}</th>
+                    <th className="py-1.5 pr-2 font-bold uppercase tracking-wide text-right">{str('Interest', 'Amagoba')}</th>
+                    <th className="py-1.5 pr-2 font-bold uppercase tracking-wide text-right">{str('Loan', 'Ebbanja')}</th>
+                    <th className="py-1.5 font-bold uppercase tracking-wide text-right">{str('Equity', 'Omuwendo gw’emigabo ogusigaddewo')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -393,7 +393,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                 </tbody>
                 <tfoot>
                   <tr className="border-t-2 border-border-strong font-bold text-primary">
-                    <td className="py-2 pr-2" colSpan={4}>{str('Total', 'Zonna')}</td>
+                    <td className="py-2 pr-2" colSpan={4}>{str('Total', 'Omugatte')}</td>
                     <td className="py-2 pr-2 text-right font-mono">{registerTotals.shareValue.toLocaleString()}</td>
                     <td className="py-2 pr-2 text-right font-mono">{registerTotals.interest.toLocaleString()}</td>
                     <td className="py-2 pr-2 text-right font-mono">{registerTotals.loan.toLocaleString()}</td>
@@ -403,7 +403,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               </table>
             </div>
             <p className="text-[10px] text-text-muted">
-              {str('Equity = share value + savings interest − outstanding loan.', 'Netto = ntandikwa + ssali − bbanja obuliwo.')}
+              {str('Equity = share value + savings interest − outstanding loan.', 'Netto = omuwendo gw’emigabo + amagoba ku by’okutereka − ebbanja erisigaddeyo.')}
             </p>
           </section>
 
@@ -411,16 +411,16 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
           {surplusPolicy && (
             <section className="bg-white rounded-xl border border-border-line p-4 space-y-3">
               <div>
-                <h3 className="font-bold text-primary text-sm">{str('Statutory funds', 'Ssali z’omwale')}</h3>
+                <h3 className="font-bold text-primary text-sm">{str('Statutory funds', 'Ensawo ez’etteeka')}</h3>
                 <p className="text-[11px] text-text-muted">
-                  {str('Withheld from share-out and carried forward.', 'Ebikkaliwanga ku ssali, era bikuumuka buli kizibu.')}
+                  {str('Withheld from share-out and carried forward.', 'Ziggyibwa ku kugabana ne zitwalibwa mu nziringana eddako.')}
                 </p>
               </div>
               <div className="grid grid-cols-3 gap-2 text-center">
                 {([
-                  ['reserve', str('Reserve', 'Ekizimbeero')],
-                  ['education', str('Education', 'Kusoma')],
-                  ['operations', str('Operations', 'Abalimi')],
+                  ['reserve', str('Reserve', 'Entereka')],
+                  ['education', str('Education', 'Okusomesa')],
+                  ['operations', str('Operations', 'Okuddukanya')],
                 ] as const).map(([key, label]) => (
                   <div key={key} className="rounded-lg border border-border-line p-2">
                     <span className="block text-[10px] font-bold text-text-muted uppercase">{label}</span>
@@ -431,12 +431,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                 ))}
               </div>
               <p className="text-[11px] font-mono font-bold text-primary">
-                {str('Total held', 'Zonna eziri mu ssali')}: UGX {fundsTotal.toLocaleString()}
+                {str('Total held', 'Zonna eziterekeddwa')}: UGX {fundsTotal.toLocaleString()}
               </p>
               <p className="text-[10px] text-text-muted">
                 {str(
                   `Members are paid ${surplusPlan.bonusPct}% of the loan interest; ${surplusPolicy.reservePct}% reserve, ${surplusPolicy.educationPct}% education, ${surplusPolicy.operationsPct}% operations.`,
-                  `Abakiise bagaba ${surplusPlan.bonusPct}% g’ebiggwelo; ${surplusPolicy.reservePct}% kizimbeero, ${surplusPolicy.educationPct}% kusoma, ${surplusPolicy.operationsPct}% abalimi.`
+                  `Bammemba bafuna ${surplusPlan.bonusPct}% z’amagoba g’amabanja; ${surplusPolicy.reservePct}% ntereka, ${surplusPolicy.educationPct}% za kusomesa, ${surplusPolicy.operationsPct}% za kuddukanya.`
                 )}
               </p>
             </section>
@@ -444,17 +444,17 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
           {surplusResolutions.length > 0 && (
             <section className="bg-white rounded-xl border border-border-line p-4 space-y-2">
-              <h3 className="font-bold text-primary text-sm">{str('Members’ resolutions', 'Ebijja by’abakiise')}</h3>
+              <h3 className="font-bold text-primary text-sm">{str('Members’ resolutions', 'Ebyasalibwawo bammemba')}</h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-[11px]">
                   <thead>
                     <tr className="text-left text-text-muted">
-                      <th className="py-1.5 pr-2 font-bold uppercase tracking-wide">{str('Cycle', 'Kizibu')}</th>
+                      <th className="py-1.5 pr-2 font-bold uppercase tracking-wide">{str('Cycle', 'Omuzingo')}</th>
                       <th className="py-1.5 pr-2 font-bold uppercase tracking-wide">{str('Date', 'Olunaku')}</th>
-                      <th className="py-1.5 pr-2 font-bold uppercase tracking-wide">{str('Minutes', 'Minansi')}</th>
-                      <th className="py-1.5 pr-2 font-bold uppercase tracking-wide text-right">{str('Present', 'Babali')}</th>
-                      <th className="py-1.5 pr-2 font-bold uppercase tracking-wide text-right">{str('Yes', 'Bayii')}</th>
-                      <th className="py-1.5 font-bold uppercase tracking-wide text-right">{str('To members', 'Ku bakuli')}</th>
+                      <th className="py-1.5 pr-2 font-bold uppercase tracking-wide">{str('Minutes', 'Ebiwandiiko')}</th>
+                      <th className="py-1.5 pr-2 font-bold uppercase tracking-wide text-right">{str('Present', 'Abaaliwo')}</th>
+                      <th className="py-1.5 pr-2 font-bold uppercase tracking-wide text-right">{str('Yes', 'Yee')}</th>
+                      <th className="py-1.5 font-bold uppercase tracking-wide text-right">{str('To members', 'Eri bammemba')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -474,7 +474,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                 </table>
               </div>
               <p className="text-[10px] text-text-muted">
-                {str('Each row is one meeting at which the members approved the split.', 'Bulirundi luguusa olukiiko olu{abakiise baakiriza okugawanya.')}
+                {str('Each row is one meeting at which the members approved the split.', 'Buli lunyiriri lwe lukiiko bammemba mwe bakkiririza engabanya.')}
               </p>
             </section>
           )}
@@ -485,12 +485,12 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
       <div className="print-area space-y-3">
         <section className="bg-white rounded-xl border border-black p-4 text-black">
           <div className="text-center border-b-2 border-black pb-2 mb-2">
-            <h3 className="font-bold text-sm">{sheet.groupName === 'Savings Group' ? displayGroupName : sheet.groupName} — {str('Collection Sheet', 'Olupapula lw’okukunganyiza')}</h3>
+            <h3 className="font-bold text-sm">{sheet.groupName === 'Savings Group' ? displayGroupName : sheet.groupName} — {str('Collection Sheet', 'Olupapula lw’okukuŋŋaanya')}</h3>
             <p className="text-[11px] font-mono">
-              {str('Meeting', 'Olukuŋŋaana')} #{sheet.meetingNo} · {sheet.date} · {sheet.boxIdentifier === 'BOX' ? displayBoxIdentifier : sheet.boxIdentifier}
+              {str('Meeting', 'Olukiiko')} #{sheet.meetingNo} · {sheet.date} · {sheet.boxIdentifier === 'BOX' ? displayBoxIdentifier : sheet.boxIdentifier}
             </p>
             <p className="text-[10px]">
-              {str('Share', 'Omugabo')} UGX {sheet.sharePrice.toLocaleString()} ({str('max 5', '5 nga ye ekikomo')}) · {str('Welfare', 'Obuyambi')} UGX {sheet.welfareDue.toLocaleString()} · {str('Print before meeting, fill by pen', 'Chapisha ng’olukuŋŋaana tona, oluzza ne kalamu')}
+              {str('Share', 'Omugabo')} UGX {sheet.sharePrice.toLocaleString()} ({str('max 5', 'ezisinga 5')}) · {str('Welfare', 'Obuyambi')} UGX {sheet.welfareDue.toLocaleString()} · {str('Print before meeting, fill by pen', 'Lukube nga olukiiko terunnatandika, lujjuze n’ekkalaamu')}
             </p>
           </div>
           <div className="overflow-x-auto">
@@ -498,8 +498,8 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               <thead>
                 <tr className="border-b-2 border-black text-left">
                   <th className="py-1 pr-1">#</th>
-                  <th className="py-1 pr-1">{str('Member', 'Omukiise')}</th>
-                  <th className="py-1 pr-1 text-right">{str('Loan owed', 'Bbanja erisigadde')}</th>
+                  <th className="py-1 pr-1">{str('Member', 'Mmemba')}</th>
+                  <th className="py-1 pr-1 text-right">{str('Loan owed', 'Ebbanja eriri')}</th>
                   <th className="py-1 pr-1 text-right">{str('Loan paid', 'Asasudde')}</th>
                   <th className="py-1 pr-1 text-center">{str('Shares', 'Emigabo')}</th>
                   <th className="py-1 pr-1 text-right">{str('Welfare', 'Obuyambi')}</th>
@@ -515,7 +515,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
                     <td className="py-1.5 pr-1 text-right">{r.loanOwed > 0 ? r.loanOwed.toLocaleString() : '—'}</td>
                     <td className="py-1.5 pr-1 text-right text-black/30">______</td>
                     <td className="py-1.5 pr-1 text-center text-black/30">__ / 5</td>
-                    <td className="py-1.5 pr-1 text-right">{r.finesPending > 0 ? <span title={str('pending fine', 'engassi erindirira')}>{r.finesPending.toLocaleString()}*</span> : '—'}</td>
+                    <td className="py-1.5 pr-1 text-right">{r.finesPending > 0 ? <span title={str('pending fine', 'engassi etannasasulwa')}>{r.finesPending.toLocaleString()}*</span> : '—'}</td>
                     <td className="py-1.5 pr-1 text-right text-black/30">______</td>
                     <td className="py-1.5 text-center"><span className="inline-block w-3.5 h-3.5 border border-black rounded-sm" /></td>
                   </tr>
@@ -523,15 +523,15 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               </tbody>
             </table>
           </div>
-          <p className="text-[10px] mt-1">* {str('pending fine from the book — confirm before collecting', 'Engassi erindirira mu kitabo — kakasa nga tonnakunganyiza')}</p>
+          <p className="text-[10px] mt-1">* {str('pending fine from the book — confirm before collecting', 'engassi eri mu kitabo etannasasulwa — kakasa nga tonnagiggyako')}</p>
           <div className="grid grid-cols-3 gap-2 mt-2 text-[11px] font-mono font-bold border-t-2 border-black pt-2">
-            <span>{str('Loans owed', 'Amabanja agabiddwa')}: {sheet.totalLoansOwed.toLocaleString()}</span>
-            <span>{str('Welfare exp.', 'Obuyambi bwalindiridde')}: {sheet.expectedWelfare.toLocaleString()}</span>
-            <span>{str('Fines pend.', 'Engassi ezirindirira')}: {sheet.totalFinesPending.toLocaleString()}</span>
+            <span>{str('Loans owed', 'Amabanja agabanjibwa')}: {sheet.totalLoansOwed.toLocaleString()}</span>
+            <span>{str('Welfare exp.', 'Ssente z’obuyambi ezikozeseddwa')}: {sheet.expectedWelfare.toLocaleString()}</span>
+            <span>{str('Fines pend.', 'Engassi ezitannasasulwa')}: {sheet.totalFinesPending.toLocaleString()}</span>
           </div>
           <div className="grid grid-cols-3 gap-4 mt-4 text-[10px]">
-            {[str('Secretary', 'Omuwandiisi wa ppaasibuku'), str('Keyholder 1', 'Omukwasi wa kisumuluzo 1'), str('Keyholder 2', 'Omukwasi wa kisumuluzo 2')].map((role) => (
-              <div key={role} className="pt-6 border-b border-black text-center">{role} — {str('sign', 'kika omukono')}</div>
+            {[str('Secretary', 'Omuwandiisi'), str('Keyholder 1', 'Omukwasi w’ekisumuluzo 1'), str('Keyholder 2', 'Omukwasi w’ekisumuluzo 2')].map((role) => (
+              <div key={role} className="pt-6 border-b border-black text-center">{role} — {str('sign', 'omukono')}</div>
             ))}
           </div>
         </section>
@@ -540,9 +540,9 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
 
        <ConfirmDialog
          isOpen={!!fineTarget}
-         title={fineTarget ? str(`Propose a fine for ${fineTarget.name}?`, `Ssa engassi ku ${fineTarget.name}?`) : str('Propose fine', 'Ssa engassi')}
-         body={fineTarget ? str(`This creates a pending UGX ${LATE_FINE_AMOUNT.toLocaleString()} proposal. It does not collect money until an officer confirms it.`, `Kikole ekiragiro kya UGX ${LATE_FINE_AMOUNT.toLocaleString()} ekirindirira. Ssente tezigibulwa n’omuwanika nga tennakakasa.`) : ''}
-         confirmLabel={str('Create proposal', 'Kolesa ekiragiro')}
+         title={fineTarget ? str(`Propose a fine for ${fineTarget.name}?`, `Oteese engassi ku ${fineTarget.name}?`) : str('Propose fine', 'Teesa engassi')}
+         body={fineTarget ? str(`This creates a pending UGX ${LATE_FINE_AMOUNT.toLocaleString()} proposal. It does not collect money until an officer confirms it.`, `Kino kiteesa engassi ya UGX ${LATE_FINE_AMOUNT.toLocaleString()}. Ssente teziggyibwako okutuusa ng’omukungu akakasizza.`) : ''}
+         confirmLabel={str('Create proposal', 'Kiteese')}
          language={language}
          danger
          onConfirm={() => {
@@ -566,7 +566,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
           className="flex-1 min-h-[48px] bg-surface-card border border-border-strong rounded-lg font-bold text-xs flex items-center justify-center gap-2 active:scale-[0.99]"
         >
           <span className="material-symbols-outlined text-[18px]">print</span>
-          {chartTab === 'sheet' ? str('Print collection sheet', 'Chapisha olupapula') : str('Print Report', 'Chapisha lipoota')}
+          {chartTab === 'sheet' ? str('Print collection sheet', 'Kuba olupapula lw’okukuŋŋaanya') : str('Print Report', 'Kuba lipoota')}
         </button>
       </div>
     </main>

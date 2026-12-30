@@ -42,7 +42,7 @@ export const AmountConfirmDialog: React.FC<AmountConfirmDialogProps> = ({
     if (!ok) {
       setError(
         lu
-          ? 'Ebaasa tebali kanKatannyama. Zikozese buli.'
+          ? 'Ennamba ezo tezifaanagana. Kebera zombi oddemu.'
           : 'Those numbers do not match. Check both and try again.'
       );
       setTyped('');
@@ -63,18 +63,18 @@ export const AmountConfirmDialog: React.FC<AmountConfirmDialogProps> = ({
         <div className="text-center space-y-1">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300">
             <span className="material-symbols-outlined text-[16px]">fact_check</span>
-            {lu ? 'Kakasa amount' : 'Check the amount'}
+            {lu ? 'Kakasa omuwendo' : 'Check the amount'}
           </span>
           <p className="text-sm font-bold text-primary">{headline}</p>
           <p className="text-[11px] text-text-muted">
             {lu
-              ? 'Andiika enda kikono awe, olunaku olwo. Oliiba bw\'alaba n\'alaba.'
+              ? 'Ddamu owandiike omuwendo ggwe kennyini, waleme kubaawo asasulwa muwendo mukyamu.'
               : 'Type the amount again with your own hands, so nobody pays the wrong number.'}
           </p>
         </div>
 
         <div className="text-center py-2 rounded-xl bg-[#EAF7EE] border border-[#bceed7]">
-          <span className="block text-[11px] font-bold text-secondary uppercase">{lu ? 'Amount' : 'Amount'}</span>
+          <span className="block text-[11px] font-bold text-secondary uppercase">{lu ? 'Omuwendo' : 'Amount'}</span>
           <span className="block font-mono text-3xl font-bold text-primary">
             <span className="text-base align-top mr-1">UGX</span>
             {expected.toLocaleString('en-US')}
@@ -83,7 +83,7 @@ export const AmountConfirmDialog: React.FC<AmountConfirmDialogProps> = ({
 
         <div>
           <label className="block text-xs font-bold text-primary mb-1" htmlFor="amount-recheck">
-            {lu ? 'Andiika amount n\'era kikono' : 'Type the amount again'}
+            {lu ? 'Ddamu owandiike omuwendo' : 'Type the amount again'}
           </label>
           <input
             id="amount-recheck"
@@ -112,7 +112,7 @@ export const AmountConfirmDialog: React.FC<AmountConfirmDialogProps> = ({
             type="submit"
             className="w-full min-h-[56px] rounded-xl bg-primary text-white font-bold text-sm active:scale-[0.99]"
           >
-            {confirmLabel || (lu ? 'Kikasa, siikate' : 'Yes, that is the amount')}
+            {confirmLabel || (lu ? 'Yee, omuwendo gwe guli' : 'Yes, that is the amount')}
           </button>
           <button
             type="button"
