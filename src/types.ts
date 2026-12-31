@@ -532,6 +532,10 @@ export interface VSLAState {
    * that died mid-meeting does not lose the meeting silently.
    */
   journalSeq?: number;
+  /** Set by the server on a member's partial copy (their account id). Never saved back. */
+  memberViewOf?: string;
+  /** Group-wide figures a member's copy cannot add up from its own records. */
+  groupTotals?: { shares: number };
   groupProfile?: GroupProfile;
   groupName: string;
   boxIdentifier: string;

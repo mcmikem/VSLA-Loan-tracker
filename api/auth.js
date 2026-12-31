@@ -37,10 +37,12 @@ const changePinSchema = z.object({
 });
 
 /** Strip secrets before accounts ever leave the server. */
+// The list of who can sign in is read before anyone has typed a PIN, by anyone
+// holding the group code: names and roles only, never phone or ID numbers.
 function publicAccount(a) {
   if (!a || typeof a !== 'object') return a;
-  const { pin: _omit, ...safe } = a;
-  return safe;
+  const { pin: _pin, pinLock: _lock, nationalId: _id, ...safe } = a;
+  return { ...safe, phone: '' };
 }
 
 /**

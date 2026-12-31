@@ -34,8 +34,8 @@ function handleExport(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
 
   const groupId = resolveGroupId(req);
-  // Full ledger incl. phones/balances/audit: own-group members only, once enforced.
-  const session = requireRole(req, res, 'member');
+  // Full ledger incl. phones/balances/audit: own-group officers only, once enforced.
+  const session = requireRole(req, res, 'keyholder');
   if (session === undefined) return;
   if (!requireGroup(req, res, groupId)) return;
   return loadGroup(groupId).then((live) => {
@@ -77,6 +77,9 @@ async function handleRestore(req, res) {
   const restoredData = payload.data || payload.state || payload;
   if (!restoredData.members || !Array.isArray(restoredData.members)) {
     return res.status(400).json({ error: 'Invalid backup structure: missing members array' });
+  }
+  if (restoredData.memberViewOf) {
+    return res.status(400).json({ error: 'This is a member’s partial copy, not a backup of the group.' });
   }
   restoredData.groupId = groupId;
   const current = await loadGroup(groupId).catch(() => null);

@@ -327,6 +327,9 @@ export default async function handler(req, res) {
     const session = bootstrap ? null : requireRole(req, res, 'treasurer');
     if (session === undefined) return;
      if (!bootstrap && !requireGroup(req, res, groupId)) return;
+     if ((payload.state || payload).memberViewOf) {
+      return res.status(403).json({ error: 'This phone holds a member’s copy of the books, which cannot be saved over the group’s records.' });
+    }
      const raw = normalizeStateSecrets(payload.state || payload);
      const nextState = validate(stateSchema, raw, res);
     if (!nextState) return;

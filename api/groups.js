@@ -18,7 +18,7 @@ import {
   rateLimit,
   validate,
 } from '../lib/_lib.js';
-import { authEnforced, hideOtherPins, requireRole } from '../lib/_auth.js';
+import { authEnforced, memberView, requireRole } from '../lib/_auth.js';
 
 /**
  * Directory summaries carry NO money, NO location, NO pricing — just enough
@@ -294,7 +294,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       success: true, groupId: foundGroupId, groupName: targetGroup.groupName,
-      memberNo: nextMemberNo, account: newAccount, state: hideOtherPins(targetGroup, newAccount.id),
+      memberNo: nextMemberNo, account: newAccount, state: memberView(targetGroup, newAccount.id),
       message: `Successfully joined ${targetGroup.groupName} as Member #${nextMemberNo}!`,
     });
   }

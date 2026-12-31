@@ -11,6 +11,7 @@ import {
   requestCollection,
 } from './lib/momo.js';
 import { roleAtLeast } from './lib/_auth.js';
+import { forViewer, memberView } from './lib/_auth.js';
 import { isDemoGroupId } from './lib/_seed.js';
 
 const app = express();
@@ -1215,7 +1216,7 @@ app.post('/api/groups/join', (req, res) => {
     groupName: targetGroup.groupName,
     memberNo: nextMemberNo,
     account: newAccount,
-    state: targetGroup,
+    state: memberView(targetGroup, newAccount.id),
     message: `Successfully joined ${targetGroup.groupName} as Member #${nextMemberNo}!`,
   });
 });
@@ -1247,7 +1248,7 @@ app.get('/api/state', (req, res) => {
   if (session === undefined) return;
   if (!requireGroupLocal(req, res, session, groupId)) return;
   const data = readDatabase(groupId);
-   const safeData = publicLocalState(data);
+   const safeData = forViewer(publicLocalState(data), session);
    res.json({ success: true, groupId, state: safeData, ...safeData });
 });
 
@@ -1267,7 +1268,7 @@ app.get('/api/state', (req, res) => {
      if (action === 'create-loan') {
        const approvalId = String(payload.approvalId || `app-${Date.now().toString(36)}`);
        if (current.approvals.some((approval: any) => approval.id === approvalId)) {
-         return res.json({ success: true, groupId, state: publicLocalState(current) });
+         return res.json({ success: true, groupId, state: forViewer(publicLocalState(current), session) });
        }
        const member = (current.members || []).find((record: any) => record.no === String(payload.memberNo || ''));
        if (!member) return res.status(404).json({ error: 'Member record not found.' });
@@ -1329,7 +1330,7 @@ app.get('/api/state', (req, res) => {
          amount
        );
        writeDatabase(nextState, groupId);
-       return res.json({ success: true, groupId, state: publicLocalState(nextState) });
+       return res.json({ success: true, groupId, state: forViewer(publicLocalState(nextState), session) });
      }
      const target = (current.approvals || []).find((approval: any) => approval.id === String(payload.approvalId || ''));
      if (!target || target.type !== 'vsla_loan' || target.status !== 'pending') {
@@ -1423,6 +1424,9 @@ app.get('/api/state', (req, res) => {
    if (writeSession === undefined) return;
    if (!requireGroupLocal(req, res, writeSession, groupId)) return;
    const rawState = payload.state || payload;
+   if (rawState?.memberViewOf) {
+     return res.status(403).json({ error: 'This phone holds a member’s copy of the books, which cannot be saved over the group’s records.' });
+   }
    if (!rawState || typeof rawState !== 'object') {
      return res.status(400).json({ error: 'Invalid state object' });
    }
@@ -1451,10 +1455,11 @@ app.get('/api/accounts', (req, res) => {
   res.json({
     success: true,
     groupId,
-    currentUser: data.currentUser || pool[0] || null,
+    currentUser: (data.currentUser || pool[0]) ? { ...(data.currentUser || pool[0]), pin: '', phone: '', nationalId: '' } : null,
+    // Read before anyone has typed a PIN: names and roles only.
     accounts: pool.map((a: any) => {
-      const { pin: _pin, ...safe } = a;
-      return safe;
+      const { pin: _pin, pinLock: _lock, nationalId: _id, ...safe } = a;
+      return { ...safe, phone: '' };
     }),
   });
 });
@@ -1661,6 +1666,9 @@ app.post('/api/seed/preset', (req, res) => {
 // 4. Download / Fetch Complete Backup Payload
 app.get('/api/backup', (req, res) => {
   const groupId = resolveGroupId(req);
+  const session = requireRoleLocal(req, res, 'keyholder');
+  if (session === undefined) return;
+  if (!requireGroupLocal(req, res, session, groupId)) return;
   const currentData = readDatabase(groupId);
   const backupPayload = {
     schemaVersion: '2.0-VSLA-OFFLINE',
@@ -1694,6 +1702,9 @@ app.post('/api/backup/restore', (req, res) => {
   try {
     const payload = req.body;
     const restoredData = payload.data || payload;
+    if (restoredData.memberViewOf) {
+      return res.status(400).json({ error: 'This is a member’s partial copy, not a backup of the group.' });
+    }
 
     if (!restoredData.members || !Array.isArray(restoredData.members)) {
       return res.status(400).json({

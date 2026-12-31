@@ -244,22 +244,24 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
             </div>
           </button>
           )}
-          <button
-            onClick={() => handleSelectMoreOption('audio_broadcast', 'meetings')}
-            className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
-          >
-            <div className="w-9 h-9 rounded-lg bg-primary-container text-white flex items-center justify-center shrink-0">
-              <span className="material-symbols-outlined text-[20px]">volume_up</span>
-            </div>
-            <div>
-              <span className="font-bold text-sm block text-primary">
-                 {str('Audio broadcast', 'Okulanga mu ddoboozi')}
-              </span>
-              <span className="text-[11px] text-text-muted">
-                 {str('Voice summary', 'Obufunze mu ddoboozi')}
-              </span>
-            </div>
-          </button>
+          {!isMember && (
+            <button
+              onClick={() => handleSelectMoreOption('audio_broadcast', 'meetings')}
+              className="p-3 text-left rounded-lg bg-canvas-bg border border-border-line hover:border-primary active:bg-surface-container transition-all flex items-start gap-2.5"
+            >
+              <div className="w-9 h-9 rounded-lg bg-primary-container text-white flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[20px]">volume_up</span>
+              </div>
+              <div>
+                <span className="font-bold text-sm block text-primary">
+                   {str('Audio broadcast', 'Okulanga mu ddoboozi')}
+                </span>
+                <span className="text-[11px] text-text-muted">
+                   {str('Voice summary', 'Obufunze mu ddoboozi')}
+                </span>
+              </div>
+            </button>
+          )}
           {!isMember && (
           <button
             onClick={() => handleSelectMoreOption('users', 'more')}

@@ -915,12 +915,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <h2 className="text-label-md font-label-md font-bold text-on-surface">
              {str(t.home.recentActivity, 'Ebyakakolebwa')}
           </h2>
-          <button
-            onClick={() => onNavigate('audio_broadcast')}
-            className="text-label-sm font-label-sm text-primary font-semibold hover:underline"
-          >
-             {str('Broadcasts & All Meetings', 'Amaloboozi n’enkiiko zonna')}
-          </button>
+          {currentUser?.role !== 'member' && (
+            <button
+              onClick={() => onNavigate('audio_broadcast')}
+              className="text-label-sm font-label-sm text-primary font-semibold hover:underline"
+            >
+               {str('Broadcasts & All Meetings', 'Amaloboozi n’enkiiko zonna')}
+            </button>
+          )}
         </div>
 
         <div className="bg-surface-card rounded-xl border border-border-line p-4 shadow-[0px_1px_3px_rgba(0,0,0,0.08)]">
@@ -974,16 +976,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </div>
 
-          <div className="pt-2">
-            <button
-              onClick={() => onNavigate('audio_broadcast')}
-              className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-surface-container-low hover:bg-surface-container border border-border-strong text-primary rounded-lg text-body-sm-bold font-body-sm-bold transition-colors text-xs font-semibold"
-              type="button"
-            >
-              <span className="material-symbols-outlined text-[18px]">description</span>
-               <span>{str(t.home.viewMinutes, 'Laba ebiwandiiko')}</span>
-            </button>
-          </div>
+          {currentUser?.role !== 'member' && (
+            <div className="pt-2">
+              <button
+                onClick={() => onNavigate('audio_broadcast')}
+                className="w-full min-h-[44px] flex items-center justify-center gap-2 bg-surface-container-low hover:bg-surface-container border border-border-strong text-primary rounded-lg text-body-sm-bold font-body-sm-bold transition-colors text-xs font-semibold"
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[18px]">description</span>
+                 <span>{str(t.home.viewMinutes, 'Laba ebiwandiiko')}</span>
+              </button>
+            </div>
+          )}
           </>
           )}
         </div>

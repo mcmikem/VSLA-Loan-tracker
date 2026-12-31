@@ -367,7 +367,11 @@ export function App() {
       // Changes made offline go up first; fetching now would overwrite them.
       if (hasUnsynced(gid)) {
         const local = localStorage.getItem('bakwata_vsla_state');
-        if (local && JSON.parse(local).groupId === gid) {
+        const held: VSLAState | null = local ? JSON.parse(local) : null;
+        if (local && held?.groupId === gid && !held.memberViewOf) {
+          // An officer's changes are waiting on a phone a member is now using.
+          // Only an officer can send them, so leave the records as they are.
+          if (held.currentUser?.role === 'member') return;
           const sent = await apiFetch(`/api/state?groupId=${gid}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-group-id': gid },
@@ -431,6 +435,13 @@ export function App() {
 
     // Practice group never touches the server — play money stays on this phone.
     if (isPracticeGroup(currentGroupId)) {
+      setIsSyncing(false);
+      return;
+    }
+
+    // A member cannot write the books, and must not clear the mark that says an
+    // officer's changes on this phone are still waiting to be sent.
+    if (nextState.currentUser?.role === 'member' || nextState.memberViewOf) {
       setIsSyncing(false);
       return;
     }
@@ -597,8 +608,11 @@ export function App() {
         if (!getSessionToken() && data.account?.id) {
           await loginWithCredentials(data.groupId, data.account.id, payload.pin, data.groupName);
         }
-        if (data.state) {
-          const joined = adoptState(data.state);
+        const joined = data.state ? adoptState(data.state) : null;
+        if (joined?.memberViewOf && joined.currentUser?.role !== 'member') {
+          // An officer adding someone on their own phone keeps the full books.
+          await fetchStateFromServer(data.groupId);
+        } else if (joined) {
           setVslaState(joined);
           setCurrentGroupId(data.groupId);
           setSelectedBox(`${joined.groupName} • ${joined.boxIdentifier}`);
@@ -901,14 +915,16 @@ export function App() {
     // practice): never write what is on screen into that group.
     const gid = signedGroupId || currentGroupId;
     const switching = gid !== currentGroupId;
-    if (switching) {
+    // A member's copy is partial: an officer must start from the full books.
+    const needsBooks = switching || (account.role !== 'member' && !!vslaState.memberViewOf);
+    if (needsBooks) {
       // Load that group's records BEFORE switching, so practice figures can
       // never sit under a real group's name.
       let loaded: VSLAState | null = null;
       try {
         const res = await apiFetch(`/api/state?groupId=${gid}`, { headers: { 'x-group-id': gid } });
         const data = res.ok ? await res.json() : null;
-        if (data?.state && Array.isArray(data.state.members)) {
+        if (data?.state && Array.isArray(data.state.members) && (account.role === 'member' || !data.state.memberViewOf)) {
           loaded = { ...data.state, groupId: gid, currentUser: account };
         }
       } catch {
@@ -936,7 +952,7 @@ export function App() {
     if (account.memberId) {
       setSelectedMemberId(account.memberId);
     }
-    if (!switching) await persistState({ ...vslaState, currentUser: account });
+    if (!needsBooks) await persistState({ ...vslaState, currentUser: account });
     // Pull the shared ledger now that we hold a session (cross-device sync),
     // keeping THIS login as the current user — never the server's stale one.
     try {
@@ -945,8 +961,12 @@ export function App() {
       });
       if (res.ok) {
         const data = await res.json();
-        if (data.state && Array.isArray(data.state.members)) {
-          const merged: VSLAState = { ...data.state, groupId: gid, currentUser: account };
+        // Never swap a member's partial copy over changes an officer has not sent.
+        const keepBooks = !!data.state?.memberViewOf && hasUnsynced(gid) && !needsBooks && !vslaState.memberViewOf;
+        if (!keepBooks && data.state && Array.isArray(data.state.members)) {
+          // The sign-in list carries no phone numbers; the records do.
+          const full = (data.state.availableAccounts || []).find((a: UserAccount) => a.id === account.id);
+          const merged: VSLAState = { ...data.state, groupId: gid, currentUser: { ...account, ...full, pin: account.pin } };
           setVslaState(merged);
           try {
             localStorage.setItem('bakwata_vsla_state', JSON.stringify(merged));
@@ -1240,7 +1260,7 @@ export function App() {
   };
 
   const handleNavigateScreen = (screen: ScreenId) => {
-    const officerOnlyScreens: ScreenId[] = ['meeting_wizard', 'meeting_close', 'approvals', 'reports', 'users', 'group_settings', 'constitution_fines', 'share_out', 'backup'];
+    const officerOnlyScreens: ScreenId[] = ['meeting_wizard', 'meeting_close', 'approvals', 'reports', 'users', 'group_settings', 'constitution_fines', 'share_out', 'backup', 'audio_broadcast'];
     if (currentUser.role === 'member' && officerOnlyScreens.includes(screen)) {
       setCurrentScreen('member_home');
       setActiveTab('members');
@@ -3237,7 +3257,7 @@ export function App() {
             cycleMonth={vslaState.cycleMonth}
             totalCycleMonths={vslaState.totalCycleMonths}
              sharePrice={groupSharePrice(vslaState.groupProfile)}
-            totalShares={vslaState.members.reduce((s, m) => s + (m.sharesCount || 0), 0)}
+            totalShares={vslaState.groupTotals?.shares ?? vslaState.members.reduce((s, m) => s + (m.sharesCount || 0), 0)}
             myMemberName={myMember?.name}
             mySavings={myMember?.sharesTotal}
             myLoanBalance={myMember?.loanBalance}
@@ -3503,8 +3523,8 @@ export function App() {
 
          {currentScreen === 'member_passbook' && selectedMember && (
            <MemberPassbookView
-            members={vslaState.members}
-            selectedMember={selectedMember}
+            members={isMemberSelfService ? [myMember] : vslaState.members}
+            selectedMember={isMemberSelfService ? myMember : selectedMember}
             onSelectMember={setSelectedMemberId}
             onNavigate={handleNavigateScreen}
             onRecordRepayment={handleRecordRepaymentInPassbook}
@@ -3604,7 +3624,7 @@ export function App() {
           />
         )}
 
-        {currentScreen === 'audio_broadcast' && (
+        {currentScreen === 'audio_broadcast' && currentUser.role !== 'member' && (
           <AudioBroadcastView
             onNavigate={handleNavigateScreen}
             boxCashBalance={vslaState.boxCashBalance}
