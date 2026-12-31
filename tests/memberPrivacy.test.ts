@@ -38,6 +38,7 @@ const books = () => ({
     { id: 'n3', audience: 'officer', memberNo: '01' },
   ],
   auditLog: [{ target: 'Brian 0700000002' }],
+  meetings: [{ id: 'mt1', countedCash: 9000, minutes: 'Brian is late paying' }],
   productSales: [{ buyer: 'Brian' }],
   somethingAddedLater: 'private until listed',
 });
@@ -59,7 +60,7 @@ const req = (method: string, sub: string, role: string, extra: Record<string, un
   ...extra,
 });
 
-const SECRETS = ['0700000002', 'NIN-m2', 'NIN-acc-a2', 'ledger-m2', 'somethingAddedLater', '"p2"', '"f2"', '"w2"', '"n2"', '"n3"'];
+const SECRETS = ['Brian is late', '0700000002', 'NIN-m2', 'NIN-acc-a2', 'ledger-m2', 'somethingAddedLater', '"p2"', '"f2"', '"w2"', '"n2"', '"n3"'];
 
 describe('what a member’s phone is sent', () => {
   beforeEach(async () => {

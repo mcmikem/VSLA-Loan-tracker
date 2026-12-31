@@ -1140,7 +1140,8 @@ export function App() {
     });
   }, [fetchGroupsList, fetchStateFromServer, currentGroupId]);
 
-  const pendingApprovalsCount = vslaState.approvals.filter((a) => a.status === 'pending').length;
+  // Only officers have a queue to clear; a member's own requests are on their home screen.
+  const pendingApprovalsCount = currentUser.role === 'member' ? 0 : vslaState.approvals.filter((a) => a.status === 'pending').length;
   const isPractice = isPracticeGroup(currentGroupId);
 
   const handleEnterPractice = () => {
@@ -3185,7 +3186,7 @@ export function App() {
          selectedBox={selectedBox}
         onSelectBox={setSelectedBox}
          onOpenNotifications={() => handleNavigateScreen('notifications')}
-        onOpenBackup={() => handleNavigateScreen('backup')}
+        onOpenBackup={currentUser.role === 'member' ? undefined : () => handleNavigateScreen('backup')}
         currentUser={currentUser}
         onOpenAccountModal={() => setIsAccountModalOpen(true)}
         isOnline={isServerConnected}
@@ -3540,7 +3541,7 @@ export function App() {
              cycle={vslaState.cycle}
              cycleMonth={vslaState.cycleMonth}
              totalCycleMonths={vslaState.totalCycleMonths}
-             onAddMember={() => setIsAddMemberOpen(true)}
+             onAddMember={isMemberSelfService ? undefined : () => setIsAddMemberOpen(true)}
             onUpdatePhoto={handleUpdatePhoto}
             meetingNo={vslaState.recentMeetingsCount}
             language={language}

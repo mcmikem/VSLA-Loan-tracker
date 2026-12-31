@@ -119,6 +119,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const str = (en: string, lu: string) => language === 'LU' ? lu : en;
   const displayGroupName = !groupName || groupName === 'Savings Group' ? str('Savings Group', 'Ekibiina eky’okutereka') : groupName;
   const displayBoxIdentifier = !boxIdentifier || boxIdentifier === 'BOX' ? str('BOX', 'EBOKISI') : boxIdentifier;
+  const isMember = currentUser?.role === 'member';
   const displayRoleTitle = currentUser
     ? language === 'LU'
       ? {
@@ -222,154 +223,159 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </section>
 
-        {/* 3 giant Friday steps */}
-        <section className="space-y-3">
-           <h2 className="font-bold text-on-surface px-0.5">{str(t.home.simpleSteps, 'Emitendera 3 buli wiiki')}</h2>
-          <button
-            type="button"
-            onClick={() => onNavigate('meeting_wizard')}
-            className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-lime text-forest rounded-2xl font-bold text-lg shadow active:scale-[0.99]"
-          >
-            <span className="w-10 h-10 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-xl shrink-0">1</span>
-             {dual(str(t.home.startMeeting, 'Tandika olukiiko lwa wiiki'))}
-            <span className="material-symbols-outlined ml-auto">arrow_forward</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('member_passbook')}
-            className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-surface-card border-2 border-border-strong rounded-2xl font-bold text-lg text-primary shadow-sm active:scale-[0.99]"
-          >
-            <span className="w-10 h-10 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-xl shrink-0">2</span>
-            {dual(str(t.nav.members, 'Bammemba'))}
-            <span className="material-symbols-outlined ml-auto">arrow_forward</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('approvals')}
-            className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-surface-card border-2 border-border-strong rounded-2xl font-bold text-lg text-primary shadow-sm active:scale-[0.99]"
-          >
-            <span className="w-10 h-10 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-xl shrink-0">3</span>
-            {dual(str(t.nav.approvals, 'Okukkiriza'))}
-            {pendingApprovalsCount > 0 && (
-              <span className="ml-1 px-2 py-0.5 rounded-full bg-status-warn-bg text-status-warn-tx text-xs font-bold border border-[#FDE68A]">
-                {pendingApprovalsCount}
-              </span>
-            )}
-            <span className="material-symbols-outlined ml-auto">arrow_forward</span>
-          </button>
-        </section>
-
-        {/* The two things the 3 steps above do not cover: lending and welfare.
-            Simple mode is the default home, so a strip living only in the
-            full-officer branch would be near-unreachable. Duplicating meeting
-            and members here would just be noise — these are the genuine gaps. */}
-        <section
-          aria-label={str('During the meeting', 'Mu lukiiko')}
-          className="grid grid-cols-2 gap-2"
-        >
-          {[
-            { id: 'new_loan' as ScreenId, icon: 'real_estate_agent', label: t.home.newLoan, labelLu: 'Ebbanja' },
-            { id: 'welfare_fund' as ScreenId, icon: 'emergency', label: t.home.welfareGrant, labelLu: 'Obuyambi' },
-          ].map((a) => (
-            <button
-              key={a.id}
-              type="button"
-              onClick={() => onNavigate(a.id)}
-              className="min-h-[64px] flex flex-col items-center justify-center gap-1 p-2 bg-surface-card border border-border-line rounded-lg hover:border-primary active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
-            >
-              <span className="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">
-                {a.icon}
-              </span>
-              <span className="text-[11px] text-on-surface text-center leading-tight line-clamp-2">
-                {str(a.label, a.labelLu)}
-              </span>
-            </button>
-          ))}
-        </section>
-
-        {/* One compact status card: approvals + backup + sync. Neutral — never red.
-            Red is reserved for money-at-risk (cash gaps, default PIN). */}
-        {(pendingApprovalsCount > 0 || !hasBackup || !isOnline || showLocalOnly) && (
-          <section className="rounded-xl bg-surface-card border border-border-strong p-3 shadow-sm space-y-1">
-            {pendingApprovalsCount > 0 && (
+        {/* Members read the group's figures; running the group is the officers' job. */}
+        {!isMember && (
+          <>
+            {/* 3 giant Friday steps */}
+            <section className="space-y-3">
+               <h2 className="font-bold text-on-surface px-0.5">{str(t.home.simpleSteps, 'Emitendera 3 buli wiiki')}</h2>
+              <button
+                type="button"
+                onClick={() => onNavigate('meeting_wizard')}
+                className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-lime text-forest rounded-2xl font-bold text-lg shadow active:scale-[0.99]"
+              >
+                <span className="w-10 h-10 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-xl shrink-0">1</span>
+                 {dual(str(t.home.startMeeting, 'Tandika olukiiko lwa wiiki'))}
+                <span className="material-symbols-outlined ml-auto">arrow_forward</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('member_passbook')}
+                className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-surface-card border-2 border-border-strong rounded-2xl font-bold text-lg text-primary shadow-sm active:scale-[0.99]"
+              >
+                <span className="w-10 h-10 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-xl shrink-0">2</span>
+                {dual(str(t.nav.members, 'Bammemba'))}
+                <span className="material-symbols-outlined ml-auto">arrow_forward</span>
+              </button>
               <button
                 type="button"
                 onClick={() => onNavigate('approvals')}
-                className="w-full flex items-center gap-2.5 text-left active:scale-[0.99] min-h-[48px]"
+                className="w-full min-h-[72px] flex items-center gap-3 px-4 py-3 bg-surface-card border-2 border-border-strong rounded-2xl font-bold text-lg text-primary shadow-sm active:scale-[0.99]"
               >
-                <span className="w-9 h-9 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-sm shrink-0">
-                  {pendingApprovalsCount}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-bold text-sm text-primary">
-                     {pendingApprovalsCount} {str(t.home.pendingApprovals, 'Ebirindirira okukkirizibwa')}
-                   </span>
-                   <span className="block text-xs text-secondary font-bold underline">{str(t.home.reviewQueue, 'Kebera ebirindirira →')}</span>
-                </span>
-                <span className="material-symbols-outlined text-primary">arrow_forward</span>
+                <span className="w-10 h-10 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-xl shrink-0">3</span>
+                {dual(str(t.nav.approvals, 'Okukkiriza'))}
+                {pendingApprovalsCount > 0 && (
+                  <span className="ml-1 px-2 py-0.5 rounded-full bg-status-warn-bg text-status-warn-tx text-xs font-bold border border-[#FDE68A]">
+                    {pendingApprovalsCount}
+                  </span>
+                )}
+                <span className="material-symbols-outlined ml-auto">arrow_forward</span>
               </button>
-            )}
-            {!hasBackup && (
-              <button
-                type="button"
-                onClick={() => onNavigate('backup')}
-                className="w-full flex items-center gap-2.5 text-left active:scale-[0.99] min-h-[48px] border-t border-border-line pt-2 first:border-t-0 first:pt-0"
-              >
-                <span className="w-9 h-9 rounded-full bg-[#DCFCE7] text-secondary flex items-center justify-center shrink-0">
-                  <span className="material-symbols-outlined text-[20px]">cloud_sync</span>
-                </span>
-                <span className="min-w-0 flex-1">
-                   <span className="block font-bold text-sm text-primary">{str(t.home.simpleSaveBackup, 'Tereka backup')}</span>
-                   <span className="block text-xs text-text-muted">{str(t.home.simpleSaveBackupSub, 'Tereka kkopi ng’olukiiko luwedde')}</span>
-                </span>
-                <span className="material-symbols-outlined text-primary">arrow_forward</span>
-              </button>
-            )}
-            {(!isOnline || showLocalOnly) && (
-              <p className="flex items-center gap-1.5 text-xs text-text-muted border-t border-border-line pt-2">
-                <span className={`w-2 h-2 rounded-full shrink-0 ${isOnline ? 'bg-secondary' : 'bg-status-warn-tx'}`} />
-                 {!isOnline
-                   ? str('Offline — saved on this phone', 'Tewali mutimbagano — biterekeddwa ku ssimu eno')
-                   : str('Saved on this phone only', 'Biterekeddwa ku ssimu eno yokka')}
-              </p>
-            )}
-          </section>
-        )}
+            </section>
 
-        {/* First-run checklist: three things, then it disappears forever */}
-        {showChecklist && !checklistHidden && (
-          <section className="rounded-2xl bg-primary text-white p-4 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <p className="font-bold text-sm">
-                {str('Start here — 3 steps', 'Tandikira wano — emitendera 3')}
-              </p>
-              <button
-                type="button"
-                onClick={dismissChecklist}
-                className="text-white/60 hover:text-white text-xs font-bold px-1"
-                aria-label={str('Dismiss', 'Ggalawo')}
-              >
-                ✕
-              </button>
-            </div>
-            {checklist.map((c) => (
-              <button
-                key={c.label}
-                type="button"
-                onClick={() => onNavigate(c.screen)}
-                className="w-full flex items-center gap-2.5 text-left active:scale-[0.99]"
-              >
-                <span
-                  className={`w-7 h-7 rounded-full text-sm font-bold flex items-center justify-center shrink-0 ${
-                    c.done ? 'bg-lime text-forest' : 'bg-white/15 text-white border border-white/30'
-                  }`}
+            {/* The two things the 3 steps above do not cover: lending and welfare.
+                Simple mode is the default home, so a strip living only in the
+                full-officer branch would be near-unreachable. Duplicating meeting
+                and members here would just be noise — these are the genuine gaps. */}
+            <section
+              aria-label={str('During the meeting', 'Mu lukiiko')}
+              className="grid grid-cols-2 gap-2"
+            >
+              {[
+                { id: 'new_loan' as ScreenId, icon: 'real_estate_agent', label: t.home.newLoan, labelLu: 'Ebbanja' },
+                { id: 'welfare_fund' as ScreenId, icon: 'emergency', label: t.home.welfareGrant, labelLu: 'Obuyambi' },
+              ].map((a) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  onClick={() => onNavigate(a.id)}
+                  className="min-h-[64px] flex flex-col items-center justify-center gap-1 p-2 bg-surface-card border border-border-line rounded-lg hover:border-primary active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
                 >
-                  {c.done ? '✓' : '○'}
-                </span>
-                <span className={`text-sm font-bold ${c.done ? 'line-through opacity-60' : ''}`}>{c.label}</span>
-              </button>
-            ))}
-          </section>
+                  <span className="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">
+                    {a.icon}
+                  </span>
+                  <span className="text-[11px] text-on-surface text-center leading-tight line-clamp-2">
+                    {str(a.label, a.labelLu)}
+                  </span>
+                </button>
+              ))}
+            </section>
+
+            {/* One compact status card: approvals + backup + sync. Neutral — never red.
+                Red is reserved for money-at-risk (cash gaps, default PIN). */}
+            {(pendingApprovalsCount > 0 || !hasBackup || !isOnline || showLocalOnly) && (
+              <section className="rounded-xl bg-surface-card border border-border-strong p-3 shadow-sm space-y-1">
+                {pendingApprovalsCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('approvals')}
+                    className="w-full flex items-center gap-2.5 text-left active:scale-[0.99] min-h-[48px]"
+                  >
+                    <span className="w-9 h-9 rounded-full bg-primary text-lime flex items-center justify-center font-bold text-sm shrink-0">
+                      {pendingApprovalsCount}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-bold text-sm text-primary">
+                         {pendingApprovalsCount} {str(t.home.pendingApprovals, 'Ebirindirira okukkirizibwa')}
+                       </span>
+                       <span className="block text-xs text-secondary font-bold underline">{str(t.home.reviewQueue, 'Kebera ebirindirira →')}</span>
+                    </span>
+                    <span className="material-symbols-outlined text-primary">arrow_forward</span>
+                  </button>
+                )}
+                {!hasBackup && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('backup')}
+                    className="w-full flex items-center gap-2.5 text-left active:scale-[0.99] min-h-[48px] border-t border-border-line pt-2 first:border-t-0 first:pt-0"
+                  >
+                    <span className="w-9 h-9 rounded-full bg-[#DCFCE7] text-secondary flex items-center justify-center shrink-0">
+                      <span className="material-symbols-outlined text-[20px]">cloud_sync</span>
+                    </span>
+                    <span className="min-w-0 flex-1">
+                       <span className="block font-bold text-sm text-primary">{str(t.home.simpleSaveBackup, 'Tereka backup')}</span>
+                       <span className="block text-xs text-text-muted">{str(t.home.simpleSaveBackupSub, 'Tereka kkopi ng’olukiiko luwedde')}</span>
+                    </span>
+                    <span className="material-symbols-outlined text-primary">arrow_forward</span>
+                  </button>
+                )}
+                {(!isOnline || showLocalOnly) && (
+                  <p className="flex items-center gap-1.5 text-xs text-text-muted border-t border-border-line pt-2">
+                    <span className={`w-2 h-2 rounded-full shrink-0 ${isOnline ? 'bg-secondary' : 'bg-status-warn-tx'}`} />
+                     {!isOnline
+                       ? str('Offline — saved on this phone', 'Tewali mutimbagano — biterekeddwa ku ssimu eno')
+                       : str('Saved on this phone only', 'Biterekeddwa ku ssimu eno yokka')}
+                  </p>
+                )}
+              </section>
+            )}
+
+            {/* First-run checklist: three things, then it disappears forever */}
+            {showChecklist && !checklistHidden && (
+              <section className="rounded-2xl bg-primary text-white p-4 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <p className="font-bold text-sm">
+                    {str('Start here — 3 steps', 'Tandikira wano — emitendera 3')}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={dismissChecklist}
+                    className="text-white/60 hover:text-white text-xs font-bold px-1"
+                    aria-label={str('Dismiss', 'Ggalawo')}
+                  >
+                    ✕
+                  </button>
+                </div>
+                {checklist.map((c) => (
+                  <button
+                    key={c.label}
+                    type="button"
+                    onClick={() => onNavigate(c.screen)}
+                    className="w-full flex items-center gap-2.5 text-left active:scale-[0.99]"
+                  >
+                    <span
+                      className={`w-7 h-7 rounded-full text-sm font-bold flex items-center justify-center shrink-0 ${
+                        c.done ? 'bg-lime text-forest' : 'bg-white/15 text-white border border-white/30'
+                      }`}
+                    >
+                      {c.done ? '✓' : '○'}
+                    </span>
+                    <span className={`text-sm font-bold ${c.done ? 'line-through opacity-60' : ''}`}>{c.label}</span>
+                  </button>
+                ))}
+              </section>
+            )}
+          </>
         )}
         {/* Quiet way out — one text link, nothing competing */}
         <button
@@ -628,7 +634,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         onTransfer={onTransferFunds}
         canMoveFloat={canMoveFloat}
       />
-      {onTransferFunds && !canMoveFloat && (
+      {!isMember && onTransferFunds && !canMoveFloat && (
         <p className="text-[11px] text-status-warn-tx bg-status-warn-bg border border-status-warn-tx/30 rounded-xl p-2.5 font-bold">
           {str(
             'Moving the group money is for the officer who holds the box key. Ask them, or ask an officer to change your role.',
@@ -784,130 +790,134 @@ export const HomeView: React.FC<HomeViewProps> = ({
         )}
       </section>
 
-      {/* Quick Actions Grid (Strict 2-Column Utilitarian Layout) */}
-      <section aria-label={str('Group Operations', 'Emirimu gy’ekibiina')}>
-        <h2 className="text-label-md font-label-md font-bold text-on-surface mb-2.5 px-0.5">
-           {str(t.home.fieldActions, 'Emirimu gy’ekibiina')}
-        </h2>
-        <div className="grid grid-cols-2 gap-3">
-          {/* Start Meeting: Primary Accent Action */}
-          <button
-            onClick={() => onNavigate('meeting_wizard')}
-            className="col-span-2 min-h-[56px] w-full flex items-center justify-between px-4 py-3 bg-secondary hover:bg-primary text-white rounded-lg font-body-sm-bold text-body-sm-bold shadow-[0px_1px_3px_rgba(0,0,0,0.08)] active:scale-[0.99] transition-all"
-            type="button"
-          >
-            <div className="flex items-center gap-3">
-              <span className="material-symbols-outlined text-[24px]">play_circle</span>
-              <div className="text-left">
-                <span className="block text-body-lg-bold font-body-lg-bold leading-tight font-bold">
-                   {str(t.home.startMeeting, 'Tandika olukiiko lwa wiiki')}
-                </span>
-                <span className="text-label-sm font-label-sm text-white/80 font-normal text-xs">
-                   {str(t.home.startMeetingSub, 'Abaliwo n’okubala ssente')}
-                </span>
-              </div>
-            </div>
-            <span className="material-symbols-outlined text-[22px]">arrow_forward</span>
-          </button>
-
-          {/* Record Repayment */}
-          <button
-            onClick={() => onNavigate('member_passbook')}
-            className="min-h-[56px] flex items-center gap-3 p-3 bg-surface-card border border-border-line rounded-lg hover:border-primary text-left active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
-            type="button"
-          >
-            <div className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
-              <span className="material-symbols-outlined text-[22px]">payments</span>
-            </div>
-            <div>
-              <p className="text-body-sm-bold font-body-sm-bold text-on-surface leading-snug font-bold">
-                 {str(t.home.recordRepayment, 'Wandiika okusasula')}
-              </p>
-               <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.recordRepaymentSub, 'Amabanja n’amagoba ga buli mwezi')}</p>
-            </div>
-          </button>
-
-          {/* New Loan Request */}
-          <button
-            onClick={() => onNavigate('new_loan')}
-            className="min-h-[56px] flex items-center gap-3 p-3 bg-surface-card border border-border-line rounded-lg hover:border-primary text-left active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
-            type="button"
-          >
-            <div className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
-              <span className="material-symbols-outlined text-[22px]">real_estate_agent</span>
-            </div>
-            <div>
-              <p className="text-body-sm-bold font-body-sm-bold text-on-surface leading-snug font-bold">
-                 {str(t.home.newLoan, 'Saba ebbanja')}
-              </p>
-               <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.newLoanSub, 'Foomu y’okusaba ebbanja n’okukebera mmemba')}</p>
-            </div>
-          </button>
-
-          {/* Emergency Grant */}
-          <button
-            onClick={() => onNavigate('welfare_fund')}
-            className="min-h-[56px] flex items-center gap-3 p-3 bg-surface-card border border-border-line rounded-lg hover:border-primary text-left active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
-            type="button"
-          >
-            <div className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
-              <span className="material-symbols-outlined text-[22px]">emergency</span>
-            </div>
-            <div>
-              <p className="text-body-sm-bold font-body-sm-bold text-on-surface leading-snug font-bold">
-                 {str(t.home.welfareGrant, 'Wa obuyambi')}
-              </p>
-               <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.welfareGrantSub, 'Obuyambi eri mmemba ali mu buzibu')}</p>
-            </div>
-          </button>
-
-          {/* Share Purchase / Passbook */}
-          <button
-            onClick={() => onNavigate('member_passbook')}
-            className="min-h-[56px] flex items-center gap-3 p-3 bg-surface-card border border-border-line rounded-lg hover:border-primary text-left active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
-            type="button"
-          >
-            <div className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
-              <span className="material-symbols-outlined text-[22px]">receipt_long</span>
-            </div>
-            <div>
-              <p className="text-body-sm-bold font-body-sm-bold text-on-surface leading-snug font-bold">
-                 {str(t.home.buyShares, 'Gula emigabo')}
-              </p>
-               <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.buySharesSub, 'Gula emigabo era okube sitampu')}</p>
-            </div>
-          </button>
-
-          {/* Backup & Audit Center (Full Span) */}
-          <button
-            onClick={() => onNavigate('backup')}
-            className="col-span-2 min-h-[52px] flex items-center justify-between p-3.5 bg-status-ok-bg/40 border-2 border-secondary/60 rounded-lg hover:border-secondary text-left active:scale-[0.99] transition shadow-[0px_1px_3px_rgba(0,0,0,0.04)]"
-            type="button"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-secondary text-white flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[22px]">cloud_sync</span>
-              </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-body-sm-bold font-body-sm-bold text-primary font-bold">
-                     {str(t.home.backupAudit, 'Backup n’okukebera')}
-                  </span>
-                  <span className="px-1.5 py-0.2 rounded bg-secondary text-white text-[10px] font-mono font-bold">
-                     {str('SYNC', 'WEEREZA')}
-                  </span>
+      {!isMember && (
+        <>
+          {/* Quick Actions Grid (Strict 2-Column Utilitarian Layout) */}
+          <section aria-label={str('Group Operations', 'Emirimu gy’ekibiina')}>
+            <h2 className="text-label-md font-label-md font-bold text-on-surface mb-2.5 px-0.5">
+               {str(t.home.fieldActions, 'Emirimu gy’ekibiina')}
+            </h2>
+            <div className="grid grid-cols-2 gap-3">
+              {/* Start Meeting: Primary Accent Action */}
+              <button
+                onClick={() => onNavigate('meeting_wizard')}
+                className="col-span-2 min-h-[56px] w-full flex items-center justify-between px-4 py-3 bg-secondary hover:bg-primary text-white rounded-lg font-body-sm-bold text-body-sm-bold shadow-[0px_1px_3px_rgba(0,0,0,0.08)] active:scale-[0.99] transition-all"
+                type="button"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="material-symbols-outlined text-[24px]">play_circle</span>
+                  <div className="text-left">
+                    <span className="block text-body-lg-bold font-body-lg-bold leading-tight font-bold">
+                       {str(t.home.startMeeting, 'Tandika olukiiko lwa wiiki')}
+                    </span>
+                    <span className="text-label-sm font-label-sm text-white/80 font-normal text-xs">
+                       {str(t.home.startMeetingSub, 'Abaliwo n’okubala ssente')}
+                    </span>
+                  </div>
                 </div>
-                <p className="text-label-sm font-label-sm text-text-muted text-xs">
-                   {str(t.home.backupAuditSub, 'Wanula kkopi y’ebiwandiiko ku ssimu oba gigabane')}
-                </p>
-              </div>
+                <span className="material-symbols-outlined text-[22px]">arrow_forward</span>
+              </button>
+
+              {/* Record Repayment */}
+              <button
+                onClick={() => onNavigate('member_passbook')}
+                className="min-h-[56px] flex items-center gap-3 p-3 bg-surface-card border border-border-line rounded-lg hover:border-primary text-left active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
+                type="button"
+              >
+                <div className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+                  <span className="material-symbols-outlined text-[22px]">payments</span>
+                </div>
+                <div>
+                  <p className="text-body-sm-bold font-body-sm-bold text-on-surface leading-snug font-bold">
+                     {str(t.home.recordRepayment, 'Wandiika okusasula')}
+                  </p>
+                   <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.recordRepaymentSub, 'Amabanja n’amagoba ga buli mwezi')}</p>
+                </div>
+              </button>
+
+              {/* New Loan Request */}
+              <button
+                onClick={() => onNavigate('new_loan')}
+                className="min-h-[56px] flex items-center gap-3 p-3 bg-surface-card border border-border-line rounded-lg hover:border-primary text-left active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
+                type="button"
+              >
+                <div className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+                  <span className="material-symbols-outlined text-[22px]">real_estate_agent</span>
+                </div>
+                <div>
+                  <p className="text-body-sm-bold font-body-sm-bold text-on-surface leading-snug font-bold">
+                     {str(t.home.newLoan, 'Saba ebbanja')}
+                  </p>
+                   <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.newLoanSub, 'Foomu y’okusaba ebbanja n’okukebera mmemba')}</p>
+                </div>
+              </button>
+
+              {/* Emergency Grant */}
+              <button
+                onClick={() => onNavigate('welfare_fund')}
+                className="min-h-[56px] flex items-center gap-3 p-3 bg-surface-card border border-border-line rounded-lg hover:border-primary text-left active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
+                type="button"
+              >
+                <div className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+                  <span className="material-symbols-outlined text-[22px]">emergency</span>
+                </div>
+                <div>
+                  <p className="text-body-sm-bold font-body-sm-bold text-on-surface leading-snug font-bold">
+                     {str(t.home.welfareGrant, 'Wa obuyambi')}
+                  </p>
+                   <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.welfareGrantSub, 'Obuyambi eri mmemba ali mu buzibu')}</p>
+                </div>
+              </button>
+
+              {/* Share Purchase / Passbook */}
+              <button
+                onClick={() => onNavigate('member_passbook')}
+                className="min-h-[56px] flex items-center gap-3 p-3 bg-surface-card border border-border-line rounded-lg hover:border-primary text-left active:bg-surface-container transition-colors shadow-[0px_1px_3px_rgba(0,0,0,0.05)]"
+                type="button"
+              >
+                <div className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+                  <span className="material-symbols-outlined text-[22px]">receipt_long</span>
+                </div>
+                <div>
+                  <p className="text-body-sm-bold font-body-sm-bold text-on-surface leading-snug font-bold">
+                     {str(t.home.buyShares, 'Gula emigabo')}
+                  </p>
+                   <p className="text-label-sm font-label-sm text-text-muted text-xs">{str(t.home.buySharesSub, 'Gula emigabo era okube sitampu')}</p>
+                </div>
+              </button>
+
+              {/* Backup & Audit Center (Full Span) */}
+              <button
+                onClick={() => onNavigate('backup')}
+                className="col-span-2 min-h-[52px] flex items-center justify-between p-3.5 bg-status-ok-bg/40 border-2 border-secondary/60 rounded-lg hover:border-secondary text-left active:scale-[0.99] transition shadow-[0px_1px_3px_rgba(0,0,0,0.04)]"
+                type="button"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-secondary text-white flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-[22px]">cloud_sync</span>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-body-sm-bold font-body-sm-bold text-primary font-bold">
+                         {str(t.home.backupAudit, 'Backup n’okukebera')}
+                      </span>
+                      <span className="px-1.5 py-0.2 rounded bg-secondary text-white text-[10px] font-mono font-bold">
+                         {str('SYNC', 'WEEREZA')}
+                      </span>
+                    </div>
+                    <p className="text-label-sm font-label-sm text-text-muted text-xs">
+                       {str(t.home.backupAuditSub, 'Wanula kkopi y’ebiwandiiko ku ssimu oba gigabane')}
+                    </p>
+                  </div>
+                </div>
+                <span className="material-symbols-outlined text-secondary text-[20px]">
+                  chevron_right
+                </span>
+              </button>
             </div>
-            <span className="material-symbols-outlined text-secondary text-[20px]">
-              chevron_right
-            </span>
-          </button>
-        </div>
-      </section>
+          </section>
+        </>
+      )}
 
       {/* Recent Meetings Section */}
       <section aria-label={str('Meeting Audits', 'Okukebera enkiiko')} className="space-y-2">
@@ -915,7 +925,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <h2 className="text-label-md font-label-md font-bold text-on-surface">
              {str(t.home.recentActivity, 'Ebyakakolebwa')}
           </h2>
-          {currentUser?.role !== 'member' && (
+          {!isMember && (
             <button
               onClick={() => onNavigate('audio_broadcast')}
               className="text-label-sm font-label-sm text-primary font-semibold hover:underline"
@@ -976,7 +986,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </div>
 
-          {currentUser?.role !== 'member' && (
+          {!isMember && (
             <div className="pt-2">
               <button
                 onClick={() => onNavigate('audio_broadcast')}

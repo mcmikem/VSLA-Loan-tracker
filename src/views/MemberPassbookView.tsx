@@ -314,7 +314,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                   </span>
                 </div>
               )}
-              {onUpdatePhoto && (
+              {viewerIsOfficer && onUpdatePhoto && (
                 <>
                   <button
                     type="button"
@@ -508,14 +508,16 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
                   {str('Cycle', 'Omuzingo')} {cycle}: {str('stamp strip', 'kkaadi ya sitampu')}
               </p>
             </div>
-            <button
-              onClick={() => setShowBuySharesModal(true)}
-              className="px-2.5 py-1 bg-secondary text-white rounded text-xs font-bold flex items-center gap-1 hover:bg-emerald-700 active:scale-95 transition"
-              type="button"
-            >
-              <span className="material-symbols-outlined text-sm">add_circle</span>
-              {t.passbook.buySharesBtn}
-            </button>
+            {viewerIsOfficer && (
+              <button
+                onClick={() => setShowBuySharesModal(true)}
+                className="px-2.5 py-1 bg-secondary text-white rounded text-xs font-bold flex items-center gap-1 hover:bg-emerald-700 active:scale-95 transition"
+                type="button"
+              >
+                <span className="material-symbols-outlined text-sm">add_circle</span>
+                {t.passbook.buySharesBtn}
+              </button>
+            )}
           </div>
 
           {/* Stamps Grid */}
@@ -619,7 +621,7 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
           {/* Action Buttons */}
           <div className="grid grid-cols-1 gap-2 pt-1">
             {member.loanBalance > 0 ? (
-              <button
+              viewerIsOfficer && <button
                 onClick={() => {
                   setRepaymentAmount(Math.min(20000, member.loanBalance));
                   setShowRepaymentModal(true);
@@ -641,14 +643,16 @@ export const MemberPassbookView: React.FC<MemberPassbookViewProps> = ({
               </button>
             )}
 
-            <button
-              onClick={() => onNavigate('momo_push')}
-              className="w-full h-11 bg-surface-card hover:bg-surface-container text-primary border border-border-strong rounded-lg font-semibold flex items-center justify-center gap-2 active:scale-[0.99] transition-all text-sm"
-              type="button"
-            >
-              <span className="material-symbols-outlined text-[#EAB308]">phone_android</span>
-              {t.passbook.momoCollectionBtn}
-            </button>
+            {viewerIsOfficer && (
+              <button
+                onClick={() => onNavigate('momo_push')}
+                className="w-full h-11 bg-surface-card hover:bg-surface-container text-primary border border-border-strong rounded-lg font-semibold flex items-center justify-center gap-2 active:scale-[0.99] transition-all text-sm"
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[#EAB308]">phone_android</span>
+                {t.passbook.momoCollectionBtn}
+              </button>
+            )}
           </div>
         </section>
 

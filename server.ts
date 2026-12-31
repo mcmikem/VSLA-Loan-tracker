@@ -1221,9 +1221,27 @@ app.post('/api/groups/join', (req, res) => {
   });
 });
 
+function findGroupIdByCode(value: string): string | null {
+  const code = value.trim().toUpperCase();
+  ensureDefaultGroups();
+  for (const file of fs.readdirSync(GROUPS_DIR).filter((f) => f.endsWith('.json'))) {
+    try {
+      const group = JSON.parse(fs.readFileSync(path.join(GROUPS_DIR, file), 'utf8'));
+      if ([group.inviteCode, group.groupProfile?.inviteCode].some((c) => String(c || '').toUpperCase() === code)) {
+        return group.groupId || file.replace('.json', '');
+      }
+    } catch {
+      /* unreadable file — skip */
+    }
+  }
+  return null;
+}
+
 // 1e. Get Shareable Member Invite Payload & Templates
 app.get('/api/groups/:groupId/invite', (req, res) => {
-  const groupId = req.params.groupId || resolveGroupId(req);
+  const asked = String(req.params.groupId || resolveGroupId(req));
+  // The welcome screen asks by invite code, as api/groups.js allows.
+  const groupId = findGroupIdByCode(asked) || asked;
   const group = readDatabase(groupId);
   const inviteCode = group.inviteCode || group.groupProfile?.inviteCode || 'BAK-4290';
   const name = group.groupName || 'Bakwata Savings Group';
