@@ -33,6 +33,7 @@ function loadServiceWorker(opts: { cached?: string[]; networkFails?: boolean } =
 
   const caches = {
     open: async () => ({
+      match: async (req: any) => cacheStore.get(typeof req === 'string' ? req : req.url),
       add: async (url: string) => {
         if (opts.networkFails) throw new Error('offline');
         cacheStore.set(url, makeResponse(`precached:${url}`));
@@ -146,7 +147,14 @@ describe('service worker offline strategy', () => {
     const { responded, response } = sw.fire('fetch', req('https://vsla-ug.vercel.app/app', { mode: 'navigate' }));
     expect(responded).toBe(true);
     expect((await response).body).toBe('network:https://vsla-ug.vercel.app/app');
-    expect(sw.putLog).toContain('https://vsla-ug.vercel.app/app');
+    expect(sw.putLog).toContain('/app');
+  });
+
+  it('keeps a visit to the landing page from replacing the saved app', async () => {
+    const sw = loadServiceWorker();
+    const { response } = sw.fire('fetch', req('https://vsla-ug.vercel.app/', { mode: 'navigate' }));
+    await response;
+    expect(sw.putLog).not.toContain('/app');
   });
 
   it('falls back to the cached shell when the network is gone', async () => {

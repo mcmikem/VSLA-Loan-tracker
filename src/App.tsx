@@ -51,6 +51,7 @@ import type { ApprovalCodeResult } from './views/ApprovalsQueueView';
 import type { GroupSettingsPatch } from './views/GroupSettingsView';
 import { AddMemberModal, NewMemberInput } from './components/AddMemberModal';
 import { OnboardingTour, ONBOARDING_KEY, SEEN_VERSION_KEY } from './components/OnboardingTour';
+import { InstallCard } from './components/InstallCard';
 import { WhatsNewModal } from './components/WhatsNewModal';
 import { APP_VERSION } from './data/changelog';
 import { withAudit } from './utils/audit';
@@ -3067,6 +3068,8 @@ export function App() {
   // clearly-labeled demo door. Seed accounts never greet real users.
   if (!sessionToken && ((frontDoor && isPractice) || (authEnforced && !isPractice))) {
     return (
+      <>
+      <InstallCard language={language} />
       <WelcomeView
         language={language}
         onEnterPractice={() => {
@@ -3085,6 +3088,7 @@ export function App() {
         autoOpenTab={entryIntent === 'register' ? 'register' : undefined}
         autoFocusSignIn={entryIntent === 'login'}
       />
+      </>
     );
   }
 
@@ -3170,6 +3174,7 @@ export function App() {
           </button>
         </div>
       )}
+      <InstallCard language={language} />
       {/* Universal Top App Bar */}
       <TopAppBar
         language={language}

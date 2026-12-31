@@ -2,6 +2,10 @@ import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import './index.css';
+import { watchInstall } from './utils/install';
+
+// Before React: the browser offers installation once, and early.
+watchInstall();
 
 // Two HTML entries: `/` is the static marketing landing page (no React), and
 // `/app` loads this file. So a visitor who never joins a group never downloads

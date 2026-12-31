@@ -1,6 +1,8 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import {defineConfig, type Plugin} from 'vite';
 
 /**
@@ -31,9 +33,41 @@ function appRoute(): Plugin {
   };
 }
 
+/**
+ * Tells the service worker which files this build made, so it can save all of
+ * them on the first visit. Without the list, only screens already opened work
+ * offline.
+ */
+function precacheList(): Plugin {
+  let outDir = 'dist';
+  let files: string[] = [];
+  return {
+    name: 'vsla-precache-list',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    writeBundle(_options, bundle) {
+      // the landing page's stylesheet is not part of the app
+      files = Object.keys(bundle).filter((f) => f.startsWith('assets/') && !/^assets\/index-.*\.css$/.test(f));
+    },
+    closeBundle() {
+      const sw = path.join(outDir, 'sw.js');
+      if (!files.length || !fs.existsSync(sw)) return;
+      const list = files.map((f) => `/${f}`).sort();
+      const build = crypto.createHash('sha256').update(list.join()).digest('hex').slice(0, 10);
+      const source = fs
+        .readFileSync(sw, 'utf8')
+        .replace("const BUILD = 'dev';", `const BUILD = '${build}';`)
+        .replace('const PRECACHE = [];', `const PRECACHE = ${JSON.stringify(list)};`);
+      fs.writeFileSync(sw, source);
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), appRoute()],
+    plugins: [react(), tailwindcss(), appRoute(), precacheList()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
